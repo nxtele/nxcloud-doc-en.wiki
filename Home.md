@@ -1,5 +1,6 @@
 Welcome to the nxcloud-doc-en wiki!
-SMS
+
+**SMS**
 
 - [SMS Billing Standards](https://github.com/nxtele/nxcloud-doc-en/wiki/Billing-Standards)
 - [SMS Downstream Sending](https://github.com/nxtele/nxcloud-doc-en/wiki/SMS-Downstream-Sending)
@@ -9,7 +10,7 @@ SMS
 - [SMS Single Record Query](https://github.com/nxtele/nxcloud-doc-en/wiki/SMS-Single-Record-Query)
 - [SMS Reconciliation Statement Report](https://github.com/nxtele/nxcloud-doc-en/wiki/SMS-Reconciliation-Statement-Report)
 
-Voice
+**Voice**
 - [Upload Voice Recording File](https://github.com/nxtele/nxcloud-doc-en/wiki/Upload-Voice-Recording-File)
 - [Query Uploaded Recording Files](https://github.com/nxtele/nxcloud-doc-en/wiki/Query-Uploaded-Recording-Files)
 - [Send Voice Broadcast](https://github.com/nxtele/nxcloud-doc-en/wiki/Send-Voice-Broadcast)
@@ -19,13 +20,13 @@ Voice
 - [Voice Receipt Callback](https://github.com/nxtele/nxcloud-doc-en/wiki/Voice-Receipt-Callback)
 - [Voice Record Query](https://github.com/nxtele/nxcloud-doc-en/wiki/Voice-Record-Query)
 
-Call Center
+**Call Center**
 - [Call Center SDK](https://github.com/nxtele/nxcc)
 - [Call Detail Record Query](https://github.com/nxtele/nxcloud-doc-en/wiki/NXCC-API-CDR-Query)
 - [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/NXCC-API-Webhook)
 - [Create AI Outbound Task](https://github.com/nxtele/nxcloud-doc-en/wiki/NXCC-API-CreateCallTask)
 
-Agent (Legacy)
+**Agent (Legacy)**
 - [NXphone PC Usage Instructions](https://github.com/nxtele/nxcloud-doc-en/wiki/NXPhone-Phone-Usage-Instructions)
 - [NXphone Android Usage Instructions](https://github.com/nxtele/nxcloud-doc-en/wiki/NXPhone-Android)
 - [NXphone-SDK Function Description Document](https://github.com/nxtele/nxcloud-doc-en/wiki/NXphone-Android-SDK-Function-Description-Document)
@@ -40,34 +41,34 @@ Agent (Legacy)
 - [Query Phone](https://github.com/nxtele/nxcloud-doc-en/wiki/Query-Phone)
 - [Explanation of Call Hangup Reasons](https://github.com/nxtele/nxcloud-doc-en/wiki/Explanation-of-Call-Hangup-Reasons)
 
-Flash Call
+**Flash Call**
 - [Send FlashCall Verification Request](https://github.com/nxtele/nxcloud-doc-en/wiki/Send-FlashCall-Verification-Request)
 - [Query Single Record](https://github.com/nxtele/nxcloud-doc-en/wiki/Query-Single-Record)
 - [Query All Records within a Certain Time Period](https://github.com/nxtele/nxcloud-doc-en/wiki/Query-All-Records-within-a-Certain-Time-Period)
 - [Report FlashCall Fill Information](https://github.com/nxtele/nxcloud-doc-en/wiki/Report-FlashCall-Fill-Information)
 - [FlashCall Receipt Callback](https://github.com/nxtele/nxcloud-doc-en/wiki/FlashCall-Receipt-Callback)
 
-Short Link
+**Short Link**
 - [Generate Short Link](https://github.com/nxtele/nxcloud-doc-en/wiki/Generate-Short-Link)
 - [Query Short Link](https://github.com/nxtele/nxcloud-doc-en/wiki/Query-Short-Link)
 
-Email Verification Code
+**Email Verification Code**
 - [Send Email Verification Code](https://github.com/nxtele/nxcloud-doc-en/wiki/Send-Email-Verification-Code)
 - [Email Verification Code Receipt Callback](https://github.com/nxtele/nxcloud-doc-en/wiki/Email-Verification-Code-Receipt-Callback)
 - [Email Verification Code Record Query](https://github.com/nxtele/nxcloud-doc-en/wiki/Email-Verification-Code-Record-Query)
 
-DID Number
+**DID Number**
 - [SMS Downstream via DID Number V2](https://github.com/nxtele/nxcloud-doc-en/wiki/SMS-Downstream-via-DID-Number-V2)
 - [DID SMS Result Callback (Signed)](https://github.com/nxtele/nxcloud-doc-en/wiki/DID-SMS-Result-Callback-(Signed))
 - [DID SMS Result Callback (Unsigned)](https://github.com/nxtele/nxcloud-doc-en/wiki/DID-SMS-Result-Callback-(Unsigned))
 - [DID API Dialout With Amazon Connect](https://github.com/nxtele/nxcloud-doc-en/wiki/DID-API-Dialout-With-Amazon-Connect)
 
-Number Check
+**Number Check**
 - [Number Check API Submit](https://github.com/nxtele/nxcloud-doc-en/wiki/Number-Check-API-submit)
 - [Number Check API Query](https://github.com/nxtele/nxcloud-doc-en/wiki/Number-Check-API-query)
 - [Number Check API Callback](https://github.com/nxtele/nxcloud-doc-en/wiki/Number-Check-API-callback)
 
-WhatsApp
+**WhatsApp**
 - [Send Message](https://github.com/nxtele/nxcloud-doc-en/wiki/WhatsApp-API-mt)
 - [Mark Inbound Message as Read](https://github.com/nxtele/nxcloud-doc-en/wiki/WhatsApp-API-markMessageAsRead)
 - [Upload Media File](https://github.com/nxtele/nxcloud-doc-en/wiki/WhatsApp-API-uploadMedia)
@@ -87,11 +88,11 @@ WhatsApp
 - [Verify Verification Code](https://github.com/nxtele/nxcloud-doc-en/wiki/WhatsApp-API-checkCode)
 - [Create Local Client](https://github.com/nxtele/nxcloud-doc-en/wiki/WhatsApp-API-createClient)
 
-Viber
+**Viber**
 - [Send Message](https://github.com/nxtele/nxcloud-doc-en/wiki/Viber-API-mt)
 - [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/Viber-webhook)
 
-Private Number
+**Private Number**
 - [Submit AB Binding](https://github.com/nxtele/nxcloud-doc-en/wiki/PNS-API-bind)
 - [Unbind AB Binding](https://github.com/nxtele/nxcloud-doc-en/wiki/PNS-API-unbind)
 - [Query Opponent Number by A or B](https://github.com/nxtele/nxcloud-doc-en/wiki/PNS-API-query)
@@ -104,10 +105,10 @@ Private Number
 - [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/PNS-API-webhook)
 - [Error Codes](https://github.com/nxtele/nxcloud-doc-en/wiki/PNS-API-Error-Code)
 
-General
+**General**
 - [Balance Inquiry](https://github.com/nxtele/nxcloud-doc-en/wiki/Balance-Inquiry)
 
-NXLINK
+**NXLINK**
 - [Send WhatsApp Message](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-WhatsApp-API-send)
 - [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-WhatsApp-API-webhook)
 - [Batch Create Customers](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-saas_plat-openapi-batch_create)
