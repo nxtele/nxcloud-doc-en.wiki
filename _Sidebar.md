@@ -1,7 +1,7 @@
 SMS
 
 - [SMS Billing Standards](https://github.com/nxtele/nxcloud-doc-en/wiki/Billing-Standards)
-- [SMS Downstream Sending](https://github.com/nxtele/nxcloud-doc-en/wiki/SMS-Downstream-Sending)
+- [SMS Downstream Sending](https://github.com/nxtele/nxcloud-doc-en/wiki/SMS-Sending)
 - [SMS Fill Rate Reporting](https://github.com/nxtele/nxcloud-doc-en/wiki/SMS-Fill-Rate-Reporting)
 - [SMS Delivery Receipt Callback](https://github.com/nxtele/nxcloud-doc-en/wiki/SMS-Delivery-Receipt-Callback)
 - [SMS Record Query](https://github.com/nxtele/nxcloud-doc-en/wiki/SMS-Record-Query)
