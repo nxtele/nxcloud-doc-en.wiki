@@ -1,6 +1,6 @@
 **Brief Description:**
 
-- SMS Downstream via DID Number (V2 version)
+- Sending SMS via DID Number (V2 version)
 
 **Request Method:**
 - URL: `https://api2.nxcloud.com/didsms/mtsend`
