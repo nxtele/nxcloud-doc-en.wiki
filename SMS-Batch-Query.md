@@ -1,7 +1,7 @@
     
 **Brief Description：** 
 
-- SMSRecordQuery。Only SupportQueryRecently31DaysofSMSRecord，PleaseTimelyQuery。IfNeedFull AmountSMSRecordMaintenance，Can Also UseReceiptCallbackFunction，AutomaticReceiveDataAndSave。
+- SMS batch query. Only support query recent 31 Days of SMS Record，Please Timely Query. If Need Full records, please use webhook to get all callbacks and save it to your database.
 
 **Request Method：**
 - URL：`http://api2.nxcloud.com/api/sms/getSmsCdr`
@@ -10,10 +10,10 @@
 
 **Parameters：** 
 
-|ParametersName|Required|Type|Description|
+|Parameters Name|Required|Type|Description|
 |:----    |:---|:----- |-----   |
-|appkey   |Yes|string |SMSApplicationappkey  |
-|secretkey   |Yes|string |SMSApplicationsecretkey  |
+|appkey   |Yes|string |SMS Application appkey  |
+|secretkey   |Yes|string |SMS Application secretkey  |
 |date   |Yes|string |Date(yyyyMMdd)  |
 |page_size   |Yes|string |Quantity （Less Than1000Items） |
 |page   |Yes|string |StartPage  |
@@ -72,27 +72,27 @@ curl --location --request POST 'http://api2.nxcloud.com/api/sms/getSmsCdr' \
 }
 ```
 
- **ReturnParametersDescription** 
+ **Response Description** 
 
-|ParametersName|Type|Description|
+|Parameter Name|Type|Description|
 |:-----  |:-----|-----|
-|code |string   |InterfaceReturnValue|
-|senderid |string  |SMSsenderid |
-|body |string   |SMSContent |
-|phone |string   |Target NumberCode, WithCountry Code |
-|msgid |string   |SMSid |
+|code |string   |status code, 0 for success|
+|senderid |string  |sender / source address|
+|body |string   |content|
+|phone |string   |phone number, WithCountry Code, may not be the same format as commited |
+|msgid |string   |Message Id|
 |dr_status |string   |SubmitStatus |
-|billing_size |number   |BillingNumber |
-|billing_price |number   |BillingUnit Price |
+|billing_size |number   |billing size|
+|billing_price |number   |billing Price |
 |date |string   |SendDate |
 |dr_time |string   |drDate |
 |billing_status |string   |BillingStatus |
 |network |string   |Operator |
-|dr |string   |OperatorReceipt |  
+|dr |string   |Delivery report|  
 
  **Remarks** 
 
-- ErrorErrorCodeCode
+- Error Code
 
 |code|Description|
 |:----- |-----|
