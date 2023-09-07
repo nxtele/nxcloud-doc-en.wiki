@@ -1,12 +1,12 @@
 **Brief Description:**
 
-- Downlink SMS Interface
+- SMS Sending Interface (MT)
 
 **Request Method:**
 - URL: `http://api2.nxcloud.com/api/sms/mtsend`
 - Method: `POST`
 - Content-Type: `application/x-www-form-urlencoded`
-- curl example (With the -d parameter, the HTTP request will automatically add the header Content-Type: application/x-www-form-urlencoded and convert the request to the POST method, so -X POST can be omitted.)
+- curl example (With the -d parameter, the HTTP request will automatically add the header `Content-Type: application/x-www-form-urlencoded` and convert the request to the POST method, so -X POST can be omitted.)
 ```
 curl -d "appkey=1&secretkey=2&phone=123&content=abc" http://api2.nxcloud.com/api/sms/mtsend
 ```
