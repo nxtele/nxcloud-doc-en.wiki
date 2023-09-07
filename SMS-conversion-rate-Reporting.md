@@ -2,7 +2,7 @@
 
 - SMS conversion rate Reporting
 
-** API url：** 
+**API url:** 
 - ` http://api2.nxcloud.com/api/smsdr/conversion `
   
 **Request Method：**
