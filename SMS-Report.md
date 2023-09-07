@@ -2,7 +2,7 @@
     
 **Brief Description：** 
 
-- SMSStatementReport
+- SMS usage Report
   
 **Request Method：**
 - URL：`http://api2.nxcloud.com/api/sms/getSmsReport`
@@ -11,10 +11,10 @@
 
 **Parameters：** 
 
-|ParametersName|Required|Type|Description|
+|Parameters Name|Required|Type|Description|
 |:----    |:---|:----- |-----   |
-|appkey   |Yes|string |SMSApplicationappkey  |
-|secretkey   |Yes|string |SMSApplicationsecretkey  |
+|appkey   |Yes|string |SMS Application appkey  |
+|secretkey   |Yes|string |SMS Application secretkey  |
 |start_date   |Yes|string |StartTime（yyyy-MM-dd）  |
 |end_date   |Yes|string |EndTime （yyyy-MM-dd） |
 
@@ -47,15 +47,15 @@ curl --location --request POST 'http://api2.nxcloud.com/api/sms/getSmsReport' \
 
 |ParametersName|Type|Description|
 |:-----  |:-----|-----|
-|code |string   |InterfaceReturnValue|
-|total_fee |number   |SMSCost |
-|submit_size |number   | SMSSubmissions |
-|success_size |number   |SuccessfulNumber |
-|price_size |number   |ChargingNumber |
+|code |string   |status code, 0 for success|
+|total_fee |number   | Total fee|
+|submit_size |number   | SMS Submissions no.|
+|success_size |number   |Successful no.|
+|price_size |number   |Charging no. |
 
  **Remarks** 
 
-- ErrorErrorCodeCode
+- Error Code
 
 |code|Description|
 |:----- |-----|
