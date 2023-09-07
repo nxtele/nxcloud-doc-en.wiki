@@ -1,6 +1,6 @@
 **Brief Description：**
 
-- SMSRecordThroughmessageidSingleQuery
+- SMS Record Through messageid for a single record
 
 **Request Method：**
 - URL：`http://api2.nxcloud.com/api/sms/get`
@@ -9,12 +9,12 @@
 
 **Parameters：** 
 
-|ParametersName|Required|Type|Description|
+|Parameter Name|Required|Type|Description|
 |:----    |:---|:----- |-----   |
-|appkey   |Yes|string |SMSApplicationappkey  |
-|secretkey   |Yes|string |SMSApplicationsecretkey  |
+|appkey   |Yes|string |SMS Application appkey  |
+|secretkey   |Yes|string |SMS Application secretkey  |
 |date   |Yes|string |Date(yyyyMMdd)  |
-|messageid   |Yes|string |PleaseRequestSMSSendInterfaceTimeReturnofmessageid |
+|messageid   |Yes|string |message id|
 
 **Request Example：**
 ```shell
@@ -49,25 +49,25 @@ curl --location --request POST 'http://api2.nxcloud.com/api/sms/ge' \
 
  **ReturnParametersDescription** 
 
-|ParametersName|Type|Description|
+|Parameter Name|Type|Description|
 |:-----  |:-----|-----|
-|code |string   |InterfaceReturnValue|
-|senderid |string  |SMSsenderid |
-|body |string   |SMSContent |
-|phone |string   |Target NumberCode, WithCountry Code |
-|msgid |string   |SMSid |
-|dr_status |string   |SubmitStatus |
-|billing_size |number   |BillingNumber |
-|billing_price |number   |BillingUnit Price |
+|code |string   | Return Value|
+|senderid |string  |sender / source address |
+|body |string   |SMS Content |
+|phone |string   |Phone number, may not the same as committed |
+|msgid |string   |message id |
+|dr_status |string   |DR|
+|billing_size |number   |billing size|
+|billing_price |number   |billing Price |
 |date |string   |SendDate |
 |dr_time |string   |drDate |
-|billing_status |string   |BillingStatus |
+|billing_status |string   |Billing Status |
 |network |string   |Operator |
-|dr |string   |OperatorReceipt |  
+|dr |string   |delivery report|  
 
  **Remarks** 
 
-- ErrorErrorCodeCode
+- Error Code
 
 |code|Description|
 |:----- |-----|
