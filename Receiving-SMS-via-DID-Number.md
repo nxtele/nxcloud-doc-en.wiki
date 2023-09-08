@@ -1,11 +1,11 @@
 **Brief Description:**
 
-- SMS upstream via DID number.
+- Receiving SMS via DID Number
 
 **Request URL:**
-- Customer's SMS upstream push address: Provided by the customer. The customer's interface must be written in the following format.
+- Customer's SMS webhook push address: Provided by the customer. Must be written in the following format.
 - Example: `http://did.nxcloud.com/didsms/smsUpPushTest`
-- This push address will also be used as the delivery receipt push address for SMS downstream.
+- This webhook url will also be used as the delivery receipt api address of the sending SMS via DID phone number.
 
 **Request Method:**
 - POST, submitted in HTTP FORM format.
