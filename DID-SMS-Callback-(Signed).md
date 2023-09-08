@@ -1,15 +1,15 @@
 **Brief Description:**
 
-- SMS Upstream Result Push via DID Number
-- Callback for SMS Delivery Receipt after SMS Downstream
+Will be using for:
+- Receiving SMS via DID Number webhook
+- Delivery Receipt of sending SMS via DID number webhook
 
 **Request URL:**
-- Customer SMS Upstream Push Address: Provided by the customer, the customer interface must be written in the following format
+- Webhook: Provided by the customer, must in the following format
 - Example: `http://did.nxcloud.com/didsms/smsUpPushTest`
-- This push address is used for SMS upstream result push and SMS delivery receipt callback after SMS downstream
 
-- Push content format: Configured by the customer in the number configuration on the client side
-- Configured in JSON format, the callback will use the parameter format specified in this API document and sign it for the callback.
+- Push content format: Configured by the customer in the did number configuration on the client console.
+- If Configured in JSON format, the callback will use the parameter format specified in this API document and sign it for the callback.
 
 **Request Method:**
 - URL: `http://did.nxcloud.com/didsms/smsUpPushTest`
