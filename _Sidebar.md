@@ -39,13 +39,6 @@ Agent (Legacy)
 - [Query Phone](https://github.com/nxtele/nxcloud-doc-en/wiki/Query-Phone)
 - [Explanation of Call Hangup Reasons](https://github.com/nxtele/nxcloud-doc-en/wiki/Explanation-of-Call-Hangup-Reasons)
 
-Flash Call
-- [Send FlashCall Verification Request](https://github.com/nxtele/nxcloud-doc-en/wiki/Send-FlashCall-Verification-Request)
-- [Query Single Record](https://github.com/nxtele/nxcloud-doc-en/wiki/Query-Single-Record)
-- [Query All Records within a Certain Time Period](https://github.com/nxtele/nxcloud-doc-en/wiki/Query-All-Records-within-a-Certain-Time-Period)
-- [Report FlashCall Fill Information](https://github.com/nxtele/nxcloud-doc-en/wiki/Report-FlashCall-Fill-Information)
-- [FlashCall Receipt Callback](https://github.com/nxtele/nxcloud-doc-en/wiki/FlashCall-Receipt-Callback)
-
 Short Link
 - [Generate Short Link](https://github.com/nxtele/nxcloud-doc-en/wiki/Generate-Short-Link)
 - [Query Short Link](https://github.com/nxtele/nxcloud-doc-en/wiki/Query-Short-Link)
