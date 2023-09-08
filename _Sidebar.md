@@ -1,12 +1,12 @@
 SMS
 
 - [SMS Billing Standards](https://github.com/nxtele/nxcloud-doc-en/wiki/Billing-Standards)
-- [SMS Downstream Sending](https://github.com/nxtele/nxcloud-doc-en/wiki/SMS-Sending)
-- [SMS Fill Rate Reporting](https://github.com/nxtele/nxcloud-doc-en/wiki/SMS-conversion-rate-Reporting)
-- [SMS Delivery Receipt Callback](https://github.com/nxtele/nxcloud-doc-en/wiki/SMS-Callback)
-- [SMS Record Query](https://github.com/nxtele/nxcloud-doc-en/wiki/SMS-Record-Query)
-- [SMS Single Record Query](https://github.com/nxtele/nxcloud-doc-en/wiki/SMS-Single-Record-Query)
-- [SMS Reconciliation Statement Report](https://github.com/nxtele/nxcloud-doc-en/wiki/SMS-Report)
+- [Sending SMS](https://github.com/nxtele/nxcloud-doc-en/wiki/SMS-Sending)
+- [Report Conversion](https://github.com/nxtele/nxcloud-doc-en/wiki/SMS-conversion-rate-Reporting)
+- [Delivery Receipt Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/SMS-Callback)
+- [Batch Record Query](https://github.com/nxtele/nxcloud-doc-en/wiki/SMS-Record-Query)
+- [Single Record Query](https://github.com/nxtele/nxcloud-doc-en/wiki/SMS-Single-Record-Query)
+- [SMS Report](https://github.com/nxtele/nxcloud-doc-en/wiki/SMS-Report)
 
 Voice
 - [Upload Voice Recording File](https://github.com/nxtele/nxcloud-doc-en/wiki/Upload-Voice-Recording-File)
@@ -56,9 +56,9 @@ Email Verification Code
 - [Email Verification Code Record Query](https://github.com/nxtele/nxcloud-doc-en/wiki/Email-Verification-Code-Record-Query)
 
 DID Number
-- [SMS Downstream via DID Number V2](https://github.com/nxtele/nxcloud-doc-en/wiki/Sending-SMS-via-DID-Number-V2)
-- [DID SMS Result Callback (Signed)](https://github.com/nxtele/nxcloud-doc-en/wiki/DID-SMS-Callback-(Signed))
-- [DID SMS Result Callback (Unsigned)](https://github.com/nxtele/nxcloud-doc-en/wiki/DID-SMS-Callback-(Unsigned))
+- [Sending SMS via DID phone number](https://github.com/nxtele/nxcloud-doc-en/wiki/Sending-SMS-via-DID-Number-V2)
+- [SMS webhook (Signed)](https://github.com/nxtele/nxcloud-doc-en/wiki/DID-SMS-Callback-(Signed))
+- [SMS webhook (Unsigned)](https://github.com/nxtele/nxcloud-doc-en/wiki/DID-SMS-Callback-(Unsigned))
 - [DID API Dialout With Amazon Connect](https://github.com/nxtele/nxcloud-doc-en/wiki/DID-API-Dialout-With-Amazon-Connect)
 
 Number Check
