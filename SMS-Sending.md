@@ -1,6 +1,6 @@
 **Brief Description:**
 
-- SMS Sending Interface (MT)
+- Sending SMS (MT)
 
 **Request Method:**
 - URL: `http://api2.nxcloud.com/api/sms/mtsend`
@@ -24,7 +24,7 @@ curl -d "appkey=1&secretkey=2&phone=123&content=abc" http://api2.nxcloud.com/api
 |content   |Yes|string |SMS content, must be URL-encoded (UTF-8), up to 1000 characters |
 |source_address   |No|string |sourceaddress (must be 1-20 digits or letters)  |
 |sys_messageid   |No|string |User-defined message ID, length between 10-50 characters, type [0-9a-zA-Z-] (This field does not take effect if there are multiple phone numbers)|
-|short_link   |No|string |Short link, data comes from the short link list; if assigned here, the SMS content must contain #1# to take effect, please note  |
+|short_link   |No|string |Short link, from nxcloud short link list; if not empty, the SMS content must contain #1# to take effect, please note  |
 |linkVerbose   |No|string |This parameter is set to collect user click behavior. If user click behavior is selected, the number information of the clicked short link can be viewed in the console. Parameter: 1: collect; 0: do not collect. The default is to collect|
 |dr_url   |No|string |DR push address (If the SMS application also has a DR push address configured, the DR will be pushed to the address configured in this interface; (This field does not take effect if there are multiple phone numbers, please contact NOC to set it to the specific SMS application) |
 |ext   |No|string |Transparent field, this field is custom information, and will be returned as it is in the receipt. Only supports HTTP requests (This field does not take effect if there are multiple phone numbers)|
