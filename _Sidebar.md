@@ -84,8 +84,8 @@ Viber
 - [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/Viber-webhook)
 
 Zalo ZNS
-- [Send Message](https://github.com/nxtele/nxcloud-doc-en/wiki/ZaloZNS-API-mt)
-- [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/ZaloZNS-webhook)
+- [Send Message](https://github.com/nxtele/nxcloud-doc-en/wiki/Zalo-API-mt)
+- [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/Zalo-webhook)
 
 Private Number
 - [Submit AB Binding](https://github.com/nxtele/nxcloud-doc-en/wiki/PNS-API-bind)
