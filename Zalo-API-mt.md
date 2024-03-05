@@ -7,7 +7,7 @@ Initiate messaging service to Zalo numbers via API
 
 ## Authentication Mechanism
 
-Please refer to the authentication rules at the specified address：[[The API interface invocation conventions]](zalo zns/API auth basics.md)
+Please refer to the authentication rules at the specified address：[[The API interface invocation conventions]](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)
 
 ## Required Parameters
 
