@@ -39,7 +39,14 @@ Please refer to the following link for authentication rules: [API Interface Call
 
 | Parameter Name | Type       | Required | Example | Description                       |
 | -------------- | ---------- | -------- | ------- | --------------------------------- |
+context | JsonObject | No | [See Request Example](#text-message-request-example) | This object contains the message ID you are responding to from the previous messages.
 | text           | JsonObject | No       | [See Request Example](#text-message-request-example) | Text message content, required when type=text |
+
+- context object parameters:
+
+| Parameter Name | Type   | Required | Example | Description                       |
+| -------------- | ------ | -------- | ------- | --------------------------------- |
+| message_id           | String | Yes      | -       | message ID. |
 
 - text object parameters:
 
@@ -194,6 +201,23 @@ Body (application/json) parameters:
     "recipient_type": "individual",
     "to": "86136xxxx9759",
     "type": "text",
+    "text": {
+        "body": "text-message-content",
+        "preview_url": false
+    }
+}
+```
+```json
+{
+    "appkey": "f543ertg",
+    "business_phone": "185xxxx8399",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "text",
+    "context": {
+        "message_id": "wa.dfdadadfdfdfdcaxxxxxx"
+    },
     "text": {
         "body": "text-message-content",
         "preview_url": false
