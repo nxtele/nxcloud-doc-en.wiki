@@ -181,6 +181,18 @@ Body parameters:
 }
 ```
 
+#### Message sending failed
+
+##### Error code description
+
+| code  | message                        | solution                                       |
+| ----- | ------------------------------ | ---------------------------------------------- |
+| 9001  | System business error          | Platform error, please contact relevant personnel for troubleshooting                   |
+| 10000 | Meta Error                     | WhatsApp official sending error, please refer to meta_code, title for details |
+| 10001 | Wa Engine Error                | WhatsApp-Engine upstream error, please contact relevant personnel to troubleshoot    |
+| 10002 | Wa Engine Send Message Timeout | WhatsApp-Engine sending timeout, please contact relevant personnel to troubleshoot    |
+
+
 ## Message Reply
 For scenarios where WhatsApp users send messages to merchant numbers, it provides the push of inbound message information.
 
@@ -659,5 +671,213 @@ Body parameters:
   ],
   "merchant_phone": "86176xxxx0819",
   "messaging_product": "whatsapp"
+}
+```
+
+## Template status update
+
+### Template approved
+
+```json
+{
+	"value": {
+		"business_phone": "1669xxxx193",
+		"wabaId": "1049513xxxx7327",
+		"event": "APPROVED",
+		"time": 1713313467,
+		"message_template_id": "1370101990353470",
+		"message_template_name": "lostgreethungarian20",
+		"message_template_language": "hu",
+		"reason": "NONE"
+	},
+	"field": "message_template_status_update"
+}
+```
+
+### Template rejected
+
+```json
+{
+	"value": {
+		"business_phone": "1669xxxx193",
+                "wabaId": "1049513xxxx7327",
+		"event": "REJECTED",
+		"time": 1713165587,
+		"message_template_id": "1084366229523542",
+		"message_template_name": "mulanfreeen",
+		"message_template_language": "en",
+		"reason": "INCORRECT_CATEGORY"
+	},
+	"field": "message_template_status_update"
+}
+```
+
+### Templates scheduled to be disabled
+
+```json
+{
+  "field": "message_template_status_update",
+  "value": { 
+      "business_phone": "1669xxxx193",
+      "wabaId": "1049513xxxx7327",
+      "event": "FLAGGED",
+      "message_template_id": "TEMPLATE-ID", 
+      "message_template_name": "My message template",
+      "message_template_language": "en-US",
+      "reason": null,
+      "disable_info": {
+          "disable_date": "DATE",
+      }
+ }
+```
+
+### Template is paused
+
+```json
+{
+	"value": {
+                "business_phone": "1669xxxx193",
+                "wabaId": "1049513xxxx7327",
+		"event": "PAUSED",
+		"message_template_id": 6048,
+		"message_template_name": "welcome",
+		"message_template_language": "en_US",
+		"reason": "NONE",
+		"other_info": {
+			"title": "SECOND_PAUSE",
+			"description": "Your WhatsApp message template has been paused for 6 hours until Aug 31 at 12:47 AM UTC because it continued to have issues."
+		}
+	},
+	"field": "message_template_status_update"
+}
+```
+
+### Template message to be deleted
+
+```json
+{
+	"value": {
+                "business_phone": "1669xxxx193",
+                "wabaId": "1049513xxxx7327",
+		"event": "PENDING_DELETION",
+		"message_template_id": 1137,
+		"message_template_name": "<MY_TEMPLATE_NAME>",
+		"message_template_language": "en_US",
+		"reason": "NONE"
+	},
+	"field": "message_template_status_update"
+}
+```
+
+## WABA account update
+
+### Sandbox number upgraded to verified account
+
+```json
+{
+	"value": {
+	        "business_phone": "1669xxxx193",
+                "wabaId": "1049513xxxx7327",
+		"phone_number": "PHONE_NUMBER",
+		"event": "VERIFIED_ACCOUNT"
+	},
+        "field": "account_update"
+}
+```
+
+### WhatsApp business account banned
+
+```json
+{
+	"value": {
+                "business_phone": "1669xxxx193",
+                "wabaId": "1049513xxxx7327",
+		"event": "DISABLED_UPDATE",
+		"ban_info": {
+			"waba_ban_state": [
+				"SCHEDULE_FOR_DISABLE",
+				"DISABLE",
+				"REINSTATE"
+			],
+			"waba_ban_date": "DATE"
+		}
+	},
+        "field": "account_update"
+}
+```
+
+### WhatsApp business account policy violation
+
+```json
+{
+	"value": {
+                "business_phone": "1669xxxx193",
+                "wabaId": "1049513xxxx7327",
+		"event": "ACCOUNT_VIOLATION",
+		"violation_info": {
+			"violation_type": "VIOLATION_TYPE"
+		}
+	},
+	"field": "account_update"
+}
+```
+
+### WhatsApp Business account restricted due to policy violation
+
+```json
+{
+	"value": {
+	        "business_phone": "1669xxxx193",
+                "wabaId": "1049513xxxx7327",
+		"event": "ACCOUNT_RESTRICTION",
+		"restriction_info": [
+			{
+				"restriction_type": "RESTRICTED_BIZ_INITIATED_MESSAGING" | "RESTRICTION_ON_ADD_PHONE_NUMBER_ACTION"| "RESTRICTED_CUSTOMER_INITIATED_MESSAGING",
+				"expiration": "TIMESTAMP"
+			}
+		]
+	},
+	"field": "account_update"
+}
+```
+
+### WhatsApp business account review completed
+
+```json
+{
+	"value": {
+	   "business_phone": "1669xxxx193",
+           "wabaId": "1049513xxxx7327",
+	   "decision": "APPROVED"
+	},
+        "field": "account_review_update"
+}
+```
+
+### WhatsApp business account deleted
+
+```json
+{
+	"value": {
+             "business_phone": "1669xxxx193",
+             "wabaId": "1049513xxxx7327",
+	     "phone_number": "1669xxxx193",
+	     "event": "ACCOUNT_DELETED"
+	},
+	"field": "account_update"
+}
+```
+
+### WhatsApp business account removed from partners
+
+```json
+{
+	"value": {
+		"business_phone": "1669xxxx193",
+                "wabaId": "1049513xxxx7327",
+		"phone_number": "1669xxxx193",
+		"event": "PARTNER_REMOVED"
+	},
+	"field": "account_update"
 }
 ```
