@@ -60,7 +60,7 @@ Body (application/json) parameters:
 {
   "reqId": "9834904964284198A05BE414383621E8",
   "code": 0,
-  "msg": "请求成功",
+  "msg": "Request successful",
   "data": {
     "callId": "6a1e3d5cbbc675f8b74154e5a0d8f666"
   }
@@ -73,7 +73,7 @@ Body (application/json) parameters:
 {
     "reqId": "78db27d91ebd46e1e52135e2239b03bc",
     "code": 41000,
-    "msg": "参数错误或为空",
+    "msg": "Parameter error or empty",
     "data": {}
 }
 ```
