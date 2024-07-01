@@ -40,12 +40,12 @@ curl --location --request POST 'http://api.nxcloud.com/api/voiceSms/getUserFileU
         "rows": [
             {
                 "gmt_create": "2019-05-28 20:05:32",
-                "file_name": "录音 (1).mp3",
+                "file_name": "Record(1).mp3",
                 "url": "https://nxcloudhk.oss-cn-hongkong.aliyuncs.com/voice_group/1559045130474.mp3"
             },
             {
                 "gmt_create": "2019-05-28 20:04:32",
-                "file_name": "录音 (2).mp3",
+                "file_name": "Record(2).mp3",
                 "url": "https://nxcloudhk.oss-cn-hongkong.aliyuncs.com/voice_group/1559045070373.mp3"
             }
         ]
