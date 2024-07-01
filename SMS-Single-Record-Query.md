@@ -38,9 +38,9 @@ curl --location --request POST 'http://api2.nxcloud.com/api/sms/ge' \
         "dr_time": "2021-06-28 09:00:00",
         "billing_price": 0.0,
         "msgid": "xxxxxxxxxxxxxxxxxxxxxxxx",
-        "billing_status": "No",
+        "billing_status": "UnBilled",
         "body": "hello, your code is 888888",
-        "dr_status": "Successful",
+        "dr_status": "Success",
         "dr": "DELIVRD",
         "network": "PT TELEKOMUNIKASI SELULAR"
     }
@@ -56,12 +56,12 @@ curl --location --request POST 'http://api2.nxcloud.com/api/sms/ge' \
 |body |string   |SMS Content |
 |phone |string   |Phone number, may not the same as committed |
 |msgid |string   |message id |
-|dr_status |string   |DR|
+|dr_status |string   |DR(Success,Fail)|
 |billing_size |number   |billing size|
 |billing_price |number   |billing Price |
 |date |string   |SendDate |
 |dr_time |string   |drDate |
-|billing_status |string   |Billing Status |
+|billing_status |string   |Billing Status(Billed,UnBilled) |
 |network |string   |Operator |
 |dr |string   |delivery report|  
 
