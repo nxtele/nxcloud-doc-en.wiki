@@ -305,8 +305,8 @@ Body (application/json) parameters:
     "location": {
         "latitude": "22.550802897696343",
         "longitude": "113.93844723701477",
-        "name": "广东深圳",
-        "address": "科兴科学园"
+        "name": "Guangdong, Shenzhen",
+        "address": "Kexing Science Park"
     }
 }
 ```
