@@ -69,3 +69,14 @@ Code | Message | Description
 -- | -- | --
 0 | Success | 
 -1 | Failure | Please contact technical personnel to troubleshoot the issue.
+1000~100X | Authentication failed | For more information, please refer to the API authentication section.
+1100 | Customer does not exist / Status is unavailable | Account status abnormal. Please contact the business personnel to resolve the account issue.
+9000 | Request parameter error | Parameter missing. Please check the required parameters.
+9001 | System business error | System business error. Please contact technical personnel to troubleshoot the issue.
+9002 | Phone number error | Illegal number. Please check the correctness of the number.
+9003 | Customer APP does not exist / Status is unavailable | Application status abnormal. Please contact the business personnel to address the cloud platform application creation/disabling issue.
+9004 | Customer APP does not have quotation | Application pricing missing. Please contact the business personnel to address the application pricing issue.
+9005 | Missing customer APP routes | Application routing missing. Please contact technical personnel to investigate the route.
+17009 | Zalo vendor token does not exist | Vendor Journey Token quotation does not exist
+17010 | Zalo vendor token status is unavailable | Vendor Journey Token quotation status is unavailable
+9999 | Unknown error | Please contact technical personnel to troubleshoot the issue.
