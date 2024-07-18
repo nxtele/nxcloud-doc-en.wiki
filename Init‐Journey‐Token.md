@@ -77,6 +77,7 @@ Code | Message | Description
 9003 | Customer APP does not exist / Status is unavailable | Application status abnormal. Please contact the business personnel to address the cloud platform application creation/disabling issue.
 9004 | Customer APP does not have quotation | Application pricing missing. Please contact the business personnel to address the application pricing issue.
 9005 | Missing customer APP routes | Application routing missing. Please contact technical personnel to investigate the route.
+9010 | Rate limit exceeded | Rate limit exceeded
 17009 | Zalo vendor token does not exist | Vendor Journey Token quotation does not exist
 17010 | Zalo vendor token status is unavailable | Vendor Journey Token quotation status is unavailable
 9999 | Unknown error | Please contact technical personnel to troubleshoot the issue.
