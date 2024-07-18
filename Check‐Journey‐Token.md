@@ -70,3 +70,7 @@ Code | Message | Description
 -- | -- | --
 0 | Success | 
 -1 | Failure | Please contact technical personnel to troubleshoot the issue.
+9003 | Customer APP does not exist / Status is unavailable | Application status is abnormal, contact business personnel to handle cloud platform application creation/disablement issues
+9005 | Missing customer APP routes | Supplier application does not exist
+9010 | Rate limit exceeded | Rate limit exceeded
+17008 | Zalo get journey token error({0}) | Token verification exception
