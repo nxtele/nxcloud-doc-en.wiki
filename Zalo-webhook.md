@@ -12,12 +12,12 @@ After sending a Zalo ZNS message, receive a callback for the message status.
 
 Parameter | Type | Description
 -- | -- | --
-status | String | Receipt Status ([delivered](#delivered)）
+status | String | Receipt Status ([delivered](#delivered),[journey_acknowledged](#journey_acknowledged)）
 requestId | String | Message sending request ID
 code | Number | status code([Status code description](#status-code-description)）
 message | String | Status code information
 sendTime | String | Send time
-cost | Object | Fee Information ([delivered](#delivered) show）
+cost | Object | Fee Information ([delivered](#delivered),[journey_acknowledged](#journey_acknowledged) show）
 
 - cost json obj:
 
@@ -43,6 +43,24 @@ originalPrice | Number | original price
 }
 ```
 
+#### journey_acknowledged
+```json
+{
+  "status": "journey_acknowledged",
+  "requestId": "2bd05ee1172ee275bb3a",
+  "code": 17006,
+  "message": "The journey begins to be charged",
+  "oaId": "30418xxxxxx05770721",
+  "journeyId": "126052xxxx58967296",
+  "appId": "33101xxxx80048",
+  "timestamp": "1720602861913",
+  "cost": {
+    "currency": "EUR",
+    "originalPrice": 130
+  }
+}
+```
+
 
 ## Status code description
 
@@ -60,3 +78,4 @@ code | message | Description
 17003 | Zalo message has delivered | message has delivered
 17004 | Zalo send error | Zalo official sending failure error message
 17005 | Zalo engine api timeout | Zalo send timeout
+17005 | The journey begins to be charged | Zalo Journey Token billing confirmation
