@@ -12,12 +12,12 @@ After sending a Zalo ZNS message, receive a callback for the message status.
 
 Parameter | Type | Description
 -- | -- | --
-status | String | Receipt Status ([delivered](#delivered),[journey_acknowledged](#journey_acknowledged)）
+status | String | Receipt Status ([delivered](#delivered),[journey_acknowledged](#journey_acknowledged),[journey_time_out](#journey_time_out)）
 requestId | String | Message sending request ID
 code | Number | status code([Status code description](#status-code-description)）
 message | String | Status code information
 sendTime | String | Send time
-cost | Object | Fee Information ([delivered](#delivered),[journey_acknowledged](#journey_acknowledged) show）
+cost | Object | Fee Information ([delivered](#delivered),[journey_acknowledged](#journey_acknowledged),[journey_time_out](#journey_time_out) show）
 
 - cost json obj:
 
@@ -60,7 +60,18 @@ originalPrice | Number | original price
   }
 }
 ```
-
+#### journey_time_out
+```json
+{
+    "status": "journey_time_out",
+    "code": 17007,
+    "message": "Journey expires and has never been used",
+    "journeyId": "126051xxxxxx4045952",
+    "appId": "33101xxxxxx45180048",
+    "oaId": "30418xxxxxx05770721",
+    "timestamp": "1721206920581"
+}
+```
 
 ## Status code description
 
