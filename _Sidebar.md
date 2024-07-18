@@ -86,6 +86,7 @@ Viber
 Zalo ZNS
 - [Send Message](https://github.com/nxtele/nxcloud-doc-en/wiki/Zalo-API-mt)
 - [Init Journey Token](https://github.com/nxtele/nxcloud-doc-en/wiki/Init‐Journey‐Token)
+- [Check Journey Token](https://github.com/nxtele/nxcloud-doc-en/wiki/Check‐Journey‐Token)
 - [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/Zalo-webhook)
 
 Private Number
