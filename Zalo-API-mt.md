@@ -39,6 +39,7 @@ messageData | JsonObject | yes | [Refer to the request example](#Example Request
 Parameter | Datatype | Mandatory | Example Value | Description
 -- | -- | -- | -- | --
 templateId | String| yes | 133214 | ID of the template you want to use
+journeyToken | String| no | xOZTk-513uRxumUxxxx..... | Sending a journey message is required
 templateData | JsonObject | yes | [Refer to the template request example](#Example Request) | Zalo template variable parameters
 
 ***
@@ -55,6 +56,23 @@ body（application/json）parameters：
     "phone": "843xxxx9945",
     "messageData": {
         "templateId":"3121234",
+        "templateData": {
+            "customer_name": "ZJC",
+            "registered_code": "012432",
+            "registered_date": "20/03/2020"
+        }
+    }
+}
+```
+
+```json
+{
+    "appkey": "cWF32dfsa",
+    "functionType": "template",
+    "phone": "843xxxx9945",
+    "messageData": {
+        "templateId":"3121777",
+        "journeyToken":"xOZTk-513uRxumUxxxx.....",
         "templateData": {
             "customer_name": "ZJC",
             "registered_code": "012432",
