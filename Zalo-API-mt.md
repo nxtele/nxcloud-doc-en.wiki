@@ -49,6 +49,8 @@ templateData | JsonObject | yes | [Refer to the template request example](#Examp
 ### Template Example Request
 
 body（application/json）parameters：
+
+#### Normal ZNS messages
 ```json
 {
     "appkey": "cWF32dfsa",
@@ -65,6 +67,7 @@ body（application/json）parameters：
 }
 ```
 
+#### ZNS Journey messages
 ```json
 {
     "appkey": "cWF32dfsa",
