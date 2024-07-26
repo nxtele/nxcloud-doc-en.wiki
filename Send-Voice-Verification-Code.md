@@ -19,6 +19,8 @@
 |show_phone   |Yes|string |Number to be displayed (enter any number of digits, the actual displayed number may be modified)  |
 |content   |Yes|string |Text content; if you need to broadcast a verification code, separate the digits with '-' (e.g., 1-2-3-4-5-6); the content needs to be URL-encoded (UTF-8) |
 |lang   |Yes|string |Language code (refer to the table below), zh (Chinese), only pass the abbreviation in English, such as zh, en |
+|ext   |No|string | Custom extension fields for customers, it will return on the webhook|
+
 
 **Request Example:**
 ```shell
@@ -29,7 +31,8 @@ curl --location --request POST 'http://api2.nxcloud.com/api/voiceSms/versend' \
 --data-urlencode 'country_code=62' \
 --data-urlencode 'show_phone=123456' \
 --data-urlencode 'content=asdfghjk' \
---data-urlencode 'lang=en'
+--data-urlencode 'lang=en' \
+--data-urlencode 'ext=ext123' \
 ```
 
 **Response Example:**
