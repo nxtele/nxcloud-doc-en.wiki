@@ -50,6 +50,7 @@
 | result             | Yes      | string | Sending result: Successful connection/Unsuccessful connection |
 | hangup_cause       | Yes      | string | [Call hangup cause](https://github.com/nxtele/http-api-document/wiki/%E5%91%BC%E5%8F%AB%E6%8C%82%E6%96%AD%E5%8E%9F%E5%9B%A0%E8%A7%A3%E9%87%8A) |
 | hangup_disposition | Yes      | string | Termination reason: send_cancel=caller timeout; recv_refuse=called party refusal; recv_bye=called party hangup; send_bye=caller hangup; other=other |
+| ext | No      | string | Custom extension fields passed in during API calls |
 
 **Push Example:**
 
