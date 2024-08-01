@@ -29,7 +29,7 @@ Please refer to the following link for authentication rules: [API Interface Call
 | business_phone   | String | Yes      | 86158xxxx1795 | Merchant's WhatsApp phone number, including country code. e.g., 86158xxxx1795 |
 | messaging_product | String | Yes      | whatsapp | Channel for sending messages, must be "whatsapp" when sending WhatsApp messages |
 | file             | file   | Yes      | -       | Media file                                                  |
-| type             | String | Yes      | [Refer to Media File Format Description](#media-file-format-description) | Upload type of the media file |
+| type             | String | Yes      | [Refer to Media File Format Description](#media-file-format-description) | The formats of media files to be uploaded, support: image/jpeg, image/png, audio/aac, audio/mp4..., for details, see "Supported Formats" in the media file description |
 
 ## Request Example
 Body (multipart/form-data) parameters:
