@@ -12,12 +12,12 @@ After sending a Zalo ZNS message, receive a callback for the message status.
 
 Parameter | Type | Description
 -- | -- | --
-status | String | Receipt Status ([delivered](#delivered),[journey_acknowledged](#journey_acknowledged),[journey_time_out](#journey_time_out)）
+status | String | Receipt Status ([success](#success),[delivered](#delivered),[journey_acknowledged](#journey_acknowledged),[journey_time_out](#journey_time_out)）
 requestId | String | Message sending request ID
 code | Number | status code([Status code description](#status-code-description)）
 message | String | Status code information
 sendTime | String | Send time
-cost | Object | Fee Information ([delivered](#delivered),[journey_acknowledged](#journey_acknowledged),[journey_time_out](#journey_time_out) show）
+cost | Object | Fee Information ([success](#success),[delivered](#delivered),[journey_acknowledged](#journey_acknowledged),[journey_time_out](#journey_time_out) show）
 
 - cost json obj:
 
@@ -27,6 +27,32 @@ currency | String | currency
 originalPrice | Number | original price
 
 ### Receipt Examples
+
+#### success
+```json
+{
+    "status": "success",
+    "requestId": "zalomid.a941ccf8dd374dafxxxxxxacbe7a6ea5",
+    "code": 0,
+    "message": "Successfully sent.",
+    "sendTime": "2024-05-01 10:12:39",
+    "zaloRes": {
+        "sysMsg": "Successfully sent.",
+        "cusMsg": "Successfully sent.",
+        "error": 0,
+        "message": "Success",
+        "data": {
+            "sent_time": "1714529559833",
+            "sending_mode": "1",
+            "msg_id": "5c4ee6axxxxxx9692026",
+            "quota": {
+                "remainingQuota": "4999",
+                "dailyQuota": "5000"
+            }
+        }
+    }
+}
+```
 
 #### delivered
 ```json
@@ -77,6 +103,7 @@ originalPrice | Number | original price
 
 code | message | Description
 -- | -- | --
+1100 | Successfully sent.	 | Message submitted successfully submitted zalo.
 1100 | Customer does not exist / Status is unavailable | Account status abnormal. Please contact the business personnel to resolve the account issue.
 1102 | Insufficient balance | Insufficient account balance. Please contact the business personnel to recharge.
 9000 | Request parameter error | Parameter missing. Please check the required parameters.
