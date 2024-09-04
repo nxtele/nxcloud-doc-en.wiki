@@ -1,6 +1,6 @@
 # Webhook
 
-For the provided webhook URL, it supports the delivery of WhatsApp-related push messages for [Status Reply](#status-reply) and [Message Reply](#message-reply) in the WhatsApp business context.
+For the provided webhook URL, it supports the delivery of WhatsApp-related push messages for [Status Reply](#status-reply) and [Message Reply](#message-reply) and [Template status update](#template-status-update), [WABA account update](#waba-account-update) in the WhatsApp business context.
 
 - URL: `webhook_url`
 - Method: `POST`
@@ -56,6 +56,7 @@ Body parameters:
 | Parameter Name | Type    | Description |
 | -------------- | ------- | ----------- |
 | code           | Integer | Error code  |
+| meta_code           | Integer | Meta Error code  |
 | title          | String  | Error message |
 
 - cost object parameters:
@@ -192,6 +193,28 @@ Body parameters:
 | 10001 | Wa Engine Error                | WhatsApp-Engine upstream error, please contact relevant personnel to troubleshoot    |
 | 10002 | Wa Engine Send Message Timeout | WhatsApp-Engine sending timeout, please contact relevant personnel to troubleshoot    |
 
+
+```json
+{
+    "statuses": [
+        {
+            "id": "wamid.2e27ab39dbxxxxxxxb124a74b8",
+            "errors": [
+                {
+                    "code": 9001,
+                    "title": "System business error()"
+                }
+            ],
+            "recipient_id": "3934xxxxx6000",
+            "status": "failed",
+            "timestamp": "1723604140"
+        }
+    ],
+    "business_phone": "8523xxxxx862",
+    "messaging_product": "whatsapp"
+}
+```
+
 ```json
 {
   "statuses": [
@@ -268,25 +291,7 @@ Body parameters:
 	]
 }
 ```
-```json
-{
-	"statuses": [
-		{
-			"id": "wamid.f4db92b1ce074156967ca64dfb9b500f",
-			"errors": [
-				{
-					"code": 10000,
-					"meta_code": 131026,
-					"title": "Meta Error((#131026) Receiver is incapable of receiving this message)"
-				}
-			],
-			"recipient_id": "96650xxxx431",
-			"status": "failed",
-			"timestamp": "1713491340"
-		}
-	]
-}
-```
+
 ```json
 {
 	"statuses": [
@@ -402,7 +407,303 @@ Body parameters:
 }
 
 ```
-
+```json
+{
+    "statuses": [
+        {
+            "id": "wamid.8caca9c7fxxxxxxxx2cd1a9a2111",
+            "errors": [
+                {
+                    "code": 10001,
+                    "title": "Wa Engine Error(获取meta message id 失败)"
+                }
+            ],
+            "recipient_id": "386xxxx1268",
+            "status": "failed",
+            "timestamp": "1723500463"
+        }
+    ],
+    "business_phone": "852664xxxx105",
+    "messaging_product": "whatsapp"
+}
+```
+```json
+{
+    "statuses": [
+        {
+            "id": "wamid.807ff7e5026d4a4xxxx532a244232444",
+            "errors": [
+                {
+                    "code": 10002,
+                    "title": "Wa Engine Send Message Timeout"
+                }
+            ],
+            "recipient_id": "417xxxx9752",
+            "status": "failed",
+            "timestamp": "1723337517"
+        }
+    ],
+    "business_phone": "852xxxx3862",
+    "messaging_product": "whatsapp"
+}
+```
+## Meta Webhook Failed
+```json
+{
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "852xxxx3862",
+        "phone_number_id": "161169xxxx19812"
+    },
+    "statuses": [
+        {
+            "meta_message_id": "wamid.HBgMMzkzNTA1OTYxxxxxxERgSMTJEQjQzNEYwRUEzNUI3ODY1AA==",
+            "id": "wamid.4e03bc5bc12d4xxxxa51a9380c4bfb6",
+            "recipient_id": "3935xxxx2976",
+            "status": "failed",
+            "timestamp": "1723337288",
+            "errors": [
+                {
+                    "code": 131026,
+                    "title": "Message Undeliverable."
+                }
+            ]
+        }
+    ],
+    "app_id": "xxx",
+    "business_phone": "852xxxx3862",
+    "merchant_phone": "852xxxx3862",
+    "channel": 2
+}
+```
+```json
+{
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "852xxxx3862",
+        "phone_number_id": "161169xxxx19812"
+    },
+    "statuses": [
+        {
+            "meta_message_id": "wamid.HBgMOTY2NTU3ODk1OTIzxxxxxxxGRjFFNzNFRUE1N0YxRDQyAA==",
+            "id": "wamid.eb78c85b970f4xxxxfdaba8a0f350128",
+            "recipient_id": "9665xxxx5923",
+            "status": "failed",
+            "timestamp": "1723337111",
+            "errors": [
+                {
+                    "code": 131053,
+                    "title": "Unsupported Image mime type image/webp. Please use one of image/png, image/jpeg."
+                }
+            ]
+        }
+    ],
+    "app_id": "xxx",
+    "business_phone": "852xxxx3862",
+    "merchant_phone": "852xxxx3862",
+    "channel": 2
+}
+```
+```json
+{
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "852xxxx3313",
+        "phone_number_id": "24094xxxx439281"
+    },
+    "statuses": [
+        {
+            "meta_message_id": "wamid.HBgLODUyNTQxxxxxxxxI5MTkwRkIzQTlBMEY3RDQ0NjYA",
+            "id": "wamid.30bf536d5ad6xxxxxxe144dcf31",
+            "recipient_id": "852xxxxx409",
+            "status": "failed",
+            "timestamp": "1723345890",
+            "errors": [
+                {
+                    "code": 130472,
+                    "title": "Failed to send message because this user's phone number is part of an experiment",
+                    "href": "https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes/"
+                }
+            ]
+        }
+    ],
+    "app_id": "xxx",
+    "business_phone": "852xxxxx313",
+    "merchant_phone": "852xxxxx313",
+    "channel": 2
+}
+```
+```json
+{
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "6221xxxx0365",
+        "phone_number_id": "10652xxxx19185"
+    },
+    "statuses": [
+        {
+            "meta_message_id": "wamid.HBgNNjI4NTIzNjg5ODAzNhUCABIYIDxxxxxxxxxxxxxxxxxxxTJFNEVFNDIyNDJCRDE4MzUzAA==",
+            "id": "wamid.HBgNNjI4NTIzNjg5ODAzNhUCABIYIDxxxxxxxxxxxxxxxxxxxTJFNEVFNDIyNDJCRDE4MzUzAA==",
+            "recipient_id": "62852xxxx8036",
+            "status": "failed",
+            "timestamp": "1723370701",
+            "errors": [
+                {
+                    "code": 131052,
+                    "title": "Incoming media file validation failed or the received media is in incorrect format, please ask the sender to resend the media message."
+                }
+            ]
+        }
+    ],
+    "app_id": "xxx",
+    "business_phone": "62852xxxx8036",
+    "merchant_phone": "62852xxxx8036",
+    "channel": 2
+}
+```
+```json
+{
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "62852xxxx8036",
+        "phone_number_id": "271352389392750"
+    },
+    "statuses": [
+        {
+            "meta_message_id": "wamid.HBgKNTkyNjIxMzcxMRsxxxxxxxxFNkI5MkVDMDlCMUY5OTE1QgA=",
+            "id": "wamid.870f44e7a4xxxxxxxx4a7763938e7009",
+            "recipient_id": "5926213711",
+            "status": "failed",
+            "timestamp": "1723441066",
+            "errors": [
+                {
+                    "code": 131009,
+                    "title": "Cannot react to a message if it's more than 30 days old or doesn't correspond to any message in the conversation."
+                }
+            ]
+        }
+    ],
+    "app_id": "xxx",
+    "business_phone": "62852xxxx8036",
+    "merchant_phone": "62852xxxx8036",
+    "channel": 2
+}
+```
+```json
+{
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "62852xxxx8036",
+        "phone_number_id": "10347xxxx349406"
+    },
+    "statuses": [
+        {
+            "meta_message_id": "wamid.HBgNNDkxNTIwNjYxMDI5MhUCABEYEkFGNzUwMDExNDAyQUQ0OUY4QwA=",
+            "id": "wamid.db05dcfd6a5347ac9d97c27e5e7ab68d",
+            "recipient_id": "4915206610292",
+            "status": "failed",
+            "timestamp": "1723444780",
+            "errors": [
+                {
+                    "code": 131047,
+                    "title": "Message failed to send because more than 24 hours have passed since the customer last replied to this number.",
+                    "href": "https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes/"
+                }
+            ]
+        }
+    ],
+    "app_id": "xxx",
+    "business_phone": "62852xxxx8036",
+    "merchant_phone": "62852xxxx8036",
+    "channel": 2
+}
+```
+```json
+{
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "62852xxxx8036",
+        "phone_number_id": "268080186388284"
+    },
+    "statuses": [
+        {
+            "meta_message_id": "wamid.HBgMOTcxNTAzMTEwOxxxxxxxxx0ODJEN0ZFRUU4AA==",
+            "id": "wamid.e5fee94051bf4929xxxx31beb6821",
+            "recipient_id": "971503110900",
+            "status": "failed",
+            "timestamp": "1723464255",
+            "errors": [
+                {
+                    "code": 131000,
+                    "title": "Something went wrong."
+                }
+            ]
+        }
+    ],
+    "app_id": "xxx",
+    "business_phone": "62852xxxx8036",
+    "merchant_phone": "62852xxxx8036",
+    "channel": 2
+}
+```
+```json
+{
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "852664xxxx105",
+        "phone_number_id": "277xxxxxxxxx8733"
+    },
+    "statuses": [
+        {
+            "meta_message_id": "wamid.HBgNNjI4MjI3Nzg4OTU5ORUCxxxxxxxxxM3QzlERDUxQjNBQQA=",
+            "id": "wamid.f40485e53bd1xxxxxxxxxc669c3a",
+            "recipient_id": "6282xxxxxxx9599",
+            "status": "failed",
+            "timestamp": "1723616606",
+            "errors": [
+                {
+                    "code": 131031,
+                    "title": "Business account has been locked.",
+                    "href": "https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes/"
+                }
+            ]
+        }
+    ],
+    "app_id": "xxx",
+    "business_phone": "852664xxxx105",
+    "merchant_phone": "852664xxxx105",
+    "channel": 2
+}
+```
+```json
+{
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "852664xxxx105",
+        "phone_number_id": "17205xxxxx1593"
+    },
+    "statuses": [
+        {
+            "meta_message_id": "wamid.HBgLMzM3NjIxNjxxxxxxxxxxxxxjg4RUQyRUFBNjFFOTUA",
+            "id": "wamid.61e1f287fxxxxxxx1e37e75adaa6",
+            "recipient_id": "337xxxxx383",
+            "status": "failed",
+            "timestamp": "1723639940",
+            "errors": [
+                {
+                    "code": 131048,
+                    "title": "Message failed to send because there are restrictions on how many messages can be sent from this phone number.This may be because too many previous messages were blocked or flagged as spam.",
+                    "href": "https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes/"
+                }
+            ]
+        }
+    ],
+    "app_id": "xxx",
+    "business_phone": "852664xxxx105",
+    "merchant_phone": "852664xxxx105",
+    "channel": 2
+}
+```
 
 ## Message Reply
 For scenarios where WhatsApp users send messages to merchant numbers, it provides the push of inbound message information.
@@ -437,7 +738,8 @@ Body parameters:
 | from           | String              | Sender's WhatsApp ID |
 | id             | String              | Message identifier, this ID can be used to mark the message as read |
 | timestamp      | String              | Message receive timestamp |
-| type           | String              | Supported message types:<br>1. text<br>2. image<br>3. video<br>4. voice<br>5. audio<br>6. document<br>7. location<br>8. sticker |
+| type           | String              | Supported message types:<br>1. text<br>2. image<br>3. video<br>4. voice<br>5. audio<br>6. document<br>7. location<br>8. sticker <br> 9. interactive <br> 10. order <br> 11.referral <br> 12.reaction   |
+| context           | JsonObject          | Only exists if the user replies to or interacts with one of your messages |
 | cost           | JsonObject          | Cost information |
 
 - cost object parameters:
@@ -577,6 +879,128 @@ Body parameters:
 | Parameter Name | Type   | Description |
 | -------------- | ------ | ----------- |
 | id             | String | Media storage ID, can be used to retrieve media URL |
+
+
+9. Interactive Message Parameters:
+
+| Parameter Name | Type   | Description |
+| -------------- | ------ | ----------- |
+| interactive        | JsonObject | [Refer to response example 1](#interactive-quick-reply-example)<br>[Refer to response example 2](#interactive-message-list-example)<br>There is a value when type=interactive|
+
+- interactive object parameters:
+
+| Parameter Name | Type   | Description |
+| -------------- | ------ | ----------- |
+| type             | String | button_reply (button reply) <br> list_reply (list reply) <br> nfm_reply (form submission) |
+| button_reply             | JsonObject | Sent when a customer clicks a button, an object with this property.  |
+| list_reply             | JsonObject | Sent when a client selects an item from the list, an object with this property.  |
+| nfm_reply             | JsonObject |  |
+
+
+- button_reply OR list_reply object parameters：
+
+| Parameter Name | Type   | Description |
+| -------------- | ------ | ----------- |
+| id             | String | Button ID |
+| title             | String | title  |
+| description             | String | Option description, only for list_reply |
+
+- nfm_reply object parameters：
+
+| Parameter Name | Type   | Description |
+| -------------- | ------ | ----------- |
+| name             | String | Fixed to flow |
+| body             | String | Text after message submission |
+| response_json             | String | JSON data of flow.. The structure is either defined in flow JSON ([see Complete action](https://developers.facebook.com/micro_site/url/?click_from_context_menu=true&country=CN&destination=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fwhatsapp%2Fflows%2Freference%2Fflowjson%23complete-Action&event_type=click&last_nav_impression_id=0Sl2ZXP81bq5UuN4n&max_percent_page_viewed=100&max_viewport_height_px=866&max_viewport_width_px=1710&orig_http_referrer=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fwhatsapp%2Fflows%2Freference%2Fresponsemsgwebhook&orig_request_uri=https%3A%2F%2Fdevelopers.facebook.com%2Fajax%2Fdocs%2Fnav%2F%3Fpath1%3Dwhatsapp%26path2%3Dflows%26path3%3Dreference%26path4%3Dresponsemsgwebhook&region=apac&scrolled=true&session_id=1sgjDqpSlEsseY0dC&site=developers)) or, if flow is using an endpoint, controlled by endpoint (see Final Response Payload in [Data Exchange Request](https://developers.facebook.com/micro_site/url/?click_from_context_menu=true&country=CN&destination=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fwhatsapp%2Fflows%2Fguides%2Fimplementingyourflowendpoint%23data_exchange_request&event_type=click&last_nav_impression_id=0Sl2ZXP81bq5UuN4n&max_percent_page_viewed=100&max_viewport_height_px=866&max_viewport_width_px=1710&orig_http_referrer=https%3A%2F%2Fdevelopers.facebook.com%2Fdocs%2Fwhatsapp%2Fflows%2Freference%2Fresponsemsgwebhook&orig_request_uri=https%3A%2F%2Fdevelopers.facebook.com%2Fajax%2Fdocs%2Fnav%2F%3Fpath1%3Dwhatsapp%26path2%3Dflows%26path3%3Dreference%26path4%3Dresponsemsgwebhook&region=apac&scrolled=true&session_id=1sgjDqpSlEsseY0dC&site=developers)) |
+
+
+10. Order Message Parameters:
+
+| Parameter Name | Type   | Description |
+| -------------- | ------ | ----------- |
+| order             | JsonObject | [Refer to response example](#Order-message-response-example) <br>There is a value when type=order |
+
+
+- order object parameters：
+
+| Parameter Name | Type   | Description |
+| catalog_id | String | catelog ID |
+| text | String | Sent when a customer clicks a button, an object with this property. |
+| product_items | Array[JsonObject]	 | Sent when a client selects an item from the list, an object with this property. |
+
+
+- product_items object parameters：
+
+| Parameter Name | Type   | Description |
+| product_retailer_id | String | Unique identifier for the product in the catalog |
+| quantity | Number | Item quantity |
+| item_price | Number | Price per item |
+| currency | String | Currency Type |
+
+
+11. referral Message Parameters:
+
+| Parameter Name | Type   | Description |
+| -------------- | ------ | ----------- |
+| context             | JsonObject | [Product message response example](#Product-message-example) <br> [Quote message response example](#Quote-message-example) <br>Only exists when the user replies to or interacts with one of your messages |
+
+- context object parameters：
+
+| Parameter Name | Type   | Description |
+| -------------- | ------ | ----------- |
+| from | String | Source number cited |
+| id | String | Message ID |
+| meta_message_id | String | meta message id (may not exist) |
+| forwarded | Boolean | Set to true if the message received by the merchant has been forwarded |
+| frequently_forwarded | Boolean | Set to true if the message received by the merchant has been forwarded more than 5 times. |
+| referred_product | JsonObject | This object is included when quoting a reply to a product message |
+
+- referred_product object parameters：
+
+| Parameter Name | Type   | Description |
+| -------------- | ------ | ----------- |
+| catalog_id | String | catalog id |
+| product_retailer_id | String | Unique identifier for the product in the catalog |
+
+
+12. advertisement to introduce customer message parameters:
+
+| Parameter Name | Type   | Description |
+| -------------- | ------ | ----------- |
+| referral | JsonObject | [Message response example](#Message-example-for-ad-referrals) <br> When a customer clicks on an ad and the ad redirects them to WhatsApp,<br> this object is included in the message object |
+
+
+- referral object parameters：
+
+| Parameter Name | Type   | Description |
+| -------------- | ------ | ----------- |
+| source_url	 | String | Meta URL pointing to the ad or post that the customer clicked.Opening this URL will show the ad from the customer's perspective. |
+| source_type | String | Meta ID of the ad or post |
+| headline | String | The title used in the ad or post |
+| body | String | The body of the ad or post |
+| media_type | String | The type of media present in the ad or post; image or video |
+| image_url | String | Image URL when the media type is image |
+| video_url | String | When the media type is video, the video URL |
+| thumbnail_url | String | Thumbnail URL when the media type is video |
+| ctwa_clid | String | Click ID generated by Meta for click-to-WhatsApp ads |
+
+
+13. reaction message parameters:
+
+| Parameter Name | Type | Example Value  | Description |
+| -------------- | ------ |  ------ | ----------- |
+| reaction | JsonObject | [See request example](#Reaction-message-example) | reaction message content, type=reaction is required |
+
+
+- reaction object parameters：
+
+| Parameter Name | Type   | required | Description |
+| -------------- | -------------- | -------------- | ----------- |
+| meta_message_id | String | yes | meta message id |
+| message_id | String | yes | Message reply id, for example: wamid.HBgNODYxMzE2MzczMTQ2NxUCABIYEkVCQkE4NjdGRUE5RDgyQzg0RAA= |
+| emoji | String | yes | Emoticons Example: "❤️" |
+
+
 
 ### Response Example
 #### Text Message Response Example
@@ -884,6 +1308,328 @@ Body parameters:
   "messaging_product": "whatsapp"
 }
 ```
+
+### Interactive quick reply example
+```json
+{
+  "contacts": [
+    {
+      "profile": {
+        "name": "Jay"
+      },
+      "wa_id": "852xxxx705"
+    }
+  ],
+    "messages": [
+        {
+            "context": {
+                "from": "86176xxxx0819",
+                "id": "wamid.HBgLODUyNTUzMTE3MDUVAgARGBJDNDI1ODA3QzE0NkEwMUY1NjQA"
+            },
+            "from": "852xxxx705",
+            "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTc1OEVGOEFBQ0U4QkIwNzFCOQA=",
+            "timestamp": "1701849537",
+            "type": "interactive",
+            "interactive": {
+                "type": "button_reply",
+                "button_reply": {
+                    "id": "2",
+                    "title": "不愿意"
+                }
+            },
+            "cost": {
+                "currency": "CNY",
+                "price": 0,
+                "foreign_price": 0,
+                "cdr_type": 1,
+                "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTc1OEVGOEFBQ0U4QkIwNzFCOQA=",
+                "direction": 2
+            }
+        }
+    ],
+  "merchant_phone": "86176xxxx0819",
+  "messaging_product": "whatsapp"
+}
+
+```
+### Interactive message list example
+```json
+{
+  "contacts": [
+    {
+      "profile": {
+        "name": "Jay"
+      },
+      "wa_id": "852xxxx705"
+    }
+  ],
+   "messages": [
+        {
+            "context": {
+                "from": "86176xxxx0819",
+                "id": "wamid.HBgLODUyNTUzMTE3MDUVAgARGBI2NDFBRDA4NzcyOUU3NUJDODIA"
+            },
+            "from": "852xxxx705",
+            "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQUVGMzA0MDM0QUZGRUJGOTRCMgA=",
+            "timestamp": "1701850329",
+            "type": "interactive",
+            "interactive": {
+                "type": "list_reply",
+                "list_reply": {
+                    "id": "2",
+                    "title": "牛肉面",
+                    "description": "红烧牛肉面"
+                }
+            },
+            "cost": {
+                "currency": "CNY",
+                "price": 0,
+                "foreign_price": 0,
+                "cdr_type": 1,
+                "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQUVGMzA0MDM0QUZGRUJGOTRCMgA=",
+                "direction": 2
+            }
+        }
+    ]
+,
+  "merchant_phone": "86176xxxx0819",
+  "messaging_product": "whatsapp"
+}
+
+```
+
+### Order message response example
+```json
+{
+  "contacts": [
+    {
+      "profile": {
+        "name": "Jay"
+      },
+      "wa_id": "852xxxx705"
+    }
+  ],
+    "messages": [
+        {
+            "from": "852xxxx705",
+            "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTJEQ0M5MEM0OURFNjZDQjY0MQA=",
+            "timestamp": "1701847162",
+            "type": "order",
+            "order": {
+                "catalog_id": "310639698193384",
+                "text": "",
+                "product_items": [
+                    {
+                        "product_retailer_id": "h0v6snwgg6",
+                        "quantity": 1.0,
+                        "item_price": 124.0,
+                        "currency": "CNY"
+                    },
+                    {
+                        "product_retailer_id": "qnp7xflxk9",
+                        "quantity": 1.0,
+                        "item_price": 1000.0,
+                        "currency": "CNY"
+                    }
+                ]
+            },
+            "cost": {
+                "currency": "CNY",
+                "price": 0,
+                "foreign_price": 0,
+                "cdr_type": 1,
+                "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTJEQ0M5MEM0OURFNjZDQjY0MQA=",
+                "direction": 2
+            }
+        }
+    ],
+  "merchant_phone": "86176xxxx0819",
+  "messaging_product": "whatsapp"
+}
+
+```
+
+### Product message example
+```json
+{
+  "contacts": [
+    {
+      "profile": {
+        "name": "Jay"
+      },
+      "wa_id": "852xxxx705"
+    }
+  ],
+    "messages": [
+        {
+            "context": {
+                "from": "86176xxxx0819",
+                "id": "wamid.HBgLODUyNTUzMTE3MDUVAgARGA9wcm9kdWN0X2lucXVpcnkA",
+                "referred_product": {
+                    "catalog_id": "310639698193384",
+                    "product_retailer_id": "qnp7xflxk9"
+                }
+            },
+            "from": "852xxxx705",
+            "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTQ0MEI2Rjc4MURCM0VFOTQwMwA=",
+            "timestamp": "1701846846",
+            "type": "text",
+            "text": {
+                "body": "I want."
+            },
+            "cost": {
+                "currency": "CNY",
+                "price": 0,
+                "foreign_price": 0,
+                "cdr_type": 1,
+                "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTQ0MEI2Rjc4MURCM0VFOTQwMwA=",
+                "direction": 2
+            }
+        }
+    ],
+  "merchant_phone": "86176xxxx0819",
+  "messaging_product": "whatsapp"
+}
+
+```
+
+### Quote message example
+```json
+{
+  "contacts": [
+    {
+      "profile": {
+        "name": "Jay"
+      },
+      "wa_id": "852xxxx705"
+    }
+  ],
+    "messages": [
+        {
+            "from": "852xxxx705",
+            "id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTJEQ0M5MEM0OURFNjZDQjY0MQA=",
+            "timestamp": "1701847162",
+            "type": "order",
+            "order": {
+                "catalog_id": "310639698193384",
+                "text": "",
+                "product_items": [
+                    {
+                        "product_retailer_id": "h0v6snwgg6",
+                        "quantity": 1.0,
+                        "item_price": 124.0,
+                        "currency": "CNY"
+                    },
+                    {
+                        "product_retailer_id": "qnp7xflxk9",
+                        "quantity": 1.0,
+                        "item_price": 1000.0,
+                        "currency": "CNY"
+                    }
+                ]
+            },
+            "cost": {
+                "currency": "CNY",
+                "price": 0,
+                "foreign_price": 0,
+                "cdr_type": 1,
+                "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTJEQ0M5MEM0OURFNjZDQjY0MQA=",
+                "direction": 2
+            }
+        }
+    ],
+  "merchant_phone": "86176xxxx0819",
+  "messaging_product": "whatsapp"
+}
+
+```
+
+### Message example for ad referrals
+```json
+{
+  "contacts": [
+    {
+      "profile": {
+        "name": "Jay"
+      },
+      "wa_id": "852xxxx705"
+    }
+  ],
+  "messages": [
+    {
+      "from": "852xxxx705",
+      "id": "wamid.HBgNODYxMzE2MzczMTQ2NxUCABIYIDM3REYzQUZEMzQ5MDY1RkYxQjg4NEY0NURBMjg3QUIxAA==",
+      "timestamp": "1700222189",
+      "type": "text",
+      "text": {
+        "body": "Hi, I would like to know more information."
+      },
+      "referral": {
+        "headline": "Chat with us",
+        "source_type": "ad",
+        "source_id": "120200744305620497",
+        "source_url": "https://fb.me/6cf1tN8rT"
+      },
+      "cost": {
+        "currency": "USD",
+        "price": 0,
+        "foreign_price": 0,
+        "cdr_type": 1,
+        "message_id": "wamid.HBgNODYxMzE2MzczMTQ2NxUCABIYIDM3REYzQUZEMzQ5MDY1RkYxQjg4NEY0NURBMjg3QUIxAA==",
+        "direction": 2
+      }
+    }
+  ],
+  "merchant_phone": "86176xxxx0819",
+  "messaging_product": "whatsapp"
+}
+
+```
+
+### Reaction-message-example
+```json
+{
+    "messaging_product": "whatsapp",
+    "contacts": [
+        {
+            "wa_id": "8617xxxx50819",
+            "profile": {
+                "name": "Jay"
+            }
+        }
+    ],
+    "messages": [
+        {
+            "from": "8617xxxx50819",
+            "id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABISVASBMzBDMjVFNkIxRUFGMzAzNTREAA==",
+            "timestamp": "1724118060",
+            "type": "reaction",
+            "reaction": {
+                "message_id": "wamid.4092fc1a7877448f8ec8c8d2216dfdd4",
+                "meta_message_id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABISVASBMzBDMjVFNkIxRUFGMzAzNTREAA=",
+                "emoji": "👍"
+            },
+            "cost": {
+                "currency": "CNY",
+                "price": 0,
+                "foreign_price": 0,
+                "cdr_type": 1,
+                "message_id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABISVASBMzBDMjVFNkIxRUFGMzAzNTREAA==",
+                "direction": 2
+            }
+        }
+    ],
+    "metadata": {
+        "display_phone_number": "8523xxxx859",
+        "phone_number_id": "12487xxxxx14609"
+    },
+    "app_id": "48",
+    "business_phone": "8523xxxx859",
+    "merchant_phone": "8523xxxx859",
+    "channel": 2
+}
+```
+
 
 ## Template status update
 
