@@ -64,5 +64,4 @@ Fail Return: error
  
 
  **Remarks**  
- Description：Dr only try to push once at our best. If missing or fail to process, please contact NOC to re-push.
- BatchSMSofmessageid=responseofmessageid-10BitRandom Number（20190909151515701-1234567890）
+ Description：Dr only try to push once at our best. If missing or fail to process, you can manually pull the DR for processing.
