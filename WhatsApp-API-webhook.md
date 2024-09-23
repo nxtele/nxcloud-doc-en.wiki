@@ -704,6 +704,35 @@ Body parameters:
     "channel": 2
 }
 ```
+```json
+{
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "852664xxxx105",
+        "phone_number_id": "17205xxxxx1593"
+    },
+    "statuses": [
+        {
+            "meta_message_id": "wamid.HBgNNTIxODQ0NjEwODU2ORUCABEYExxxxxxFOERBRjlERDg4NkU4QwA=",
+            "id": "24a44ec9155145b9xxxxxx28b148b11",
+            "recipient_id": "521xxxxxx8569",
+            "status": "failed",
+            "timestamp": "1726630150",
+            "errors": [
+                {
+                    "code": 131049,
+                    "title": "In order to maintain a healthy ecosystem engagement, the message failed to be delivered.",
+                    "href": "https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes/"
+                }
+            ]
+        }
+    ],
+    "app_id": "749",
+    "business_phone": "852664xxxx105",
+    "merchant_phone": "852664xxxx105",
+    "channel": 2
+}
+```
 
 ## Message Reply
 For scenarios where WhatsApp users send messages to merchant numbers, it provides the push of inbound message information.
