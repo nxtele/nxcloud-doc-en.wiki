@@ -32,7 +32,7 @@ Please refer to the following link for authentication rules: [API Interface Call
 | category       | String | Yes      | MARKETING | Template category <br>Enum values: <br>"MARKETING": "Includes promotional or discount information, information updates, or invitations for customers to respond/take action. Anything not for utility or authentication purposes is considered marketing",<br>"UTILITY": "Facilitates a specific request or transaction agreed upon by the business, or provides customers with the latest information related to an ongoing transaction, including post-purchase notifications and regular bills",<br>"AUTHENTICATION": "Allows merchants to verify user identity using one-time passwords, which may appear in multiple steps of the login process (such as account authentication, account recovery, integrity challenges)" |
 | language       | String | Yes      | zh_CN   | Language code, e.g., zh_CN                                  |
 | name           | String | Yes      |         | Template name                                                |
-Messages_send_ttl_deconds | int | No | | The expiration time of the template sent, in seconds, with a value>=60, only supports category=UTILITY OR Authorisation|
+Messages_send_ttl_deconds | int | No | | The expiration time for template sending. For authentication templates, set this parameter to a value between 60 and 600 seconds (i.e. 1 to 10 minutes); For transaction related templates, set this parameter to a value between 60 and 3600 seconds (i.e. 1 to 60 minutes)|
 | components     | array[component object] | Yes | | Template components |
 
 - component object parameters:
