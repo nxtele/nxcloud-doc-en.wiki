@@ -122,7 +122,16 @@ Welcome to the nxcloud-doc-en wiki!
 **NXLINK(Customer Data Synchronize)**
 - [Batch Create Customers](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-saas_plat-openapi-batch_create)
 - [Query Customer Fields](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-saas_plat-openapi-customer_fields)
+- [Query Customer List](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-saas_plat-openapi-customer_list)
 
 **NXLINK(Viber)**
 - [Send Viber Message](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Viber-API-send)
 - [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Viber-API-webhook)
+
+**NXLINK(Line)**
+- [Send Line Message](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Line-API-send)
+- [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Line-API-webhook)
+
+**NXLINK(Report)**
+- [Conversation Analysis](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Conversation-Analysis)
+- [Notification Analysis](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Notification-Analysis)
