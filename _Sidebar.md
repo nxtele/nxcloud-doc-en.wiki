@@ -106,7 +106,11 @@ General
 - [Balance Inquiry](https://github.com/nxtele/nxcloud-doc-en/wiki/Balance-Inquiry)
 
 NXLINK
+
+WhatsApp
 - [Send WhatsApp Message](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-WhatsApp-API-send)
 - [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-WhatsApp-API-webhook)
+
+Customer Data Synchronize
 - [Batch Create Customers](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-saas_plat-openapi-batch_create)
 - [Query Customer Fields](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-saas_plat-openapi-customer_fields)
