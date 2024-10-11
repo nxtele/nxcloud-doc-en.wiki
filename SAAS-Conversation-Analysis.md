@@ -1,7 +1,3 @@
-Here’s the translation of the provided content into English:
-
----
-
 # Dialogue Analysis API
 Access the dialogue analysis API via API
 
