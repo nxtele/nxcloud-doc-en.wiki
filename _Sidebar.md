@@ -113,6 +113,7 @@ NXLINK(WhatsApp)
 NXLINK(Customer Data Synchronize)
 - [Batch Create Customers](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-saas_plat-openapi-batch_create)
 - [Query Customer Fields](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-saas_plat-openapi-customer_fields)
+- [Query Customer List](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-saas_plat-openapi-customer_list)
 
 NXLINK(Viber)
 - [Send Viber Message](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Viber-API-send)
