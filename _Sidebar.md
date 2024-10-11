@@ -108,6 +108,7 @@ General
 NXLINK(WhatsApp)
 - [Send WhatsApp Message](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-WhatsApp-API-send)
 - [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-WhatsApp-API-webhook)
+- [Create Template](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-WhatsApp-API-createTemplate)
 
 NXLINK(Customer Data Synchronize)
 - [Batch Create Customers](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-saas_plat-openapi-batch_create)
