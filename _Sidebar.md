@@ -118,3 +118,7 @@ NXLINK(Customer Data Synchronize)
 NXLINK(Viber)
 - [Send Viber Message](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Viber-API-send)
 - [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Viber-API-webhook)
+
+NXLINK(Line)
+- [Send Line Message](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Line-API-send)
+- [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Line-API-webhook)
