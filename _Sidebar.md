@@ -122,3 +122,7 @@ NXLINK(Viber)
 NXLINK(Line)
 - [Send Line Message](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Line-API-send)
 - [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Line-API-webhook)
+
+NXLINK(Report)
+- [Conversation Analysis](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Conversation-Analysis)
+- [Notification Analysis](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Notification-Analysis)
