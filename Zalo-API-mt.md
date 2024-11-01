@@ -41,6 +41,8 @@ Parameter | Datatype | Mandatory | Example Value | Description
 templateId | String| yes | 133214 | ID of the template you want to use
 journeyToken | String| no | xOZTk-513uRxumUxxxx..... | Sending a journey message is required
 templateData | JsonObject | yes | [Refer to the template request example](#Example Request) | Zalo template variable parameters
+drWebhook | String | no | https://xxxx/xxxx | Custom DR (Delivery Report) push address (prioritizes custom address for push); maximum length: 256 characters.
+ext | String | Optional | | Pass-through field for custom information. When filled, it will be returned as-is in receipts for [success](#success),[failed](#failed),[delivered](#delivered),[journey_acknowledged](#journey_acknowledged) maximum length: 65,535 bytes.
 
 ***
 
