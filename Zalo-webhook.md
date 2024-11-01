@@ -18,6 +18,7 @@ code | Number | status code([Status code description](#status-code-description)ï
 message | String | Status code information
 sendTime | String | Send time
 cost | Object | Fee Information ([success](#success),[delivered](#delivered),[journey_acknowledged](#journey_acknowledged),[journey_time_out](#journey_time_out) showï¼‰
+ext | String | Optional | | Pass-through field for custom information. When filled, it will be returned as-is in receipts for [success](#success),[failed](#failed),[delivered](#delivered),[journey_acknowledged](#journey_acknowledged) maximum length: 65,535 bytes.
 
 - cost json obj:
 
@@ -36,6 +37,7 @@ originalPrice | Number | original price
     "code": 0,
     "message": "Successfully sent.",
     "sendTime": "2024-05-01 10:12:39",
+    "ext": "ext info",
     "zaloRes": {
         "sysMsg": "Successfully sent.",
         "cusMsg": "Successfully sent.",
@@ -62,6 +64,7 @@ originalPrice | Number | original price
     "code": 17003,
     "message": "Zalo message has delivered",
     "sendTime": "2023-07-13 15:12:11",
+    "ext": "ext info",
     "cost": {
         "currency": "USD",
         "originalPrice": 4.1234
@@ -80,6 +83,7 @@ originalPrice | Number | original price
   "journeyId": "126052xxxx58967296",
   "appId": "33101xxxx80048",
   "timestamp": "1720602861913",
+  "ext": "ext info",
   "cost": {
     "currency": "EUR",
     "originalPrice": 130
