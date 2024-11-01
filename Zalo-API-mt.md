@@ -29,6 +29,8 @@ appkey | String | yes | pem28kje | Application appkey
 phone | String | yes | 86158xxxx1795 | The Zalo phone number of the message recipient must include the country code. For example, 86158xxxx1795
 functionType | String | yes | template | The Zalo message feature type, supporting the sending of the following types of features：<br> `template` <br>
 messageData | JsonObject | yes | [Refer to the request example](#Example Request) | zalo message body parameters
+drWebhook | String | no | https://xxxx/xxxx | Custom DR (Delivery Report) push address (prioritizes custom address for push); maximum length: 256 characters.
+ext | String | Optional | | Pass-through field for custom information. When filled, it will be returned as-is in receipts for [success](#success),[failed](#failed),[delivered](#delivered),[journey_acknowledged](#journey_acknowledged) maximum length: 65,535 bytes.
 
 #### The type of message feature
 
@@ -41,8 +43,6 @@ Parameter | Datatype | Mandatory | Example Value | Description
 templateId | String| yes | 133214 | ID of the template you want to use
 journeyToken | String| no | xOZTk-513uRxumUxxxx..... | Sending a journey message is required
 templateData | JsonObject | yes | [Refer to the template request example](#Example Request) | Zalo template variable parameters
-drWebhook | String | no | https://xxxx/xxxx | Custom DR (Delivery Report) push address (prioritizes custom address for push); maximum length: 256 characters.
-ext | String | Optional | | Pass-through field for custom information. When filled, it will be returned as-is in receipts for [success](#success),[failed](#failed),[delivered](#delivered),[journey_acknowledged](#journey_acknowledged) maximum length: 65,535 bytes.
 
 ***
 
