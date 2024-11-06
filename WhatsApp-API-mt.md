@@ -32,6 +32,10 @@ Please refer to the following link for authentication rules: [API Interface Call
 | recipient_type | String | Yes      | individual | Type of message recipient, must be "individual" when sending WhatsApp messages |
 | to             | String | Yes      | 86158xxxx1795 | WhatsApp number of the message recipient, including country code. e.g., 86158xxxx1795 |
 | type           | String | Yes      | text    | Type of message to be sent. Supported types:<br>1. text<br>2. image<br>3. video<br>4. audio<br>5. document<br>6. location<br>7. sticker<br>8. template<br>
+| cus_message_id                  | String | No       | wamid.HBgLODUyNTUzMTE3MDUVAgARGBI               | Custom message ID. It will be returned as the message ID in both the message submission success and status callback. Please ensure it is globally unique. |
+| dr_webhook                      | String | No       | https://test.com/webhook                         | The message status callback will be pushed to this URL first. If not provided, it will be pushed to the app webhook. The HTTP status code returned by the webhook interface must be 200. |
+| biz_opaque_callback_data        | String | No       |                                                 | Any string helpful for tracking. For example, you can pass a message template number here to track the customer journey from the first message sent. Then, you can track the return on investment (ROI) for different message template types to identify the most effective ones. This string is included in the "statuses" object of the Webhooks payload, so any application subscribed to the messages Webhooks field in the WhatsApp Business account will receive this string. This field is not processed and will only be returned as part of the sent/delivered/read message Webhooks. |
+| api_type                        | int    | No       | 0                                               | API type. 0 represents Cloud API, 1 represents MM Lite API. If not provided, the default is 0.      |
 
 #### Message Types
 
