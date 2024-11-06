@@ -49,6 +49,7 @@ Body parameters:
 "authentication": "(Effective from June 1, 2023) Merchants initiate conversations using message templates marked as AUTHENTICATION", corresponding to direction=6 (authentication)
 "service": "(Effective from June 1, 2023) Users initiate conversations", corresponding to direction=7 (service)
 "referral_conversion": "(Effective from June 1, 2023) (Free) Users initiate conversations by clicking on WhatsApp ads or Facebook Page call-to-action buttons", corresponding to direction=8 (free conversation)
+"marketing_lite": "MM Lite API conversations"
 ```
 
 - error object parameters:
