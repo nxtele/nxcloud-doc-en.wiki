@@ -40,9 +40,9 @@ Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
 rateType | String| Yes | Transactional | Available billing types (`Transactional`/`Session`/`OtpTemplate`)
 text | String| No | Your code is 989724. | Text message content (When rateType is of Transactional or Session, this param is required )
-temolateId | String | No | 1 | template id(When rateType is of OtpTemplate, this param is required) -[Refer to OTP template for instructions](#OTP Template)| 
-temolateParams | String | No | {"pin","132132"} | template params (When rateType is of OtpTemplate, this param is required) -[Refer to OTP template for instructions](#OTP Template)| 
-temolateLang | String | No | en | template lang (When rateType is of OtpTemplate, this param is required) -[Refer to OTP template lang for instructions](#OTP Template Lang)| 
+temolateId | String | No | 1 | template id(When rateType is of OtpTemplate, this param is required) - [Refer to OTP template for instructions](#OTP-Template)| 
+temolateParams | String | No | {"pin","132132"} | template params (When rateType is of OtpTemplate, this param is required) - [Refer to OTP template for instructions](#OTP-Template)| 
+temolateLang | String | No | en | template lang (When rateType is of OtpTemplate, this param is required) - [Refer to OTP template lang for instructions](#OTP-Template-Lang)| 
 ***
 
 2. image:
