@@ -38,9 +38,11 @@ messageData | JsonObject | Yes | [Refer to the request examples](#request-exampl
 
 Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
-rateType | String| Yes | Transactional | Available billing types (`Transactional`/`Session`)
-text | String| Yes | Your code is 989724. | Text message content
-
+rateType | String| Yes | Transactional | Available billing types (`Transactional`/`Session`/`OtpTemplate`)
+text | String| No | Your code is 989724. | Text message content(When rateType is of Transactional or Session, this param is required )
+temolateId | String | No | 1 | template id(When rateType is of OtpTemplate, this param is required ) - [Refer to OTP template for instructions](#OTP Template)| 
+temolateParams | String | No | 1 | template params(When rateType is of OtpTemplate, this param is required) - [Refer to OTP template for instructions](#OTP Template) | 
+temolateLang | String | No | 1 | template lang(When rateType is of OtpTemplate, this param is required ) - [Refer to OTP template lang for instructions](#OTP Template Lang)| 
 ***
 
 2. image:
@@ -369,3 +371,52 @@ When the end user initiates a conversation, sending a message of session type wi
 3. Session Billing
 - Without starting a session, sending session messages will be billed separately based on the message type (e.g., for `text` type messages, if not within a session, it will be sent as `Session` and billed as `Transactional`).
 - When a session is started, the first session message will be billed as `Session`, and subsequent session messages within the session will not be billed.
+
+## OTP Template
+template id | template params | template Example
+-- | -- | -- 
+1  | pin(String) | Your code is {{pin}}. Please don't share your code with ANYONE. We'll never call or message you and ask for it.
+2  | pin(String) | Your code is {{pin}}. It's valid for 5 minutes. Please don't share your code with ANYONE. We'll never call or message you and ask for it
+3  | pin(String)、 businessPlatformName(String) | {{business_platform_name}}: Your code is {{pin}}. Please don't share your code with ANYONE. We'll never call or message you and ask for it
+4  | pin(String)、codeValidityTime(int) | Your code is {{pin}}. It's valid for {{code_validity_time}} minutes. Please don't share your code with ANYONE. We'll never call or message you and ask for it.
+5  | pin(String)、pinType(String)、codeValidityTime(int) | Your {{pin_type}} code is {{pin}}. It's valid for {{code_validity_time}} minutes. Please don't share your code with ANYONE. We'll never call or message you and ask for it.
+6  | pin(String)、businessPlatformName(String)、codeValidityTime(int) | Your {{business_platform_name}} code is {{pin}}. It's valid for {{code_validity_time}} hours. Please don't share your code with ANYONE. We'll never call or message you and ask for it
+7  | pin(String)、pinType(String) | Your {{pin_type}} code is {{pin}}. Please don't share your code with ANYONE. We'll never call or message you and ask for it
+8  | pin(String)、businessPlatformActionName(String) | Your one-time password for {{business_platform_action_name}} is {{pin}}. Please don't share your code with ANYONE. We'll never call or message you and ask for it.
+9  | pin(String)、businessPlatformName(String)、codeReason(String) | {{business_platform_name}}: Your code is {{pin}}. You got this code because {{code_reason}}. Please don't share your code with ANYONE. We'll never call or message you and ask for it.
+
+## OTP Template Lang
+-- |  --
+Englis | en
+Arabic | ar
+Bulgarian | bg
+Croatian | hr
+Czech | cs
+Danish | da
+German | de
+Greek |el
+Spanish |es
+Finnish | fi
+French | fr
+Hebrew | he
+Burmese | my
+Hungarian | hu
+Indonesian | id
+Italian | it
+Norwegian | nb
+Dutch | nl
+Polish | pl
+Portuguese(Portugal) | pt
+Portuguese (Brazil) | br
+Romanian | ro
+Russian | ru
+Slovak | sk
+Serbian | sr
+Swedish | sv
+Thai  | th
+Turkish | tr
+Ukrainian | uk
+Vietnamese | vi
+Persian | fa
+Belarusian | be
+Japanese | ja
