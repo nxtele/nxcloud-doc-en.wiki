@@ -52,7 +52,6 @@ public static final int REJECTD = 6; // Reject
 public static final int EXPIRED = 7; // Expired
 public static final int DELETED = 8; // Delete
 public static final int DND = 9; // Do Not Disturb
-public static final int ESME_RINVDSTADR = 10; // Wrong to phone number
 public static final int ESME_RINVSRCADR = 11; // Wrong from address(sender/source address)
 public static final int UNKNOWN = 12; // unknown, please contact us
 ```
