@@ -95,7 +95,7 @@ Body (application/json) parameters:
 | header_handle  | string | Header media resource link   |
 | custom_header_handle_url | string | Custom header media resource link |
 | header_text    | array[string] | Header text variable examples |
-| body_text      | array[string] | Body text variable examples   |
+| body_text      | array[array[string]] | Body text variable examples   |
 
 - button object parameters:
 
