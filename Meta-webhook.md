@@ -8,33 +8,38 @@ When end users respond to customer-sent messages, the end user's reply content i
 - Content-Type: `application/json`
 
 ### Reply Parameters
+
 - body parameters:
-Parameter | Type | Description
--- | -- | --
-object | String | Message source platform (messenger/instagram)
-entry | Array | Message content array
+
+| Parameter Name | Type | Description |
+|---------------|------|-------------|
+| object | String | Message source platform (messenger/instagram) |
+| entry | Array | Message content array |
 
 - entry parameters:
-Parameter | Type | Description
--- | -- | --
-time | Long | Message timestamp
-id | String | Page ID
-messaging | Array | Message details array
+
+| Parameter Name | Type | Description |
+|---------------|------|-------------|
+| time | Long | Message timestamp |
+| id | String | Page ID |
+| messaging | Array | Message details array |
 
 - messaging parameters:
-Parameter | Type | Description
--- | -- | --
-sender | Object | Sender information
-recipient | Object | Recipient information
-timestamp | Long | Message sending timestamp
-message | Object | Message content
+
+| Parameter Name | Type | Description |
+|---------------|------|-------------|
+| sender | Object | Sender information |
+| recipient | Object | Recipient information |
+| timestamp | Long | Message sending timestamp |
+| message | Object | Message content |
 
 - message parameters:
-Parameter | Type | Description
--- | -- | --
-mid | String | Message unique ID
-text | String | Text message content (present for text messages)
-attachments | Array | Media message content (present for media messages)
+
+| Parameter Name | Type | Description |
+|---------------|------|-------------|
+| mid | String | Message unique ID |
+| text | String | Text message content (present for text messages) |
+| attachments | Array | Media message content (present for media messages) |
 
 ### Message Reply Examples
 #### Text Message
