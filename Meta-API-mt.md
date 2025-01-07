@@ -1,10 +1,15 @@
 # Meta API Documentation
 
-## Message Sending Interface
+# Send Message
+Initiate Viber number message sending service via API.
+- URL: `https://api2.nxcloud.com/api/meta/mt`
+- Method: `POST`
+- Content-Type: `application/json`
+- Requires authentication: Yes
 
-### Request URL
-http
-POST /api/meta/mt
+## Authentication Mechanism
+
+Please refer to the following link for authentication rules: [API Interface Calling Convention](https://github.com/nxtele/http-api-document/wiki/API%E6%8E%A5%E5%8F%A3%E8%B0%83%E7%94%A8%E7%BA%A6%E5%AE%9A)
 
 ### Request Parameters
 | Parameter | Type | Required | Description |
