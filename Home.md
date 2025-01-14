@@ -93,8 +93,8 @@ Welcome to the nxcloud-doc-en wiki!
 - [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/Viber-webhook)
 
 **Messenger**
-- [Send Message](https://github.com/nxtele/nxcloud-doc-en/wiki/Meta-API-mt)
-- [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/Meta-webhook)
+- [Send Message](https://github.com/nxtele/nxcloud-doc-en/wiki/Messenger-API-mt)
+- [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/Messenger-webhook)
 
 **Zalo ZNS**
 - [Send Message](https://github.com/nxtele/nxcloud-doc-en/wiki/Zalo-API-mt)
