@@ -1,7 +1,7 @@
-# Meta API Documentation
+# Messenger API Documentation
 
 # Send Message
-Initiate Viber number message sending service via API.
+Initiate Messenger message sending service via API.
 - URL: `https://api2.nxcloud.com/api/meta/mt`
 - Method: `POST`
 - Content-Type: `application/json`
