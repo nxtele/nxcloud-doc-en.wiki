@@ -2,7 +2,7 @@
 
 # Send Message
 Initiate Messenger message sending service via API.
-- URL: `https://api2.nxcloud.com/api/meta/mt`
+- URL: `https://api2.nxcloud.com/api/messenger/mt`
 - Method: `POST`
 - Content-Type: `application/json`
 - Requires authentication: Yes
@@ -19,7 +19,6 @@ Please refer to the following link for authentication rules: [API Interface Call
 | functionType | String | Yes | Message type |
 | messageData | Object | Yes | Message body parameters |
 | appkey | String | Yes | Application unique identifier |
-| productionType | String | Yes | Product type (messenger, instagram) |
 
 ### functionType Message Type Description
 | Type | Description | Required Parameters |
@@ -69,7 +68,6 @@ Please refer to the following link for authentication rules: [API Interface Call
   "pageId": "your_page_id",
   "recipientId": "recipient_id",
   "functionType": "text",
-  "productionType": "messenger",
   "messageData": {
     "text": "Hello World!",
     "rateType": "Promotional"
@@ -84,7 +82,6 @@ Please refer to the following link for authentication rules: [API Interface Call
   "pageId": "your_page_id",
   "recipientId": "recipient_id",
   "functionType": "image",
-  "productionType": "messenger",
   "messageData": {
     "url": "your_url",
     "rateType": "Message"
@@ -99,7 +96,6 @@ Please refer to the following link for authentication rules: [API Interface Call
   "pageId": "your_page_id",
   "recipientId": "recipient_id",
   "functionType": "audio",
-  "productionType": "messenger",
   "messageData": {
     "url": "your_audio_url",
     "rateType": "Message"
@@ -114,7 +110,6 @@ Please refer to the following link for authentication rules: [API Interface Call
   "pageId": "your_page_id",
   "recipientId": "recipient_id",
   "functionType": "video",
-  "productionType": "messenger",
   "messageData": {
     "url": "your_video_url",
     "rateType": "Message"
@@ -129,7 +124,6 @@ Please refer to the following link for authentication rules: [API Interface Call
   "pageId": "your_page_id",
   "recipientId": "recipient_id",
   "functionType": "template",
-  "productionType": "messenger",
   "messageData": {
     "elements": [
       {
@@ -162,7 +156,6 @@ Please refer to the following link for authentication rules: [API Interface Call
   "pageId": "your_page_id",
   "recipientId": "recipient_id",
   "functionType": "button_template",
-  "productionType": "messenger",
   "messageData": {
     "text": "button template",
     "elements": [
@@ -191,25 +184,24 @@ Please refer to the following link for authentication rules: [API Interface Call
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | code | Integer | Response code |
-| msg | String | Response description |
+| message | String | Response description |
 | data | Object | Response data |
+| traceId | Object | traceId |
 
 ### Response Example
 ```json
 {
-  "code": 200,
-  "msg": "success",
-  "data": {
-    "messageId": "msg123456789"
-  }
+	"code": 0,
+	"message": "Success",
+	"data": {
+		"requestId": "metamid.xxxx"
+	},
+	"traceId": "xxxx"
 }
 ```
 
 ### Error Code Description
 | Error Code | Description |
 |------------|-------------|
-| 200 | Success |
-| 400 | Parameter error |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 500 | Server error |
+| 0 | Success |
+| 9000 | Parameter error |
