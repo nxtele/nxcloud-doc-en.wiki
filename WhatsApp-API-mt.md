@@ -178,7 +178,7 @@ context | JsonObject | No | [See Request Example](#text-message-request-example)
 | Parameter Name | Type   | Required | Example | Description                       |
 | -------------- | ------ | -------- | ------- | --------------------------------- |
 | type           | String | Yes      | -       | Component type, can be header, body, button.<br>1) When type=header, set variable information for the template header;<br>2) When type=body, set variable information for the template content;<br>3) When type=button, set variable information for the template button. |
-| sub_type       | String | No       | -       | Button type created, required only when type=button, can be url, quick_reply. No value for other types. |
+| sub_type       | String | No       | -       | Button type created, required only when type=button, can be URL, QUICK_REPLY. No value for other types. |
 | index          | String | No       | -       | Button position index, required only when type=button, value range is 0-2. |
 | parameters     | array[parameter JsonObject] | No | - | Component parameter list. |
 
@@ -186,7 +186,7 @@ context | JsonObject | No | [See Request Example](#text-message-request-example)
 
 | Parameter Name | Type   | Required | Example | Description                       |
 | -------------- | ------ | -------- | ------- | --------------------------------- |
-| type           | String | Yes      | -       | Among:<br>1) When component object's type=header, can be text, image, video, document;<br>2) When component object's type=body, value is text;<br>3) When component object's type=button and sub_type=url, value is text;<br>4) When component object's type=button and sub_type=quick_reply, value is payload. No value for other types. |
+| type           | String | Yes      | -       | Among:<br>1) When component object's type=header, can be text, image, video, document;<br>2) When component object's type=body, value is text;<br>3) When component object's type=button and sub_type=URL, value is text;<br>4) When component object's type=button and sub_type=QUICK_REPLY, value is payload. No value for other types. |
 | text           | String | No       | -       | Required only when type=text, set the text content of the corresponding parameter. No value for other types. |
 | payload        | String | No       | -       | Required only when type=payload, set the payload content of the corresponding parameter. Payload object definition refers to the video message. No value for other types. |
 | image          | JsonObject | No    | -       | Required only when type=image, set the image content of the corresponding parameter. Image object definition refers to the image message. No value for other types. |
