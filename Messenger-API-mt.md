@@ -2,7 +2,7 @@
 
 # Send Message
 Initiate Messenger message sending service via API.
-- URL: `https://api2.nxcloud.com/api/messenger/mt`
+- URL: `https://api.nxcloud.com/v1/messenger/mt`
 - Method: `POST`
 - Content-Type: `application/json`
 - Requires authentication: Yes
