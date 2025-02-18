@@ -498,10 +498,6 @@ Body (application/json) parameters:
 | 9002 | Merchant phone number error | NxCloud failure, please confirm if the merchant number belongs to a WhatsApp number |
 | 9003 | Application does not exist/unavailable | NxCloud failure, please contact business personnel to handle the creation/disabling of the cloud platform application |
 | 9004 | No corresponding country pricing for the application | NxCloud failure, please contact business personnel to handle the application pricing issue |
-| 9005 | Insufficient account balance | NxCloud failure, please contact business personnel to recharge |
-| 9006 | The WhatsApp number is not bound to the application | NxCloud failure, please contact business personnel to handle the binding of the application and phone number |
-| 9007 | Downstream communication endpoint exception | NxCloud failure, please contact technical support to troubleshoot the issue |
-| 9099 | WhatsApp error | Meta failure, official meta error message |
 | 10003 | WhatsApp business phone is not bind app | The WhatsApp number is not linked to the application. Please contact the business representative to handle the application and phone number binding. |
 | 10005 | WhatsApp Template does not exist or low quality | The template does not exist or has been suspended. |
 
