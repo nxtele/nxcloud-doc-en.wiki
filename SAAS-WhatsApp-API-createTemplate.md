@@ -31,7 +31,7 @@ Retrieve the list of template messages via API.
 
 | Parameter Name | Type               | Description                                        |
 | -------------- | ------------------ | -------------------------------------------------- |
-| data           | array[data JsonObject] | The result of the request                          |
+| data           | data JsonObject | The result of the request                          |
 | message        | string             | Explanation of the request result                  |
 | code           | integer            | Result code                                        |
 
@@ -400,7 +400,7 @@ Retrieve template details via API
 
 | **Parameter** | **Type**            | **Description**                                      |
 | ------------- | ------------------- | ---------------------------------------------------- |
-| data          | array[data JsonObject] | Result of the request                                |
+| data          | data JsonObject | Result of the request                                |
 | message       | string              | Request result description                           |
 | code          | integer             | Result code                                          |
 
@@ -1027,7 +1027,7 @@ This API is used when creating or updating a template. If the template header ty
 
 | Parameter Name | Type                   | Description                     |
 | -------------- | ---------------------- | -------------------------------- |
-| data           | array[data JsonObject]  | Request results                  |
+| data           | data JsonObject | Request results                  |
 | message        | string                 | Description of the request result |
 | code           | integer                | Result code                      |
 
