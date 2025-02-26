@@ -39,13 +39,20 @@ message_send_ttl_seconds | int | No | | The expiration time for template message
 
 | Parameter Name | Type   | Required | Description                                                  |
 | -------------- | ------ | -------- | ------------------------------------------------------------ |
-| type           | string | Yes      | Component type, including: HEADER, BODY, FOOTER, BUTTONS     |
+| type           | string | Yes      | Component type, including: HEADER, BODY, FOOTER, BUTTONS,CAROUSEL     |
 | format         | string | Yes/No   | Only required for type=HEADER and not required for other types.<br>Describes the type of content in the HEADER. Possible values: TEXT, DOCUMENT, IMAGE, VIDEO |
 | text           | string | Yes/No   | Required for type=HEADER and format=text; Required for type=BODY; Required for type=FOOTER; Not required for type=BUTTONS |
 | example        | object | Yes/No   | Variable example. Required when variables are configured in the HEADER or BODY content. Otherwise, not required. |
 | buttons        | array[button object] | Yes/No | Required for type=BUTTONS; Otherwise, not required. |
 | add_security_recommendation | boolean | Yes/No | Add security recommendation. Optional for type=BODY in authentication templates. Value: true/false. |
 | code_expiration_minutes | integer | Yes/No | Expiration time of the verification code. Optional for type=FOOTER in authentication templates. The valid range is 1-90. |
+cards| array[card object]| Yes/No | Only type=CAROUSEL is required, carousel template card.
+
+- card objectparameters:
+
+Parameter Name | Type | Required | Description
+-- | -- | -- | --
+components | array[component object]| Yes/No | Carousel template component. The component type value is HEADER, BODY, BUTTONS.
 
 - example object parameters:
 
@@ -281,6 +288,139 @@ Body (application/json) parameters:
     ]
 }
 ```
+
+- Carousel template example, corresponding to the carousel template example in the Send API
+```json
+{
+    "appkey": "8exxxs",
+    "messaging_product": "whatsapp",
+    "business_phone": "185xxx99",
+    "name": "carousel_template_media_cards_v1",
+    "language": "en_US",
+    "category": "marketing",
+    "components": [
+        {
+            "type": "body",
+            "text": "Rare succulents for sale! {{1}}, add these unique plants to your collection. Each of these rare succulents are {{2}} if you checkout using code {{3}}. Shop now and add some unique and beautiful plants to your collection!",
+            "example": {
+                "body_text": [
+                    [
+                        "Pablo",
+                        "30%",
+                        "30OFF"
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "carousel",
+            "cards": [
+                {
+                    "components": [
+                        {
+                            "type": "header",
+                            "format": "image",
+                            "example": {
+                                "header_handle": [
+                                    "4:bWtsLmpwZWc=:aW1hZ2UvanBlZw==:--_2A:e:1740735962::"
+                                ]
+                            }
+                        },
+                        {
+                            "type": "body",
+                            "text": "Add a touch of elegance to your collection with the beautiful Aloe 'Blue Elf' succulent. Its deep blue-green leaves have a hint of pink around the edges."
+                        },
+                        {
+                            "type": "buttons",
+                            "buttons": [
+                                {
+                                    "type": "quick_reply",
+                                    "text": "Send me more like this!"
+                                },
+                                {
+                                    "type": "url",
+                                    "text": "Shop",
+                                    "url": "https://www.luckyshrub.com/rare-succulents/{{1}}",
+                                    "example": [
+                                        "BLUE_ELF"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "components": [
+                        {
+                            "type": "header",
+                            "format": "image",
+                            "example": {
+                                "header_handle": [
+                                    "4:bWtsLmpwZWc=:aW1hZ2UvanBlZw==:--_2A:e:1740735962::"
+                                ]
+                            }
+                        },
+                        {
+                            "type": "body",
+                            "text": "The Crassula Buddha's Temple is sure to be a conversation starter with its tiny temple shaped leaves, intricate details, and lacy texture."
+                        },
+                        {
+                            "type": "buttons",
+                            "buttons": [
+                                {
+                                    "type": "quick_reply",
+                                    "text": "Send me more like this!"
+                                },
+                                {
+                                    "type": "url",
+                                    "text": "Shop",
+                                    "url": "https://www.luckyshrub.com/rare-succulents{{1}}",
+                                    "example": [
+                                        "BUDDHA"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "components": [
+                        {
+                            "type": "header",
+                            "format": "image",
+                            "example": {
+                                "header_handle": [
+                                    "4:bWtsLmpwZWc=:aW1hZ2UvanBlZw==:--_2A:e:1740735962::"
+                                ]
+                            }
+                        },
+                        {
+                            "type": "body",
+                            "text": "The Echeveria 'Black Prince' is a stunning succulent, with near-black leaves, adorned with a hint of green around the edges, giving it its striking appearance."
+                        },
+                        {
+                            "type": "buttons",
+                            "buttons": [
+                                {
+                                    "type": "quick_reply",
+                                    "text": "Send me more like this!"
+                                },
+                                {
+                                    "type": "url",
+                                    "text": "Shop",
+                                    "url": "https://www.luckyshrub.com/rare-succulents{{1}}",
+                                    "example": [
+                                        "BLACK_PRINCE"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
 
 
 ## Response Parameters
