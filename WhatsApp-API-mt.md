@@ -177,10 +177,18 @@ context | JsonObject | No | [See Request Example](#text-message-request-example)
 
 | Parameter Name | Type   | Required | Example | Description                       |
 | -------------- | ------ | -------- | ------- | --------------------------------- |
-| type           | String | Yes      | -       | Component type, can be header, body, button.<br>1) When type=header, set variable information for the template header;<br>2) When type=body, set variable information for the template content;<br>3) When type=button, set variable information for the template button. |
+| type           | String | Yes      | -       | Component type, can be header, body, button, carousel.<br>1) When type=header, set variable information for the template header;<br>2) When type=body, set variable information for the template content;<br>3) When type=button, set variable information for the template button; <br>4）When type=carousel, set the carousel template card component information. |
 | sub_type       | String | No       | -       | Button type created, required only when type=button, can be URL, QUICK_REPLY. No value for other types. |
 | index          | String | No       | -       | Button position index, required only when type=button, value range is 0-2. |
 | parameters     | array[parameter JsonObject] | No | - | Component parameter list. |
+| cards          | array[card JsonObject]      | No | - | required only when type=carousel.|
+
+- card object参数：
+
+Parameter Name | Type | Required | Example | Description
+-- | -- | -- | -- | --
+card_index | int | YES | - | Carousel card serial number
+components | array[component JsonObject] | YES | - | Slideshow component, and the component type value is HEADER, BODY, BUTTONS.
 
 - parameter object parameters:
 
@@ -385,6 +393,164 @@ Body (application/json) parameters:
                     {
                         "type": "text",
                         "text": "123456"
+                    }
+                ]
+            }
+        ]
+    }
+}
+```
+
+### Carousel template message request example
+body（application/json） parameters：
+```json
+{
+    "appkey": "8exxxyos",
+    "business_phone": "852xxxx3867",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "86136xxxx9759",
+    "type": "template",
+    "template": {
+        "name": "carousel_template_media_cards_v1",
+        "language": {
+            "code": "en_US",
+            "policy": "deterministic"
+        },
+        "components": [
+            {
+                "type": "body",
+                "parameters": [
+                    {
+                        "type": "text",
+                        "text": "AAAA"
+                    },
+                    {
+                        "type": "text",
+                        "text": "BBB"
+                    },
+                    {
+                        "type": "text",
+                        "text": "CCC"
+                    }
+                ]
+            },
+            {
+                "type": "carousel",
+                "cards": [
+                    {
+                        "components": [
+                            {
+                                "type": "header",
+                                "parameters": [
+                                    {
+                                        "type": "image",
+                                        "image": {
+                                            "id": "653936870328698"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "button",
+                                "index": 0,
+                                "parameters": [
+                                    {
+                                        "type": "payload",
+                                        "payload": "more-aloes"
+                                    }
+                                ],
+                                "sub_type": "quick_reply"
+                            },
+                            {
+                                "type": "button",
+                                "index": 1,
+                                "parameters": [
+                                    {
+                                        "type": "text",
+                                        "text": "blue-elf"
+                                    }
+                                ],
+                                "sub_type": "url"
+                            }
+                        ],
+                        "card_index": 0
+                    },
+                    {
+                        "components": [
+                            {
+                                "type": "header",
+                                "parameters": [
+                                    {
+                                        "type": "image",
+                                        "image": {
+                                            "id": "1118343899978698"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "button",
+                                "index": 0,
+                                "parameters": [
+                                    {
+                                        "type": "payload",
+                                        "payload": "more-crassulas"
+                                    }
+                                ],
+                                "sub_type": "quick_reply"
+                            },
+                            {
+                                "type": "button",
+                                "index": 1,
+                                "parameters": [
+                                    {
+                                        "type": "text",
+                                        "text": "buddhas-temple"
+                                    }
+                                ],
+                                "sub_type": "url"
+                            }
+                        ],
+                        "card_index": 1
+                    },
+                    {
+                        "components": [
+                            {
+                                "type": "header",
+                                "parameters": [
+                                    {
+                                        "type": "image",
+                                        "image": {
+                                            "id": "608602548800223"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "button",
+                                "index": 0,
+                                "parameters": [
+                                    {
+                                        "type": "payload",
+                                        "payload": "more-echeverias"
+                                    }
+                                ],
+                                "sub_type": "quick_reply"
+                            },
+                            {
+                                "type": "button",
+                                "index": 1,
+                                "parameters": [
+                                    {
+                                        "type": "text",
+                                        "text": "black-prince"
+                                    }
+                                ],
+                                "sub_type": "url"
+                            }
+                        ],
+                        "card_index": 2
                     }
                 ]
             }
