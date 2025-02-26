@@ -46,6 +46,13 @@ Please refer to the following link for authentication rules: [API Interface Call
 | buttons        | array  | Yes/No   | Required for type=BUTTONS, otherwise not required            |
 | add_security_recommendation | boolean | Yes/No | Add security recommendation. Optional for authentication template with type=BODY. Value: true/false |
 | code_expiration_minutes | integer | Yes/No | Expiration time of the verification code. Optional for authentication template with type=FOOTER. The valid range is 1-90. |
+cards| array[card object]| Yes/No | Only type=CAROUSEL is required, carousel template card.
+
+- card objectparameters:
+
+Parameter Name | Type | Required | Description
+-- | -- | -- | --
+components | array[component object]| Yes/No | Carousel template component. The component type value is HEADER, BODY, BUTTONS.
 
 - example object parameters:
 
