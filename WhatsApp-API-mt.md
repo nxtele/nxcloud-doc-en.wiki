@@ -188,7 +188,7 @@ context | JsonObject | No | [See Request Example](#text-message-request-example)
 Parameter Name | Type | Required | Example | Description
 -- | -- | -- | -- | --
 card_index | int | YES | - | Carousel card serial number
-components | array[component JsonObject] | YES | - | Slideshow component, and the component type value is HEADER, BODY, BUTTONS.
+components | array[component JsonObject] | YES | - | Slideshow component, and the component type value is header，body，button.
 
 - parameter object parameters:
 
