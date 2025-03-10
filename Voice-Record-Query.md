@@ -1,7 +1,7 @@
 **Brief Description:**
 
 - Voice group call/notification/verification record query.
-- Note: The cost calculation in the voice call records has a certain delay. If you need accurate cost information, please integrate the receipt push interface.
+- Note: The cost calculation in the voice call records has a certain delay, with a limit of one request per second. If you need accurate cost information, please integrate the receipt push interface.
 
 **Request Method:**
 - URL: `http://api2.nxcloud.com/api/voiceSms/getVoiceCdr`
