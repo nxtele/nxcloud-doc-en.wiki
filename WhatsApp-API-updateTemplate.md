@@ -58,7 +58,7 @@ components | array[component object]| Yes/No | Carousel template component. The 
 
 | Parameter Name | Type   | Required | Description                                                  |
 | -------------- | ------ | -------- | ------------------------------------------------------------ |
-| header_handle  | string | Yes/No   | Required when format=DOCUMENT or format=IMAGE or format=VIDEO in HEADER. Either header_handle or custom_header_handle_url should be provided. If both exist, custom_header_handle_url takes precedence. |
+| header_handle  | string | Yes/No   | Required when format=DOCUMENT or format=IMAGE or format=VIDEO in HEADER. Either header_handle or custom_header_handle_url should be provided. If both exist, custom_header_handle_url takes precedence.[Upload file template example Get header_handle value](https://github.com/nxtele/nxcloud-doc-en/wiki/WhatsApp-API-uploadTemplateFile) |
 | custom_header_handle_url | string | Yes/No | Required when format=DOCUMENT or format=IMAGE or format=VIDEO in HEADER. Either header_handle or custom_header_handle_url should be provided. If both exist, custom_header_handle_url takes precedence. The recommended media URL should be less than 1MB, otherwise it may time out. |
 | header_text    | array  | Yes/No   | Required when format=TEXT in HEADER, otherwise not required   |
 | body_text      | array  | Yes/No   | Required when variables are configured in the BODY content. The array may contain one or more values based on the variable configuration. Not required if no variables are configured in the BODY content. |
