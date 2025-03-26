@@ -38,6 +38,10 @@ originalPrice | Number | original price
     "message": "Successfully sent.",
     "sendTime": "2024-05-01 10:12:39",
     "ext": "ext info",
+    "cost": {
+        "currency": "USD",
+        "originalPrice": 4.1234
+    },
     "zaloRes": {
         "sysMsg": "Successfully sent.",
         "cusMsg": "Successfully sent.",
@@ -56,6 +60,25 @@ originalPrice | Number | original price
 }
 ```
 
+#### failed
+```json
+{
+    "status": "failed",
+    "requestId": "zalomid.68d9cc28ba9546f797exxxxxx9333e23",
+    "code": 17004,
+    "message": "Zalo send error(Zalo account not existed)",
+    "sendTime": "2024-10-30 10:34:40",
+    "ext": "ext info",
+    "zaloRes": {
+        "sysMsg": "Zalo send error(Zalo account not existed)",
+        "cusMsg": "Zalo send error(Zalo account not existed)",
+        "error": -118,
+        "message": "Zalo account not existed",
+        "data": null
+    }
+}
+```
+
 #### delivered
 ```json
 {
@@ -64,11 +87,7 @@ originalPrice | Number | original price
     "code": 17003,
     "message": "Zalo message has delivered",
     "sendTime": "2023-07-13 15:12:11",
-    "ext": "ext info",
-    "cost": {
-        "currency": "USD",
-        "originalPrice": 4.1234
-    }
+    "ext": "ext info"
 }
 ```
 
