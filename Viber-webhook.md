@@ -12,13 +12,30 @@ After sending a Viber message, receive a callback for the message status.
 
 Parameter | Type | Description
 -- | -- | --
-status | String | Receipt status ([failed](#failed), [delivered](#delivered), [seen](#seen), [expired](#expired))
+status | String | Receipt status ([success](#success)，[failed](#failed), [delivered](#delivered), [seen](#seen), [expired](#expired))
 requestId | String | Message send request identifier
 code | Number | Status code ([Status Code Description](#status-code-description))
 message | String | Status code information
 sendTime | String | Sending time
 
 ### Receipt Examples
+
+#### success
+```json
+{
+    "status": "success",
+    "requestId": "f6a7d49946094857ae02812969a83056",
+    "code": 0,
+    "message": "Successfully sent.",
+    "sendTime": "2023-07-13 15:12:11",
+    "cost": {
+        "currency": "USD",
+        "localPrice": 29.89465,
+        "originalPrice": 4.1234,
+        "rateType": "Transactional"
+    }
+}
+```
 
 #### failed
 ```json
