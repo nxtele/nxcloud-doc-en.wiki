@@ -65,7 +65,7 @@ Body (application/json) parameters:
 | name_status          | string | Name approval status of the number |
 | status               | string | Status of the number |
 | current_limit        | string | Current limit for initiating conversations in 24 hours |
-| code_verification_status | string | Verification status of the number |
+| code_verification_status | string | Verification status of the number。[NOT_VERIFIED,VERIFIED,EXPIRED] |
 
 ## Response Example
 
