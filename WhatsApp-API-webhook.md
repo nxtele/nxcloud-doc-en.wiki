@@ -1774,7 +1774,7 @@ Body parameters:
 }
 ```
 
-### Template category change
+### Template category update
 ```json
 {
     "entry": [
