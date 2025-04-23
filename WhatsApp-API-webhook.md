@@ -1887,3 +1887,27 @@ Body parameters:
 }
 ```
 
+### Template category change
+```
+{
+    "entry": [
+        {
+            "id": "2739396xxx62900",
+            "time": 17434xxx74,
+            "changes": [
+                {
+                    "value": {
+                        "message_template_id": 3598229xxxx00607,
+                        "message_template_name": "in_otp",
+                        "message_template_language": "id",
+                        "new_category": "UTILITY",
+                        "correct_category": "AUTHENTICATION"
+                    },
+                    "field": "template_category_update"
+                }
+            ]
+        }
+    ],
+    "object": "whatsapp_business_account"
+}
+```
