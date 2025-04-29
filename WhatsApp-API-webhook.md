@@ -1776,20 +1776,37 @@ Body parameters:
 
 ### Template category update
 ```json
+
+{
+	"field": "template_category_update",
+	"value": {
+		"business_phone": "8523***859",
+		"message_template_id": "138641***878",
+		"message_template_language": "zh_CN",
+		"message_template_name": "test_service_1",
+		"new_category": "MARKETING",
+		"time": 1745385279,
+		"wabaId": "1386417***78"
+	}
+}
+```
+```json
 {
     "field": "template_category_update",
     "value": {
-        "business_phone": "1850xxx8399",
-        "previous_category": "UTILITY",
-        "message_template_id": "109038xxx50925",
+        "business_phone": "8523****59",
+        "message_template_id": "13864****7878",
         "message_template_language": "zh_CN",
         "message_template_name": "test_service_1",
         "new_category": "MARKETING",
+        "previous_category": "UTILITY",
         "time": 1745385279,
-        "wabaId": "10903xxx250925"
+        "wabaId": "13864****878"
     }
 }
-```
+
+
+
 
 
 ## WABA account update
