@@ -1,7 +1,7 @@
 # Create Message Template
 Create a new message template under a specified WhatsApp number in the WhatsApp application.
 
-- URL: `https://api2.nxcloud.com/api/wa/createTemplate`
+- URL: `https://api2.nxcloud.com/api/wa/createTemplateAsync`
 - Method: `POST`
 - Content-Type: `application/json`
 - Requires authentication: Yes
@@ -444,9 +444,9 @@ Body (application/json) parameters:
 {
     "code": 0,
     "data": {
-        "id": "900xxx0755"
+        "requestId": "d167cd24738d4e6094e0319f5a4073f7"
     },
-    "message": "Request successful"
+    "message": "请求成功"
 }
 ```
 
@@ -456,6 +456,30 @@ Body (application/json) parameters:
     "code": -1,
     "message": "Request failed",
     "data": null
+}
+```
+
+### webhook
+#### success webhook
+```json
+{
+    "code": 0,
+    "message": "请求成功",
+    "data": {
+        "id": "23968669***38311",
+        "status": "APPROVED",
+        "category": "MARKETING"
+    },
+    "requestId": "d167cd24738d4e6094e0319f5a4073f7"
+}
+```
+#### fail webhook
+```json
+{
+    "code": -1,
+    "message": "这种语言的内容已存在",
+    "data": [],
+    "requestId": "d167cd24738d4e6094e0319f5a4073f7"
 }
 ```
 
