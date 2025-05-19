@@ -1,4 +1,4 @@
-# Create Message Template
+# Create Message Template Async
 Create a new message template under a specified WhatsApp number in the WhatsApp application.
 
 - URL: `https://api2.nxcloud.com/api/wa/createTemplateAsync`
