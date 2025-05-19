@@ -78,6 +78,7 @@ Welcome to the nxcloud-doc-en wiki!
 - [Get Phone Number Information](https://github.com/nxtele/nxcloud-doc-en/wiki/WhatsApp-API-getPhone)
 - [Get Message Template](https://github.com/nxtele/nxcloud-doc-en/wiki/WhatsApp-API-getTemplate)
 - [Create Message Template](https://github.com/nxtele/nxcloud-doc-en/wiki/WhatsApp-API-createTemplate)
+- [Create Message Template Async](https://github.com/nxtele/nxcloud-doc-en/wiki/WhatsApp-API-createTemplateAsync)
 - [Update Message Template](https://github.com/nxtele/nxcloud-doc-en/wiki/WhatsApp-API-updateTemplate)
 - [Delete Message Template](https://github.com/nxtele/nxcloud-doc-en/wiki/WhatsApp-API-deleteTemplate)
 - [Upload Template Example File](https://github.com/nxtele/nxcloud-doc-en/wiki/WhatsApp-API-uploadTemplateFile)
