@@ -119,7 +119,7 @@ code | message | 解决办法
 9002 | Phone number error | 非法号码，请检查号码正确性
 9003 | Customer APP does not exist / Status is unavailable | 应用状态异常（不存在/禁用），联系业务人员处理云平台应用创建/禁用问题
 9004 | Customer APP does not have quotation | 应用没有对应国家报价，联系业务人员处理应用报价问题
-9013| Customer APP does not have group | 应用相关信息，联系业务人员处理应用报价问题
+9013| Customer APP does not have group | 应用相关信息，联系业务人员处理问题
 9014| Category does not exist | 模板类型参数有误
 9015| Content does not extract otp code | 内容提取未提取到有效验证码，请核实内容
 10003 | WhatsApp business phone is not bind app | 该whatsapp号码未绑定应用，请联系业务人员处理应用和手机号绑定操作
