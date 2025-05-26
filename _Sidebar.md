@@ -61,6 +61,7 @@ Number Check
 
 WhatsApp
 - [Send Message](https://github.com/nxtele/nxcloud-doc-en/wiki/WhatsApp-API-mt)
+- [Send Otp Message](https://github.com/nxtele/nxcloud-doc-en/wiki/WhatsApp-API-otp)
 - [Mark Inbound Message as Read](https://github.com/nxtele/nxcloud-doc-en/wiki/WhatsApp-API-markMessageAsRead)
 - [Upload Media File](https://github.com/nxtele/nxcloud-doc-en/wiki/WhatsApp-API-uploadMedia)
 - [Get Media File](https://github.com/nxtele/nxcloud-doc-en/wiki/WhatsApp-API-getMedia)
