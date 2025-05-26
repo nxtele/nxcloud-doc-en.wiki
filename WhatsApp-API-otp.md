@@ -32,7 +32,7 @@ Please refer to the following link for authentication rules: [API Interface Call
 | recipient_type | String | Yes      | individual | Type of message recipient, must be "individual" when sending WhatsApp messages |
 | to             | String | Yes      | 86158xxxx1795 | WhatsApp number of the message recipient, including country code. e.g., 86158xxxx1795 |
 |category| String | 否 | AUTHENTICATION | If the template type, AUTHENTICATION or UTILITY, is empty, it defaults to AUTHENTICATION. 
-|content| String | 是 | 189384 | The content of the sent message contains a verification code, which consists of 4 to 6 consecutive digits. If there are other characters, the verification code will be extracted.
+|content| String | 是 | 189384 | The content of the sent message contains a verification code, which consists of 4 to 8 consecutive digits. If there are other characters, the verification code will be extracted.
 |language_code| String | 是 | en| Send using the specified template language.
 | cus_message_id                  | String | No       | wamid.HBgLODUyNTUzMTE3MDUVAgARGBI               | Custom message ID. It will be returned as the message ID in both the message submission success and status callback. Please ensure it is globally unique. |
 | dr_webhook                      | String | No       | https://test.com/webhook                         | The message status callback will be pushed to this URL first. If not provided, it will be pushed to the app webhook. The HTTP status code returned by the webhook interface must be 200. |
