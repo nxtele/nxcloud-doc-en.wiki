@@ -49,7 +49,7 @@ Body (application/json) parameters:
     "to": "xxxx7446",
     "cus_message_id": "mmuud333dtee003444",
     "dr_webhook": "https://webhook.site/24b22cdd-bfa8-4ad2-aa3f-d2b9d510c9d9",
-    "languageCode": "en",
+    "language_code": "en",
     "content": "789033"
 }
 ```
