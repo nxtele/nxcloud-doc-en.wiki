@@ -29,6 +29,7 @@ Body parameters:
 | status         | String              | Message status: [sent](#message-sent), [delivered](#message-delivered), [read](#message-read), [failed](#message-failed), [deleted](#message-deleted) |
 | id             | String              | Message ID |
 | costs          | array of cost object | Cost information |
+| pricing  |JsonObject              |pricing model|
 
 - conversation object parameters:
 
@@ -37,6 +38,15 @@ Body parameters:
 | id                    | String     | Conversation ID          |
 | expiration_timestamp | String     | Conversation expiration timestamp |
 | origin                | JsonObject | Conversation type information |
+
+- pricing object参数:
+
+| 参数名    | 类型    | 说明                                    |
+| --------- | ------- | --------------------------------------- |
+| billable| boolean| false/true |
+| category| String  | - authentication — indicates an authentication template message.- authentication_international – indicates an authentication template message sent to a WhatsApp user in a country or region that has authentication-international rates.- marketing — indicates a marketing template message.- marketing_lite — indicates a marketing template sent via Marketing Messages Lite API.- utility — indicates a utility template message.- service — indicates a non-template message.- referral_conversion — indicates the message is part of a free entry point conversation. |                          
+| pricing_model| String  | "PMP" — indicates per-message pricing applies."CBP" — indicates conversation-based pricing applies; will only be set to this value if the webhook is for a message that is part of a free entry point conversation, and only if the message was sent prior to July 1, 2025.                            |
+| type| String  | regular — indicates the message is billable.free_customer_service — indicates the message is free because it was either a utility template message or non-template message sent within a customer service window.free_entry_point — indicates the message is free because it is part of a free-entry point conversation.                                |
 
 - origin object parameters:
 
@@ -75,73 +85,122 @@ Body parameters:
 #### Message Sent
 ```json
 {
-    "statuses":[
+    "app_id": "48",
+    "business_phone": "xxx",
+    "channel": 2,
+    "merchant_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "xxx"
+    },
+    "statuses": [
         {
-            "id":"wamid.HBgNODYxNzYwNjA1MDgxORUCABEYEjI4RTcyNzFGRDVGQTQwQkQ1RAA=",
-            "status":"sent",
-            "timestamp":"1660019986",
-            "recipient_id":"86176xxxx0819",
-            "conversation":{
-                "id":"72569257438b471cae074da84bed1b83",
-                "expiration_timestamp":"1660106400",
-                "origin":{
-                    "type":"authentication"
+            "conversation": {
+                "expiration_timestamp": "1750644366",
+                "id": "f9df70c0f6ec5413e57ff99d51792e41",
+                "origin": {
+                    "type": "marketing"
                 }
             },
-            "costs":[
+            "costs": [
                 {
-                    "currency":"USD",
-                    "price":0,
-                    "foreign_price":0,
-                    "cdr_type":4,
-                    "message_id":"wamid.HBgNNjI4MTI4MTM3NTYwNBUCABEYEkMzODdBNTEzMTAxNDhFMEI5NQA=",
-                    "direction":1
-                },
-                {
-                    "currency":"USD",
-                    "price":0.1381,
-                    "foreign_price":0.02,
-                    "cdr_type":4,
-                    "message_id":"wamid.HBgNNjI4MTI4MTM3NTYwNBUCABEYEkMzODdBNTEzMTAxNDhFMEI5NQA=",
-                    "direction":1
+                    "cdr_type": 4,
+                    "currency": "CNY",
+                    "direction": 1,
+                    "foreign_price": 11,
+                    "message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjA2RDk1OThCMkJGQ0FFRDJERQA=",
+                    "price": 1.5444
                 }
-            ]
+            ],
+            "id": "wamid.b6caa84cad3c401090640edf0eff7fa3",
+            "meta_message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjA2RDk1OThCMkJGQ0FFRDJERQA=",
+            "pricing": {
+                "billable": true,
+                "category": "marketing",
+                "pricing_model": "PMP",
+                "type": "regular"
+            },
+            "recipient_id": "xxx",
+            "status": "sent",
+            "timestamp": "1750644366"
         }
-    ]
+    ],
+    "wabaId": "xxx"
 }
 ```
 
 #### Message Delivered
 ```json
 {
-  "statuses": [
-    {
-      "id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABEYEjI4RTcyNzFGRDVGQTQwQkQ1RAA=",
-      "status": "delivered",
-      "timestamp": "1660019987",
-      "recipient_id": "86176xxxx0819",
-      "conversation": {
-        "id": "72569257438b471cae074da84bed1b83",
-        "origin": {
-          "type": "authentication"
+    "app_id": "48",
+    "business_phone": "xxx",
+    "channel": 2,
+    "merchant_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "661162737077678"
+    },
+    "statuses": [
+        {
+            "conversation": {
+                "id": "e0eea618562a40f99211ea617241b784",
+                "origin": {
+                    "type": "marketing"
+                }
+            },
+            "id": "wamid.b3316b3b6d7c4dfd8f1a077aa8787140",
+            "meta_message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjgwQ0Q4NTk1Q0I4RkZDMjlEMAA=",
+            "pricing": {
+                "billable": true,
+                "category": "marketing",
+                "pricing_model": "PMP",
+                "type": "regular"
+            },
+            "recipient_id": "xxx",
+            "status": "delivered",
+            "timestamp": "1750644491"
         }
-      }
-    }
-  ]
+    ],
+    "wabaId": "xxx"
 }
 ```
 
 #### Message Read
 ```json
 {
-  "statuses": [
-    {
-      "id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABEYEjI4RTcyNzFGRDVGQTQwQkQ1RAA=",
-      "status": "read",
-      "timestamp": "1660019990",
-      "recipient_id": "86176xxxx0819"
-    }
-  ]
+    "app_id": "48",
+    "business_phone": "xxx",
+    "channel": 2,
+    "merchant_phone": "xxx",
+    "messaging_product": "whatsapp",
+    "metadata": {
+        "display_phone_number": "xxx",
+        "phone_number_id": "xxx"
+    },
+    "statuses": [
+        {
+            "conversation": {
+                "id": "e0eea618562a40f99211ea617241b784",
+                "origin": {
+                    "type": "marketing"
+                }
+            },
+            "id": "wamid.b3316b3b6d7c4dfd8f1a077aa8787140",
+            "meta_message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjgwQ0Q4NTk1Q0I4RkZDMjlEMAA=",
+            "pricing": {
+                "billable": true,
+                "category": "marketing",
+                "pricing_model": "PMP",
+                "type": "regular"
+            },
+            "recipient_id": "xxx",
+            "status": "delivered",
+            "timestamp": "1750644491"
+        }
+    ],
+    "wabaId": "xxx"
 }
 ```
 
