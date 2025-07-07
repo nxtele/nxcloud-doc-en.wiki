@@ -15,7 +15,7 @@
 |secretkey   |Yes|string |Voice application secretkey  |
 |phone   |Yes|string |Phone number, multiple numbers can be uploaded separated by commas (,)  |
 |country_code   |Yes|string |Country code (without the + sign, only digits) |
-|show_phone   |Yes|string |Number to be displayed (enter any number of digits, the actual displayed number may be modified)  |
+|show_phone   |Yes|string |Number to be displayed (enter any number of digits, the actual displayed number may be modified,the number cannot exceed 50 digits)  |
 |url   |Yes|string |Voice file URL, obtained from the console |
 |task_time   |No|string |Scheduled time in yyyy-MM-dd HH:mm:ss format |
 |time_zone   |No|string |Time zone (8, 9, 10, etc.). If task_time is provided, time_zone is required, otherwise task_time is ignored |
