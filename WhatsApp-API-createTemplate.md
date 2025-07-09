@@ -255,7 +255,7 @@ Body (application/json) parameters:
 }
 ```
 - Authentication - ONE_TAP
-```
+``` json
 {
     "appkey": "8exxxs",
     "messaging_product": "whatsapp",
@@ -302,7 +302,7 @@ Body (application/json) parameters:
 ```
 
 - Authentication - ZERO_TAP
-```
+``` json
 {
     "appkey": "8exxxs",
     "messaging_product": "whatsapp",
