@@ -224,7 +224,7 @@ Body (application/json) parameters:
 ```
 
 - Authentication - COPY_CODE
-```
+```json
 {
     "appkey": "8exxxs",
     "messaging_product": "whatsapp",
