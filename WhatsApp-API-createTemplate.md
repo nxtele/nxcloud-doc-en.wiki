@@ -80,8 +80,8 @@ components | array[component object]| Yes/No | Carousel template component. The 
 
 | Parameter Name | Type   | Required | Description                                                  |
 | -------------- | ------ | -------- | ------------------------------------------------------------ |
-| package_name   | string | Yes/No   | Android package name. Required when otp_type=ONE_TAP.         |
-| signature_hash | string | Yes/No   | Application hash. Required when otp_type=ONE_TAP.             |
+| package_name   | string | Yes/No   | Android package name. Required when otp_type=ONE_TAP/ZERO_TAP.         |
+| signature_hash | string | Yes/No   | Application hash. Required when otp_type=ONE_TAP/ZERO_TAP.             |
 
 ## Request Example
 
