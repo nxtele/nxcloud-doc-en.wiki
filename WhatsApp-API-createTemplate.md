@@ -72,16 +72,16 @@ components | array[component object]| Yes/No | Carousel template component. The 
 | url            | string | Yes/No   | Required for type=URL; Not required for other types. If it is a dynamic URL, it should include the variable suffix {{1}}. |
 | phone_number   | string | Yes/No   | Required for type=PHONE_NUMBER; Not required for other types. |
 | example        | array[string] | Yes/No | Required for type=URL and dynamic URL. For example: https://www.example.com/user |
-| otp_type       | string | Yes/No   | OTP button type. Fixed values: ONE_TAP or COPY_CODE. ONE_TAP means autofill; COPY_CODE means copy the verification code. ZERO_TAP means  |
-| autofill_text  | string | Yes/No   | Autofill button text. Required when otp_type=ONE_TAP.         |
+| otp_type       | string | Yes/No   | OTP button type. Fixed values: ONE_TAP , or ZERO_TAP.  |
+| autofill_text  | string | Yes/No   | Autofill button text.         |
 | supported_apps| array[string] | Yes/No   | Autofill button text. one or more. less five         |
 
 - supported_apps object parameters:
 
 | Parameter Name | Type   | Required | Description                                                  |
 | -------------- | ------ | -------- | ------------------------------------------------------------ |
-| package_name   | string | Yes/No   | Android package name. Required when otp_type=ONE_TAP/ZERO_TAP.         |
-| signature_hash | string | Yes/No   | Application hash. Required when otp_type=ONE_TAP/ZERO_TAP.             |
+| package_name   | string | Yes/No   | Android package name.         |
+| signature_hash | string | Yes/No   | Application hash.           |
 
 ## Request Example
 
