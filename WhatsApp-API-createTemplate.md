@@ -72,7 +72,7 @@ components | array[component object]| Yes/No | Carousel template component. The 
 | url            | string | Yes/No   | Required for type=URL; Not required for other types. If it is a dynamic URL, it should include the variable suffix {{1}}. |
 | phone_number   | string | Yes/No   | Required for type=PHONE_NUMBER; Not required for other types. |
 | example        | array[string] | Yes/No | Required for type=URL and dynamic URL. For example: https://www.example.com/user |
-| otp_type       | string | Yes/No   | OTP button type. Fixed values: ONE_TAP , or ZERO_TAP.  |
+| otp_type       | string | Yes/No   | OTP button type. Fixed values: ONE_TAP , COPY_CODE or ZERO_TAP.  |
 | autofill_text  | string | Yes/No   | Autofill button text.         |
 | supported_apps| array[string] | Yes/No   | Autofill button text. one or more. less five         |
 
