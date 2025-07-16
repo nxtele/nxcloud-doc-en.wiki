@@ -156,7 +156,7 @@ Body (application/json) parameters:
 	"code": 0,
 	"message": "",
 	"data": {
-		"message_id": "gBGGhSNXV1dfAglVQ0RRuE3YWhc"
+		"message_id": "wamid.edcf691d49c04b939c8e3331f07f9cd1"
 	},
 	"traceId": "56bf81643292cd6a89ecde64ae00db13"
 }
