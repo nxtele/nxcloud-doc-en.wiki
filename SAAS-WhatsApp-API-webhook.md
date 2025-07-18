@@ -49,7 +49,7 @@ type| String | Conversation type
 | Parameter Name | Type    | Description |
 | -------------- | ------- | ----------- |
 | currency       | String  | Currency    |
-| price          | number  | Customer price (local currency CNY) |
+| price          | number  | Customer price (local currency USD) |
 | foreign_price  | number  | Customer price (foreign currency) |
 | cdr_type       | Integer | CDR type, starting from June 1, 2023, using 4 (marketing), 5 (notification), 6 (authentication), 7 (service), 8 (free conversation), 9 (AUTHENTICATION_INTERNATIONAL), 10 (Marketing Message Lite API) |
 | message_id     | String  | WhatsApp message ID |
