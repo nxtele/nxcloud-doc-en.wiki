@@ -85,8 +85,7 @@ title| String | Error message
           "cdr_type": 5,
           "currency": "CNY",
           "direction": 1,
-          "foreign_price": 0.1713,
-          "price": 0.0238
+          "foreign_price": 0.1713
         }
       ]
     }
