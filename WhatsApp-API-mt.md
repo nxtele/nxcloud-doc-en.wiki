@@ -203,7 +203,7 @@ components | array[component JsonObject] | YES | - | Slideshow component, and th
 
 9. Send order payments messages 
 
-[Brazil](https://github.com/nxtele/nxcloud-doc-en/wiki/Send-order-payments-API-%E2%80%90-Brazil)
+[Brazil API](https://github.com/nxtele/nxcloud-doc-en/wiki/Send-order-payments-API-%E2%80%90-Brazil)
 
 ## Request Example
 
