@@ -201,6 +201,10 @@ components | array[component JsonObject] | YES | - | Slideshow component, and th
 | video          | JsonObject | No    | -       | Required only when type=video, set the video content of the corresponding parameter. Video object definition refers to the video message. No value for other types. |
 | document       | JsonObject | No    | -       | Required only when type=document, set the document content of the corresponding parameter. Document object definition refers to the document message. No value for other types. |
 
+9. Send order payments messages 
+
+[Brazil](https://github.com/nxtele/nxcloud-doc-en/wiki/Send-order-payments-API-%E2%80%90-Brazil)
+
 ## Request Example
 
 ### Text Message Request Example
