@@ -59,6 +59,9 @@ Body (application/json) parameters:
 
 | Parameter Name | Type   | Description                 |
 | -------------- | ------ | --------------------------- |
+| id| string | Meta phone number id |
+| waba_id| string | Meta waba id |
+| waba_name| string | Meta waba name |
 | display_phone_number | string | Registered WhatsApp number |
 | quality_rating       | string | Quality rating of the number |
 | verified_name        | string | Display name of the number |
@@ -77,6 +80,9 @@ Body (application/json) parameters:
         "86xxx24": [
             {
                 "display_phone_number": "+86 xxx 24",
+                "waba_id": "xxx",
+                "waba_name": "xxx",
+                "id": "xxx",
                 "quality_rating": "GREEN",
                 "name_status": "APPROVED",
                 "verified_name": "GLORY JACK",
@@ -88,6 +94,9 @@ Body (application/json) parameters:
         "1xxx99": [
             {
                 "display_phone_number": "+1 xxx99",
+                "waba_id": "xxx",
+                "waba_name": "xxx",
+                "id": "xxx",
                 "quality_rating": "GREEN",
                 "name_status": "APPROVED",
                 "verified_name": "Glory HK",
