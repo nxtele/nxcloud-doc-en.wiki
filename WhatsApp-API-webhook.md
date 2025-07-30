@@ -1863,9 +1863,7 @@ Body parameters:
         "wabaId": "13864****878"
     }
 }
-
-
-
+```
 
 
 ## WABA account update
@@ -2004,7 +2002,8 @@ Body parameters:
                 "timestamp": 1753865209
             }
         ]
-    }
+    },
+    "field": "user_preferences"
 }
 ```
 ### A WhatsApp user stops marketing messages.
