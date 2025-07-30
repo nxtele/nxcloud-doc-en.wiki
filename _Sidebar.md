@@ -81,6 +81,7 @@ WhatsApp
 - [Verify Verification Code](https://github.com/nxtele/nxcloud-doc-en/wiki/WhatsApp-API-checkCode)
 - [Create Local Client](https://github.com/nxtele/nxcloud-doc-en/wiki/WhatsApp-API-createClient)
 - [Block Users](https://github.com/nxtele/nxcloud-doc-en/wiki/Block-Users)
+- [Business Profiles](https://github.com/nxtele/nxcloud-doc-en/wiki/Business-Profiles)
 
 Viber
 - [Send Message](https://github.com/nxtele/nxcloud-doc-en/wiki/Viber-API-mt)
