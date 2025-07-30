@@ -871,6 +871,7 @@ Body parameters:
 | caption        | String | Image caption |
 | mime_type      | String | MIME type of the media file |
 | sha256         | String | Checksum signature of the media file |
+| link           | String | Media link.expire 48 hour |
 
 ***
 
@@ -888,6 +889,7 @@ Body parameters:
 | caption        | String | Video caption |
 | mime_type      | String | MIME type of the media file |
 | sha256         | String | Checksum signature of the media file |
+| link           | String | Media link.expire 48 hour |
 
 ***
 
@@ -904,6 +906,7 @@ Body parameters:
 | id             | String | Media storage ID, can be used to retrieve media URL |
 | mime_type      | String | MIME type of the media file |
 | sha256         | String | Checksum signature of the media file |
+| link           | String | Media link.expire 48 hour |
 
 ***
 
@@ -920,6 +923,7 @@ Body parameters:
 | id             | String | Media storage ID, can be used to retrieve media URL |
 | mime_type      | String | MIME type of the media file |
 | sha256         | String | Checksum signature of the media file |
+| link           | String | Media link.expire 48 hour |
 
 ***
 
@@ -937,6 +941,7 @@ Body parameters:
 | mime_type      | String | MIME type of the media file |
 | sha256         | String | Checksum signature of the media file |
 | filename       | String | Document file name |
+| link           | String | Media link.expire 48 hour |
 
 ***
 
@@ -968,6 +973,7 @@ Body parameters:
 | Parameter Name | Type   | Description |
 | -------------- | ------ | ----------- |
 | id             | String | Media storage ID, can be used to retrieve media URL |
+| link           | String | Media link.expire 48 hour |
 
 
 9. Interactive Message Parameters:
@@ -1145,7 +1151,8 @@ Body parameters:
       "image": {
         "id": "2bc7102f-5491-40b1-a92f-338303eab9d3",
         "mime_type": "image/jpeg",
-        "sha256": "0ed3d9d4db83ed7751314af5f2e9bf008edc49a101bebb9054a97f824cf2136b"
+        "sha256": "0ed3d9d4db83ed7751314af5f2e9bf008edc49a101bebb9054a97f824cf2136b",
+        "link":"https://dd.xx"
       },
       "timestamp": "1663053029",
       "type": "image",
@@ -1184,7 +1191,8 @@ Body parameters:
       "video": {
         "id": "bfc0619d-995e-49da-9869-e911a34c43b9",
         "mime_type": "video/mp4",
-        "sha256": "e0ceec95f44fec6282ab02f947ee92dbe481dacf0478618a997580a822acc88b"
+        "sha256": "e0ceec95f44fec6282ab02f947ee92dbe481dacf0478618a997580a822acc88b",
+        "link":"https://dd.xx"
       },
       "cost": {
                 "currency": "USD",
@@ -1221,7 +1229,8 @@ Body parameters:
       "voice": {
         "id": "25fdf335-d846-4e6c-9aa8-35f25abc564c",
         "mime_type": "audio/ogg; codecs=opus",
-        "sha256": "f321ac774459c50e376048d6f2c02fc2c14f13be85c5e52a67ec16a358b34de7"
+        "sha256": "f321ac774459c50e376048d6f2c02fc2c14f13be85c5e52a67ec16a358b34de7",
+        "link":"https://dd.xx"
       },
       "cost": {
                 "currency": "USD",
@@ -1254,7 +1263,8 @@ Body parameters:
       "audio": {
         "id": "aab95384-fc19-4136-a330-97e1f8a4cb02",
         "mime_type": "audio/mpeg",
-        "sha256": "9a73ab6362694fba48a5027c8443ceb34838009601ce480d85f08c600cf520f1"
+        "sha256": "9a73ab6362694fba48a5027c8443ceb34838009601ce480d85f08c600cf520f1",
+        "link":"https://dd.xx"
       },
       "from": "86176xxxx0819",
       "id": "ABGHhhdgYFCBnwIQdSLi6R7UCDSsCqNkjrtczg",
@@ -1293,7 +1303,8 @@ Body parameters:
         "filename": "null.txt",
         "id": "806bb2f3-d8cc-4477-8b4d-d89df862f6c0",
         "mime_type": "text/plain",
-        "sha256": "90c7bd7c509aa1d68c09a67b9ba2d17022a6861681fbd75c8845ee48193e8646"
+        "sha256": "90c7bd7c509aa1d68c09a67b9ba2d17022a6861681fbd75c8845ee48193e8646",
+        "link":"https://dd.xx"
       },
       "from": "86176xxxx0819",
       "id": "ABGHhhdgYFCBnwIQGvyQjDNptdnjvjN0dkD90Q",
@@ -1379,7 +1390,8 @@ Body parameters:
           "sticker-pack-id": "whatsappcuppy"
         },
         "mime_type": "image/webp",
-        "sha256": "98267fedaeac67a4cc6b5e18a2444249fba5b6363a690115139675d53a63b0ff"
+        "sha256": "98267fedaeac67a4cc6b5e18a2444249fba5b6363a690115139675d53a63b0ff",
+        "link":"https://dd.xx"
       },
       "timestamp": "1663054803",
       "type": "sticker",
