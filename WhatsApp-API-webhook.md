@@ -1980,3 +1980,59 @@ Body parameters:
 	"field": "account_update"
 }
 ```
+
+### A WhatsApp user resumes marketing messages.
+```json
+{
+    "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+            "display_phone_number": "xxx",
+            "phone_number_id": "xxx"
+        },
+        "contacts": [
+            {
+                "wa_id": "xxx"
+            }
+        ],
+        "user_preferences": [
+            {
+                "wa_id": "xxx",
+                "detail": "User requested to resume marketing messages",
+                "category": "marketing_messages",
+                "value": "resume",
+                "timestamp": 1753865209
+            }
+        ]
+    }
+}
+```
+### A WhatsApp user stops marketing messages.
+```json
+{
+    "value": {
+        "messaging_product": "whatsapp",
+        "metadata": {
+            "display_phone_number": "xxx",
+            "phone_number_id": "xxx"
+        },
+        "contacts": [
+            {
+                "wa_id": "xxx"
+            }
+        ],
+        "user_preferences": [
+            {
+                "wa_id": "xxx",
+                "detail": "User requested to stop marketing messages",
+                "category": "marketing_messages",
+                "value": "stop",
+                "timestamp": 1753407219
+            }
+        ]
+    },
+    "field": "user_preferences"
+}
+
+```
+
