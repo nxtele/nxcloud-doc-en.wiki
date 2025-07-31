@@ -139,7 +139,7 @@ Use this endpoint to block a list of WhatsApp user numbers.
         "block_users": {
             "failed_users": [
                 {
-                    "input": "8618679953358",
+                    "input": "861xxx",
                     "errors": [
                         {
                             "code": 131047,
@@ -153,8 +153,8 @@ Use this endpoint to block a list of WhatsApp user numbers.
             ],
             "added_users": [
                 {
-                    "input": "8613320237446",
-                    "wa_id": "8613320237446"
+                    "input": "86133xxx",
+                    "wa_id": "86133xxx"
                 }
             ]
         },
