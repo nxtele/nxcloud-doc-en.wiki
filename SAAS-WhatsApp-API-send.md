@@ -190,7 +190,7 @@ Body (application/json) parameters:
 22125 | Business exception | Insufficient account balance |
 22126 | Business exception | The WhatsApp number is not bound to the application |
 22141 | Business exception | Failed to send WhatsApp, see the message field for details |
-23025 | 业务异常 | WhatsApp Template does not exist or low quality |
+23025 | Business exception | WhatsApp Template does not exist or low quality |
 
 <a name="template-languages"></a>
 ## Template Languages
