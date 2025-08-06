@@ -31,6 +31,7 @@ Parameter | Type | Description
 text | String | Text message content (exists for text messages)
 url | String | Media file URL (exists for media messages)
 type | String | Media type (image/audio/video)
+mid| String | meta messenger id
 
 ### Message Reply Examples
 #### Text
@@ -45,7 +46,8 @@ type | String | Media type (image/audio/video)
 	"sendTime": 1736834239000,
 	"appkey": "xxkey",
 	"message": {
-		"text": "is a text"
+		"text": "is a text",
+		"mid": "m_5R5U8TQzWmf2h_ydYtVMMFCy9wO0BBVsPTX2FzT3IRl-Wcxnyd8VbwTpYm-n0qQcEOzeh5G1Zez2KyakkGjxHA"
 	}
 }
 ```
@@ -63,7 +65,8 @@ type | String | Media type (image/audio/video)
 	"appkey": "xxkey",
 	"message": {
 		"url": "https://example.com/image",
-		"type": "image"
+		"type": "image",
+		"mid": "m_5R5U8TQzWmf2h_ydYtVMMFCy9wO0BBVsPTX2FzT3IRl-Wcxnyd8VbwTpYm-n0qQcEOzeh5G1Zez2KyakkGjxHA"
 	}
 }
 ```
@@ -81,7 +84,8 @@ type | String | Media type (image/audio/video)
 	"appkey": "xxkey",
 	"message": {
 		"url": "https://example.com/audio",
-		"type": "audio"
+		"type": "audio",
+		"mid": "m_5R5U8TQzWmf2h_ydYtVMMFCy9wO0BBVsPTX2FzT3IRl-Wcxnyd8VbwTpYm-n0qQcEOzeh5G1Zez2KyakkGjxHA"
 	}
 }
 ```
@@ -99,7 +103,8 @@ type | String | Media type (image/audio/video)
 	"appkey": "xxkey",
 	"message": {
 		"url": "https://example.com/video",
-		"type": "video"
+		"type": "video",
+		"mid": "m_5R5U8TQzWmf2h_ydYtVMMFCy9wO0BBVsPTX2FzT3IRl-Wcxnyd8VbwTpYm-n0qQcEOzeh5G1Zez2KyakkGjxHA"
 	}
 }
 ```
