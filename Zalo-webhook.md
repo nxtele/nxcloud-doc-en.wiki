@@ -1,5 +1,5 @@
 # Message Callback Service
-Push ZaloZNS-related information to the provided webhook URL, including [Message Receipt](#message-receipt),[Button reply events](#Button reply events).
+Push ZaloZNS-related information to the provided webhook URL, including [Message Receipt](#message-receipt), [Button reply events](#Button-reply-events).
 
 ## Message Receipt
 After sending a Zalo ZNS message, receive a callback for the message status.
@@ -141,7 +141,7 @@ code | message | Description
 17005 | Zalo engine api timeout | Zalo send timeout
 17005 | The journey begins to be charged | Zalo Journey Token billing confirmation
 
-## Button reply events
+## Button-reply-events
 
 ```json
 {
