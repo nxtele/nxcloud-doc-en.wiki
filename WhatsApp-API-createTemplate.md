@@ -252,8 +252,7 @@ Body (application/json) parameters:
             "buttons": [
                 {
                     "type": "OTP",
-                    "otp_type": "COPY_CODE",
-                    "text": "Copy Code"
+                    "otp_type": "COPY_CODE
                 }
             ]
         }
