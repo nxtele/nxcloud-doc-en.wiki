@@ -73,7 +73,6 @@ components | array[component object]| Yes/No | Carousel template component. The 
 | phone_number   | string | Yes/No   | Required for type=PHONE_NUMBER; Not required for other types. |
 | example        | array[string] | Yes/No | Required for type=URL and dynamic URL. |
 | otp_type       | string | Yes/No   | OTP button type. Fixed values: ONE_TAP , COPY_CODE or ZERO_TAP.  |
-| autofill_text  | string | Yes/No   | Autofill button text.         |
 | supported_apps| array[string] | Yes/No   | Autofill button text. one or more. less five         |
 
 - supported_apps object parameters:
@@ -283,8 +282,6 @@ Body (application/json) parameters:
                 {
                     "type": "OTP",
                     "otp_type": "ONE_TAP",
-                    "text": "Copy Code",
-                    "autofill_text": "Autofill2",
                     "supported_apps": [
                         {
                             "package_name": "com.example.myapplication",
@@ -331,8 +328,6 @@ Body (application/json) parameters:
                     "type": "OTP",
                     "otp_type": "ZERO_TAP",
                     "zero_tap_terms_accepted": true,
-                    "text": "Copy Code",
-                    "autofill_text": "Autofill",
                     "supported_apps": [
                         {
                             "package_name": "com.example.myapplication",
