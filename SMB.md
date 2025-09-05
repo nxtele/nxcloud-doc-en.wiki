@@ -1,5 +1,7 @@
 ## SMB
 
+
+
 You can configure Embedded Signup to allow business customers to onboard using their existing WhatsApp Business app account and phone number. Customers who are successfully onboarded after choosing this option will then be able to use your app to message their customers at scale, but still have the ability to send messages on a one-to-one basis using the WhatsApp Business app, while keeping messaging history between both apps in sync.
 
 ### meta document
@@ -23,16 +25,15 @@ Describes one or more WhatsApp contacts in a business customer's WhatsApp Busine
 
 #### Payload contents
 
-| Placeholder                           | Description                                                  | Example value     |
-| ------------------------------------- | ------------------------------------------------------------ | ----------------- |
-| `<WABA_ID>` *String*                  | The business customer's WhatsApp Business Account ID.        | `102290129340398` |
-| `<BUSINESS_PHONE_NUMBER>` *String*    | The business customer's business phone number.               | `15550783881`     |
-| `<BUSINESS_PHONE_NUMBER_ID>` *String* | The business customer's business phone number ID.            | `106540352242922` |
-| `<CONTACT_FULL_NAME>` *String*        | The contact's full name, as it appears in the business customer's WhatsApp Business app phone address book.Not included when the business customer removes a contact from their WhatsApp Business app phone address book. | `Pablo Morales`   |
-| `<CONTACT_FIRST_NAME>` *String*       | The contact's first name, as it appears in the business customer's WhatsApp Business app phone address book.Not included when the business customer removes a contact from their WhatsApp Business app phone address book. | `Pablo`           |
-| `<CONTACT_PHONE_NUMBER>` *String*     | The contact's WhatsApp phone number.                         | `16505551234`     |
-| `<ACTION>` *String*                   | Indicates if the business customer added, edited, or deleted a contact from their WhatsApp Business app phone address book. Values can be:`add` — the business added or edited a contact`remove` — the business removed a contact | `add`             |
-| `<CONTACT_CHANGE_TIMESTAMP>` *String* | Unix timestamp indicated when the contact was added, edited, or removed. | `1738346006`      |
+| Placeholder               | Description                                                  | Example value     |
+| ------------------------- | ------------------------------------------------------------ | ----------------- |
+| wabaId *String*           | The business customer's WhatsApp Business Account ID.        | `102290129340398` |
+| business_phone *String*   | The business customer's business phone number.               | `15550783881`     |
+| phone_number_id  *String* | The business customer's business phone number ID.            | `106540352242922` |
+| full_name  *String*       | The contact's full name, as it appears in the business customer's WhatsApp Business app phone address book.Not included when the business customer removes a contact from their WhatsApp Business app phone address book. | `Pablo Morales`   |
+| phone_number *String*     | The contact's WhatsApp phone number.                         | `16505551234`     |
+| action  *String*          | Indicates if the business customer added, edited, or deleted a contact from their WhatsApp Business app phone address book. Values can be:`add` — the business added or edited a contact`remove` — the business removed a contact | `add`             |
+| timestamp  *String*       | Unix timestamp indicated when the contact was added, edited, or removed. | `1738346006`      |
 
 
 
@@ -146,22 +147,19 @@ If there is no chat history available for a given phase, no corresponding webhoo
 
 #### Payload contents
 
-| Placeholder                                         | Description                                                  | Example value                                                |
-| --------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| `<WABA_ID>` *String*                                | The business customer's WhatsApp Business Account ID.        | `102290129340398`                                            |
-| `<BUSINESS_PHONE_NUMBER>` *String*                  | The business customer's business phone number.               | `15550783881`                                                |
-| `<BUSINESS_PHONE_NUMBER_ID>` *String*               | The business customer's business phone number ID.            | `106540352242922`                                            |
-| `<PHASE>` *Integer*                                 | Indicates history phase. Values can be:`0` — indicates messages are from day 0 (business onboarding time) through day 1`1` — indicates messages are from day 1 through day 90`2` — indicates messages are from day 90 through day 180 | `1`                                                          |
-| `<CHUNK_ORDER>` *Integer*                           | Indicates chunk number, which you can use to order sets of webhooks sequentially. | `1`                                                          |
-| `<PROGRESS>` *Integer*                              | Indicates percentage total of synchronization progress.Minimum `0`, maximum `100`. | `55`                                                         |
-| `<WHATSAPP_USER_PHONE_NUMBER>` *String*             | The WhatsApp user's phone number.                            | `16505551234`                                                |
-| `<BUSINESS_OR_WHATSAPP_USER_PHONE_NUMBER>` *String* | The business customer's phone number, or the WhatsApp user's phone number.If the value is the business's phone number, the message object describes a message sent by the business to a WhatsApp user.If the value is the WhatsApp user's phone number, the message object describes a message sent by the WhatsApp user to the business. | `15550783881`                                                |
-| `<WHATSAPP_USER_PHONE_NUMBER>` *String*             | The WhatsApp user's phone number.The `to` property is only included if the message object represents an SMB message echo. | `16505551234`                                                |
-| `<WHATSAPP_MESSAGE_ID>` *String*                    | WhatsApp message ID.                                         | `wamid.HBgLMTY0NjcwNDM1OTUVAgARGBIyNDlBOEI5QUQ4NDc0N0FCNjMA` |
-| `<DEVICE_TIMESTAMP>` *String*                       | Unix timestamp indicating when the message was received by the recipient's device. | `1738796547`                                                 |
-| `<MESSAGE_TYPE>` *String*                           | Message type. Note that this placeholder appears twice in the syntax above, as it serves as a placeholder for the `type` property's value and its matching property name. See the example payload below for a thread with various message types.If this value is set to `media_placeholder`, the message object describes a message that contained a media asset. In this case, the message contents will be omitted. Instead, a separate history webhook will follow, describing the content of the message and the media asset ID, but only if the message was sent within the last two weeks of your query. See the example payload below describing a media message's contents. | `text`                                                       |
-| `<MESSAGE_CONTENTS>` *Object*                       | An object describing the message's contents. This value will vary based on the message type, as well as the contents message.For example, if a business sends an `image` message without a caption, the object would not include the `caption` property.See Sending messages for examples of payloads for each message type. | `{"body":"Here's the info you requested! https://www.meta.com/quest/quest-3/"}` |
-| `<MESSAGE_STATUS>` *String*                         | Indicates the message's most recent delivery stats. Values can be:`DELIVERED``ERROR``PENDING``PLAYED``READ``SENT` | `READ`                                                       |
+| Placeholder               | Description                                                  | Example value                                                |
+| ------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| wabaId *String*           | The business customer's WhatsApp Business Account ID.        | `102290129340398`                                            |
+| business_phone  *String*  | The business customer's business phone number.               | `15550783881`                                                |
+| phone_number_id  *String* | The business customer's business phone number ID.            | `106540352242922`                                            |
+| phase *Integer*           | Indicates history phase. Values can be:`0` — indicates messages are from day 0 (business onboarding time) through day 1`1` — indicates messages are from day 1 through day 90`2` — indicates messages are from day 90 through day 180 | `1`                                                          |
+| chunk_order  *Integer*    | Indicates chunk number, which you can use to order sets of webhooks sequentially. | `1`                                                          |
+| progress  *Integer*       | Indicates percentage total of synchronization progress.Minimum `0`, maximum `100`. | `55`                                                         |
+| id *String*               | WhatsApp message ID.                                         | `wamid.HBgLMTY0NjcwNDM1OTUVAgARGBIyNDlBOEI5QUQ4NDc0N0FCNjMA` |
+| timestamp  *String*       | Unix timestamp indicating when the message was received by the recipient's device. | `1738796547`                                                 |
+| type *String*             | Message type. Note that this placeholder appears twice in the syntax above, as it serves as a placeholder for the `type` property's value and its matching property name. See the example payload below for a thread with various message types.If this value is set to `media_placeholder`, the message object describes a message that contained a media asset. In this case, the message contents will be omitted. Instead, a separate history webhook will follow, describing the content of the message and the media asset ID, but only if the message was sent within the last two weeks of your query. See the example payload below describing a media message's contents. | `text`                                                       |
+| content *Object*          | An object describing the message's contents. This value will vary based on the message type, as well as the contents message.For example, if a business sends an `image` message without a caption, the object would not include the `caption` property.See Sending messages for examples of payloads for each message type. | `{"body":"Here's the info you requested! https://www.meta.com/quest/quest-3/"}` |
+| status  *String*          | Indicates the message's most recent delivery stats. Values can be:`DELIVERED``ERROR``PENDING``PLAYED``READ``SENT` | `READ`                                                       |
 
 
 
@@ -1023,16 +1021,14 @@ Describes a message sent by a business customer to a WhatsApp user with the What
 
 #### Payload contents
 
-| Placeholder                             | Description                                                  | Example value                                                |
-| --------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| `<WABA_ID>` *String*                    | The business customer's WhatsApp Business Account ID.        | `102290129340398`                                            |
-| `<BUSINESS_PHONE_NUMBER>` *String*      | The business customer's business phone number.               | `15550783881`                                                |
-| `<BUSINESS_PHONE_NUMBER_ID>` *String*   | The business customer's business phone number ID.            | `106540352242922`                                            |
-| `<WHATSAPP_USER_PHONE_NUMBER>` *String* | The WhatsApp user's phone number.                            | `16505551234`                                                |
-| `<WHATSAPP_MESSAGE_ID>` *String*        | WhatsApp message ID.                                         | `wamid.HBgLMTY0NjcwNDM1OTUVAgARGBIyNDlBOEI5QUQ4NDc0N0FCNjMA` |
-| `<WEBHOOK_TIMESTAMP>` *String*          | Unix timestamp indicated when the webhook was triggered.     | `1738796547`                                                 |
-| `<MESSAGE_TYPE>` *String*               | Message type. Note that this placeholder appears twice in the syntax above, as it serves as a placeholder for the `type` property's value and its matching property name. | `text`                                                       |
-| `<MESSAGE_CONTENTS>` *Object*           | An object describing the message's contents.This value will vary based on the message `type`, as well as the contents of the message.For example, if a business sends an `image` message without a caption, the object would not include the `caption` property.See Sending messages for examples of payloads for each message type. | `{"body":"Here's the info you requested! https://www.meta.com/quest/quest-3/"}` |
+| Placeholder              | Description                                                  | Example value                                                |
+| ------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| wabaId *String*          | The business customer's WhatsApp Business Account ID.        | `102290129340398`                                            |
+| business_phone*String*   | The business customer's business phone number.               | `15550783881`                                                |
+| phone_number_id *String* | The business customer's business phone number ID.            | `106540352242922`                                            |
+| id  *String*             | WhatsApp message ID.                                         | `wamid.HBgLMTY0NjcwNDM1OTUVAgARGBIyNDlBOEI5QUQ4NDc0N0FCNjMA` |
+| timestamp  *String*      | Unix timestamp indicated when the webhook was triggered.     | `1738796547`                                                 |
+| type *String*            | Message type. Note that this placeholder appears twice in the syntax above, as it serves as a placeholder for the `type` property's value and its matching property name. | `text`                                                       |
 
 ``` json
 {
