@@ -32,8 +32,7 @@ Batch create customers
 
 | Parameter Name   | Type    | Required | Example Value                    | Description                   |
 | ---------------- | ------- | -------- | -------------------------------- | ----------------------------- |
-| first_name       | String  | Yes      | -                                | First Name, maximum length of 128 characters |
-| last_name        | String  | Yes      | -                                | Last Name, maximum length of 128 characters |
+| full_name        | String   | Yes       | -                                 | full_name, maximum length of 128 characters |
 | sms_phone        | String  | No       | -                                | Phone number, maximum length of 30 characters |
 | whats_app_phone  | String  | No       | -                                | WhatsApp, maximum length of 30 characters |
 | country          | String  | No       | -                                | Country, maximum length of 50 characters |
