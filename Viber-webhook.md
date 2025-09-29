@@ -153,4 +153,6 @@ code | message | Solution
 11001 | Viber message has delivered | Message has been delivered
 11002 | Viber message has seen | Message has been read
 11003 | Viber message has expired | Message has expired
+11004 | Viber engine api timeout | Try again
+11005 | Viber send error(The message did not match with the OTP template) | The message mast match with the OTP template
 11009 | Send blocked | The message has been blocked before being sent
