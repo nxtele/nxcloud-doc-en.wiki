@@ -153,3 +153,4 @@ code | message | Solution
 11001 | Viber message has delivered | Message has been delivered
 11002 | Viber message has seen | Message has been read
 11003 | Viber message has expired | Message has expired
+11009 | Send blocked | The message has been blocked before being sent
