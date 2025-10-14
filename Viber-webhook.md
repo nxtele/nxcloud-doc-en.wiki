@@ -97,7 +97,7 @@ appkey | String | Client application appkey
 traceRequestId | String | Message reply corresponding to the client's message request identifier
 message | JsonObject | Message body content
 sendTime | String | Sending time
-
+requestId | String |  Viber Unique ID of the message
 - message parameters:
 
 Parameter | Type | Description
@@ -114,6 +114,7 @@ fileName | String | Media name
 {
     "phone":"791xxxxx30",
     "appkey":"TexxxP6",
+    "requestId":"5420791495801572569",
     "traceRequestId":"ae2c8ff7a4ee408398cf220e3fc1c199",
     "message":{
         "text":"text test"
@@ -127,6 +128,7 @@ fileName | String | Media name
 {
     "phone":"791xxxxx30",
     "appkey":"TexxxP6",
+    "requestId":"5420791495801572569",
     "traceRequestId":"ae2c8ff7a4ee408398cf220e3fc1c199",
     "message":{
         "media":"https:media-link",
