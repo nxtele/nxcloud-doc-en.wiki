@@ -102,6 +102,7 @@ Welcome to the nxcloud-doc-en wiki!
 - [Init Journey Token](https://github.com/nxtele/nxcloud-doc-en/wiki/Init‐Journey‐Token)
 - [Check Journey Token](https://github.com/nxtele/nxcloud-doc-en/wiki/Check‐Journey‐Token)
 - [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/Zalo-webhook)
+- [Query Oa Quality](https://github.com/nxtele/nxcloud-doc-en/wiki/Query-Oa-Quality)
 
 **Private Number**
 - [Submit AB Binding](https://github.com/nxtele/nxcloud-doc-en/wiki/PNS-API-bind)
