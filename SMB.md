@@ -4,11 +4,6 @@
 
 You can configure Embedded Signup to allow business customers to onboard using their existing WhatsApp Business app account and phone number. Customers who are successfully onboarded after choosing this option will then be able to use your app to message their customers at scale, but still have the ability to send messages on a one-to-one basis using the WhatsApp Business app, while keeping messaging history between both apps in sync.
 
-### meta document
-
-https://developers.facebook.com/docs/whatsapp/embedded-signup/custom-flows/onboarding-business-app-users
-
-
 
 ### smb_app_state_sync
 
