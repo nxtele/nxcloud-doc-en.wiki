@@ -1076,7 +1076,7 @@ Describes a message sent by a business customer to a WhatsApp user with the What
             "timestamp": "1756977415"
         }
     ],
-    "wabaId": "1982889945839747"
+    "wabaId": "xxx"
 }
 ```
 
