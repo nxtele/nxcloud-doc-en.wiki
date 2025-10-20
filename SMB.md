@@ -1109,5 +1109,5 @@ Describes a message sent by a business customer to a WhatsApp user with the What
 ```
 
 ### Sequence Diagram
-<img width="574" height="787" alt="image" src="https://github.com/user-attachments/assets/1a0ac732-54dc-4b10-86d3-f87f4e04228e" />
+<img width="635" height="787" alt="image" src="https://github.com/user-attachments/assets/61e8a101-4731-4943-917d-7b41d2c0003b" />
 
