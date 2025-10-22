@@ -75,8 +75,7 @@ Body parameters:
 | Parameter Name | Type    | Description |
 | -------------- | ------- | ----------- |
 | currency       | String  | Currency    |
-| price          | number  | Customer price (local currency CNY) |
-| foreign_price  | number  | Customer price (foreign currency) |
+| foreign_price  | number  | Customer price  |
 | cdr_type       | Integer | CDR type, starting from June 1, 2023, using 4 (marketing), 5 (notification), 6 (authentication), 7 (service), 8 (free conversation) |
 | message_id     | String  | WhatsApp message ID |
 | direction      | Integer | Direction, 1 (outbound), 2 (inbound) |
@@ -109,8 +108,7 @@ Body parameters:
                     "currency": "CNY",
                     "direction": 1,
                     "foreign_price": 11,
-                    "message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjA2RDk1OThCMkJGQ0FFRDJERQA=",
-                    "price": 1.5444
+                    "message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjA2RDk1OThCMkJGQ0FFRDJERQA="
                 }
             ],
             "id": "wamid.b6caa84cad3c401090640edf0eff7fa3",
@@ -459,8 +457,7 @@ Body parameters:
 | Parameter Name | Type    | Description |
 | -------------- | ------- | ----------- |
 | currency       | String  | Currency    |
-| price          | number  | Customer price (local currency CNY) |
-| foreign_price  | number  | Customer price (foreign currency) |
+| foreign_price  | number  | Customer price  |
 | cdr_type       | Integer | CDR type, 4 (marketing), 5 (notification), 6 (authentication), 7 (service), 8 (advertisement promotion) |
 | message_id     | String  | WhatsApp message ID |
 | direction      | Integer | Direction, 1 (outbound), 2 (inbound) |
@@ -743,7 +740,6 @@ Body parameters:
       "type": "text",
       "cost": {
                 "currency": "USD",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQNkLO2ipL1_ZpZ41mwgMHEg",
@@ -781,7 +777,6 @@ Body parameters:
       "type": "image",
       "cost": {
                 "currency": "USD",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQk5kC-xMSoi3XpEwoF2ZkIg",
@@ -819,7 +814,6 @@ Body parameters:
       },
       "cost": {
                 "currency": "USD",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQysyxXFholwoQ-lCwUTTWfw",
@@ -857,7 +851,6 @@ Body parameters:
       },
       "cost": {
                 "currency": "USD",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQyrJn0a5IBKlmHZqf_uAuFw",
@@ -895,7 +888,6 @@ Body parameters:
       "type": "audio",
       "cost": {
                 "currency": "USD",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQdSLi6R7UCDSsCqNkjrtczg",
@@ -935,7 +927,6 @@ Body parameters:
       "type": "document",
       "cost": {
                 "currency": "USD",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQGvyQjDNptdnjvjN0dkD90Q",
@@ -974,7 +965,6 @@ Body parameters:
       "type": "location",
       "cost": {
                 "currency": "USD",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQO8HTCPOtJUZLNLRo2dPufw",
@@ -1020,7 +1010,6 @@ Body parameters:
       "type": "sticker",
       "cost": {
                 "currency": "USD",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 4,
                 "message_id": "ABGHhhdgYFCBnwIQ1kuKFSU5LfuDxSUPOjKIwA",
@@ -1063,7 +1052,6 @@ Body parameters:
             },
             "cost": {
                 "currency": "CNY",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 1,
                 "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTc1OEVGOEFBQ0U4QkIwNzFCOQA=",
@@ -1107,7 +1095,6 @@ Body parameters:
             },
             "cost": {
                 "currency": "CNY",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 1,
                 "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQUVGMzA0MDM0QUZGRUJGOTRCMgA=",
@@ -1159,7 +1146,6 @@ Body parameters:
             },
             "cost": {
                 "currency": "CNY",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 1,
                 "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTJEQ0M5MEM0OURFNjZDQjY0MQA=",
@@ -1203,7 +1189,6 @@ Body parameters:
             },
             "cost": {
                 "currency": "CNY",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 1,
                 "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTQ0MEI2Rjc4MURCM0VFOTQwMwA=",
@@ -1254,7 +1239,6 @@ Body parameters:
             },
             "cost": {
                 "currency": "CNY",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 1,
                 "message_id": "wamid.HBgLODUyNTUzMTE3MDUVAgASGBQzQTJEQ0M5MEM0OURFNjZDQjY0MQA=",
@@ -1296,7 +1280,6 @@ Body parameters:
       },
       "cost": {
         "currency": "USD",
-        "price": 0,
         "foreign_price": 0,
         "cdr_type": 1,
         "message_id": "wamid.HBgNODYxMzE2MzczMTQ2NxUCABIYIDM3REYzQUZEMzQ5MDY1RkYxQjg4NEY0NURBMjg3QUIxAA==",
@@ -1335,7 +1318,6 @@ Body parameters:
             },
             "cost": {
                 "currency": "CNY",
-                "price": 0,
                 "foreign_price": 0,
                 "cdr_type": 1,
                 "message_id": "wamid.HBgNODYxNzYwNjA1MDgxORUCABISVASBMzBDMjVFNkIxRUFGMzAzNTREAA==",
