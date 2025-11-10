@@ -131,5 +131,5 @@ NXLINK(Report)
 - [Conversation Analysis](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Conversation-Analysis)
 - [Notification Analysis](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Notification-Analysis)
 
-NXLINK(Message)
-- [Conversation Messages](https://github.com/nxtele/nxcloud-doc-en/wiki/openapi%E2%80%90chat%E2%80%90records)
+NXLINK(Chat Record)
+- [Chat Record](https://github.com/nxtele/nxcloud-doc-en/wiki/openapi%E2%80%90chat%E2%80%90records)
