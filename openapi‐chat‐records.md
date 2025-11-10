@@ -280,6 +280,7 @@ channel| integer| Yes|Channel | 2: WhatsApp (currently only supports 2)
       "customer_id": "1184532470154289152",
       "customer_name": "Test User",
       "user_id": "677",
+      "user_name": "Wendy****",
       "chat_type": 1,
       "message_type": "text",
       "message_id": "wamid.HBgLODUyOTI5MDQxMTUVAgASGBQzQU****RUU4MTY5MTUwOEQxMwA=",
