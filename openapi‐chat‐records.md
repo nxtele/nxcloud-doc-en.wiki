@@ -56,6 +56,7 @@ channel| integer| Yes|Channel | 2: WhatsApp (currently only supports 2)
 | message_type| String | Message type (text/image/video/audio/document/template, etc.)      | 
 | content| String | Message content      | 
 | message_id| String | Message ID      | 
+| status| String | Message status (sent/delivered/read/failed, etc.)      | 
 | tenant_id| String | Tenant ID      | 
 | filename| String | File name (media messages only)      | 
 | media_link| String | Media file link (media messages only)      | 
@@ -165,6 +166,7 @@ channel| integer| Yes|Channel | 2: WhatsApp (currently only supports 2)
       "channel": 2,
       "from": "155xxxx2740",
       "to": "852xxxx4115",
+      "status": "read",
       "tenant_id": "123",
       "user_channel_id": "155xxxx2740",
       "customer_id": "1184532470154289152",
@@ -209,6 +211,7 @@ channel| integer| Yes|Channel | 2: WhatsApp (currently only supports 2)
       "channel": 2,
       "from": "155xxxx2740",
       "to": "852xxxx4115",
+      "status": "delivered",
       "filename": "flower.jpg",
       "user_channel_id": "155xxxx2740",
       "customer_id": "1184532470154289152",
