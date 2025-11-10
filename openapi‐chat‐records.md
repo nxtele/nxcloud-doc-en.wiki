@@ -55,7 +55,7 @@ channel| integer| Yes|Channel | 2: WhatsApp (currently only supports 2)
 | chat_type| integer | Message direction: 0=outbound, 1=inbound, 2=system message | 
 | message_type| String | Message type (text/image/video/audio/document/template, etc.)      | 
 | content| String | Message content      | 
-| message_id| String | WhatsApp message ID      | 
+| message_id| String | Message ID      | 
 | tenant_id| String | Tenant ID      | 
 | filename| String | File name (media messages only)      | 
 | media_link| String | Media file link (media messages only)      | 
