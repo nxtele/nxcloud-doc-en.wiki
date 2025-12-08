@@ -667,6 +667,7 @@ body（application/json） parameters：
 | 9002 | Merchant phone number error | NxCloud failure, please confirm if the merchant number belongs to a WhatsApp number |
 | 9003 | Application does not exist/unavailable | NxCloud failure, please contact business personnel to handle the creation/disabling of the cloud platform application |
 | 9004 | No corresponding country pricing for the application | NxCloud failure, please contact business personnel to handle the application pricing issue |
+| 9017 | App sending frequency exceeded the threshold | App sending frequency exceeded the threshold |
 | 10003 | WhatsApp business phone is not bind app | The WhatsApp number is not linked to the application. Please contact the business representative to handle the application and phone number binding. |
 | 10005 | WhatsApp Template does not exist or low quality | The template does not exist or has been suspended. |
 
