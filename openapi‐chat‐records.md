@@ -1,4 +1,4 @@
-# Chat Records API
+# Chat Records
 Get chat records through API
 - URL: `https://api-hk.nxlink.ai/saas/openapi/chat/records?page_number={page_number}&page_size={page_size}&tenant_id={tenant_id}&appkey={appkey}&saas_conversation_id={dimension}&channel={channel}`
 - Method: `GET`
