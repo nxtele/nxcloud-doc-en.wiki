@@ -1,5 +1,5 @@
 # Batch Create Customer
-- URL: `https://api.nxcloud.com/saas/cdp/openapi/customers/batch_create`
+- URL: `https://api-hk.nxlink.ai/saas/cdp/openapi/customers/batch_create`
 - Method: `POST`
 - Content-Type: `application/json`
 - Authentication: `Required`
