@@ -1,4 +1,4 @@
-# Query Customer Fields API
+# Query Customer Fields
 Query Customer Fields API
 - URL: `https://api.nxcloud.com/saas/cdp/openapi/customers/fields`
 - Method: `GET`
