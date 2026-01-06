@@ -1,4 +1,4 @@
-# Notification Analysis API
+# Notification Analysis
 
 Retrieve notification analysis via the API.
 
