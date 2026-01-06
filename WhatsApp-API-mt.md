@@ -1,4 +1,4 @@
-# Send Message
+# Send WhatsApp Message
 
 Initiate WhatsApp number message sending service through the API.
 
