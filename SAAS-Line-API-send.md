@@ -1,4 +1,4 @@
-# Send Message
+# Send Line Message
 
 Initiate the Line number messaging service via API
 
