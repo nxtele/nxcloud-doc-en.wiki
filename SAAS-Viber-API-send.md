@@ -1,4 +1,4 @@
-# Send Message via Viber API
+# Send Viber Message
 
 - URL: `https://api.nxcloud.com/saas/viber/send`
 - Method: `POST`
