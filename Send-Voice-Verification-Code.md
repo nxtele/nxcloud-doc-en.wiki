@@ -134,3 +134,5 @@ curl --location --request POST 'http://api2.nxcloud.com/api/voiceSms/versend' \
 |28|TPS rate limiting is enabled, and the current traffic has reached the configured TPS rate limit   |
 |88 |Request failed  |
 |99 |System error   |
+|102 |Account unavailable   |
+|107 |Language code not supported   |
