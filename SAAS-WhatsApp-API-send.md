@@ -272,26 +272,27 @@ code | message | solution
 
 ## Language Codes
 
-Language | Code | Language | Code | Language | Code
-Afrikaans | af | Greek | el | Portuguese (BR) | pt_BR
-Albanian | sq | Gujarati | gu | Portuguese (POR) | pt_PT
-Arabic | ar | Hebrew | he | Punjabi | pa
-Azerbaijani | az | Hindi | hi | Romanian | ro
-Bengali | bn | Hungarian | hu | Russian | ru
-Bulgarian | bg | Indonesian | id | Serbian | sr
-Catalan | ca | Irish | ga | Slovak | sk
-Chinese (CHN) | zh_CN | Italian | it | Slovenian | sl
-Chinese (HKG) | zh_HK | Japanese | ja | Spanish | es
-Chinese (TAI) | zh_TW | Kannada | kn | Spanish (ARG) | es_AR
-Croatian | hr | Kazakh | kk | Spanish (SPA) | es_ES
-Czech | cs | Korean | ko | Spanish (MEX) | es_MX
-Danish | da | Lao | lo | Swahili | sw
-Dutch | nl | Latvian | lv | Swedish | sv
-English | en | Lithuanian | lt | Tamil | ta
-English (UK) | en_GB | Macedonian | mk | Telugu | te
-English (US) | en_US | Malay | ms | Thai | th
-Estonian | et | Marathi | mr | Turkish | tr
-Filipino | fil | Norwegian | nb | Ukrainian | uk
-Finnish | fi | Persian | fa | Urdu | ur
-French | fr | Polish | pl | Uzbek | uz
-German | de | - | - | Vietnamese | vi
+| Language | Code | Language | Code | Language | Code |
+|---|---|---|---|---|---|
+| Afrikaans | af | Greek | el | Portuguese (BR) | pt_BR |
+| Albanian | sq | Gujarati | gu | Portuguese (POR) | pt_PT |
+| Arabic | ar | Hebrew | he | Punjabi | pa |
+| Azerbaijani | az | Hindi | hi | Romanian | ro |
+| Bengali | bn | Hungarian | hu | Russian | ru |
+| Bulgarian | bg | Indonesian | id | Serbian | sr |
+| Catalan | ca | Irish | ga | Slovak | sk |
+| Chinese (CHN) | zh_CN | Italian | it | Slovenian | sl |
+| Chinese (HKG) | zh_HK | Japanese | ja | Spanish | es |
+| Chinese (TAI) | zh_TW | Kannada | kn | Spanish (ARG) | es_AR |
+| Croatian | hr | Kazakh | kk | Spanish (SPA) | es_ES |
+| Czech | cs | Korean | ko | Spanish (MEX) | es_MX |
+| Danish | da | Lao | lo | Swahili | sw |
+| Dutch | nl | Latvian | lv | Swedish | sv |
+| English | en | Lithuanian | lt | Tamil | ta |
+| English (UK) | en_GB | Macedonian | mk | Telugu | te |
+| English (US) | en_US | Malay | ms | Thai | th |
+| Estonian | et | Marathi | mr | Turkish | tr |
+| Filipino | fil | Norwegian | nb | Ukrainian | uk |
+| Finnish | fi | Persian | fa | Urdu | ur |
+| French | fr | Polish | pl | Uzbek | uz |
+| German | de | Vietnamese | vi | - | - |
