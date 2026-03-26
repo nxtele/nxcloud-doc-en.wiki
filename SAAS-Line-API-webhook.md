@@ -1,77 +1,74 @@
 # Line Webhook
 
 ## Message Callback Service
-
-Provides a webhook address for receiving Line-related push information (currently supports pushing inbound messages).
+Push Line business events to the configured webhook URL (currently supports inbound messages).
 
 ## Inbound Messages
-
-After sending a Viber message, the message status is pushed as a receipt.
+After Line messages are sent, inbound messages are pushed to the webhook.
 
 - URL: `dr_webhook`
 - Method: `POST`
 - Content-Type: `application/json`
 
-### Receipt Parameters
+### Callback Parameters
 
-#### Body Parameters:
+#### Body Parameters
 
-| Parameter    | Type   | Description                           |
-|--------------|--------|---------------------------------------|
-| destination  | String | Merchant channelId                    |
-| events       | array[event JsonObject] | Event information   |
+| Parameter | Type | Description |
+|---|---|---|
+| destination | String | Business channelId |
+| events | array[event JsonObject] | Event list |
 
-#### Event JsonObject:
+#### event object
 
-| Parameter        | Type   | Description       |
-|------------------|--------|-------------------|
-| type             | String | "message" (Message Type)  |
-| webhookEventId   | String | Webhook event ID  |
-| timestamp        | Number | Event timestamp   |
-| replyToken       | String | Reply token for referencing the message |
-| mode             | String | Channel state (active: channel activated; standby: channel waiting) |
-| message          | JsonObject | Message details |
-| source           | JsonObject | Source of the message |
-| deliveryContext  | JsonObject | Indicates whether it's a redelivery event |
+| Parameter | Type | Description |
+|---|---|---|
+| type | String | Message type |
+| webhookEventId | String | Webhook event ID |
+| timestamp | Number | Timestamp |
+| replyToken | String | Reply token |
+| mode | String | Channel mode: active (channel active), standby (waiting) |
+| message | JsonObject | Message details |
+| source | JsonObject | Source |
+| deliveryContext | JsonObject | Redelivery info |
 
-- Message Object Parameters:
+#### message object
 
-| Parameter Name | Type   | Description                                 |
-|----------------|--------|---------------------------------------------|
-| type           | String | Message type (text, image, video, audio, file, location) |
-| id             | String | Message ID                                  |
-| quoteToken     | String | Session information                         |
-| text           | String | Text message content (present when type is text) |
-| duration       | Long   | Audio playback duration in milliseconds (present when type is audio) |
-| title          | String | Location name (present when type is location) |
-| address        | String | Location details (present when type is location) |
-| latitude       | String | Latitude (present when type is location)     |
-| longitude      | String | Longitude (present when type is location)    |
-| contentProvider| JsonObject | Content provider for image files          |
+| Parameter | Type | Description |
+|---|---|---|
+| type | String | Message type (text, image, video, audio, file, location) |
+| id | String | Message ID |
+| quoteToken | String | Conversation token |
+| text | String | Text content (when type=text) |
+| duration | Long | Audio duration in ms (when type=audio) |
+| title | String | Location name (when type=location) |
+| address | String | Location address (when type=location) |
+| latitude | String | Latitude (when type=location) |
+| longitude | String | Longitude (when type=location) |
+| contentProvider | JsonObject | Image provider |
 
-- Content Provider Object Parameters:
+#### contentProvider object
 
-| Parameter Name | Type   | Description                                 |
-|----------------|--------|---------------------------------------------|
-| type           | String | (Value: "line" -> Image sent by LINE user)   |
+| Parameter | Type | Description |
+|---|---|---|
+| type | String | Value: line (image sent by LINE user) |
 
-- Source Object Parameters:
+#### source object
 
-| Parameter Name | Type   | Description                                 |
-|----------------|--------|---------------------------------------------|
-| type           | String | Source of the message (user, multi-person chat, group chat) |
-| userId         | String | User ID                                     |
+| Parameter | Type | Description |
+|---|---|---|
+| type | String | Source (user, multi-person chat, group chat) |
+| userId | String | User ID |
 
-- Delivery Context Object Parameters:
+#### deliveryContext object
 
-| Parameter Name | Type   | Description                                 |
-|----------------|--------|---------------------------------------------|
-| isRedelivery   | boolean| (true: Redelivery of webhook event; false: First webhook event) |
+| Parameter | Type | Description |
+|---|---|---|
+| isRedelivery | boolean | true: redelivered event; false: first delivery |
 
-### Example Receipts
+### Callback Examples
 
-#### Text Message
-
+#### text
 ```json
 {
     "destination": "U44d64355f3d939f4db74649d82dxxxx",
@@ -82,7 +79,7 @@ After sending a Viber message, the message status is pushed as a receipt.
                 "type": "text",
                 "id": "509243235328065891",
                 "quoteToken": "d0fu6utH1aziqG3BKtINCjcfF7I5ZFYBYK65sYQnKLrrUvFlP_A_sIU8kfiDFWT7e4PJtevdnaoOchJyX7S1QaHGpHcB51u-Gb7YBP8O-ekuzcyHsIMdG8W-gbbIownHWhEL5OS51peQi-4cdmZ8pQ",
-                "text": "Test"
+                "text": "test"
             },
             "webhookEventId": "01HYFM66MC7K0N6QAX1ZVDXD13",
             "deliveryContext": {
@@ -100,8 +97,7 @@ After sending a Viber message, the message status is pushed as a receipt.
 }
 ```
 
-#### Image Message
-
+#### image
 ```json
 {
     "destination": "U44d64355f3d939f4dbxxxxx",
@@ -132,8 +128,7 @@ After sending a Viber message, the message status is pushed as a receipt.
 }
 ```
 
-#### Video Message
-
+#### video
 ```json
 {
     "destination": "U44d64355f3d939f4db746xxxx",
@@ -165,8 +160,7 @@ After sending a Viber message, the message status is pushed as a receipt.
 }
 ```
 
-#### Audio Message
-
+#### audio
 ```json
 {
     "destination": "U44d64355f3d939f4db74649d82dxxxx",
@@ -196,38 +190,3 @@ After sending a Viber message, the message status is pushed as a receipt.
     ]
 }
 ```
-
-#### File Message
-
-```json
-{
-    "destination": "U44d64355f3d939f4db746xxxx",
-    "events": [
-        {
-            "type": "message",
-            "message": {
-                "type": "file",
-                "id": "509379284860141587",
-                "quoteToken": "yzG4cpaZqwNDuyDsjHkss8ZYx1ES0RPFZFWdpMGPi3e4g0M6V_ttAk5mSueDIkqq5VtL0j_wIaJVR9QJr230nmkzE-7HP4FR224Uz5gnvkUqdk_bieN5WQiP0DX8_pMcnac-txXZmD6XODt7jcVl-A",
-                "contentProvider": {
-                    "type": "line"
-                }
-            },
-            "webhookEventId": "01HYJ1H5444AHFT914RBA6F5N2",
-            "deliveryContext": {
-                "isRedelivery": false
-            },
-            "timestamp": 1716445024988,
-            "source": {
-                "type": "user",
-                "userId": "
-
-Ua56c6dca206ce700a3f1b0xxxx"
-            },
-            "replyToken": "d636a28b24fb41709301bed06a78641e",
-            "mode": "active"
-        }
-    ]
-}
-```
-

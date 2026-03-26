@@ -1,68 +1,67 @@
 # Webhook
-Push WhatsApp-related information to the provided webhook URL (currently supports pushing [Message Status](#message-status) and [Template Button Click Callback](#template-button-click-callback)).
+Push WhatsApp business events to the configured webhook URL (currently supports status callbacks and template button click callbacks).
 
 - URL: `webhook_url`
 - Method: `POST`
 - Content-Type: `application/json`
 
-<a name="message-status"></a>
-## Message Status
-
-Provides the receipt of message status for the scenarios where the WhatsApp API is used to send messages.
+<a name="zthf"></a>
+## Status Callback
+Delivery status for messages sent via WhatsApp API.
 
 ### Response Parameters
 Body parameters:
 
-Parameter | Type | Description
--- | -- | --
-statuses | array[status JsonObject] | Result codes
-business_phone | String | Business phone number
-messaging_product | String | Message type, fixed value "whatsapp"
+| Parameter | Type | Description |
+|---|---|---|
+| statuses | array[status JsonObject] | Status list |
+| business_phone | String | Business phone |
+| messaging_product | String | Message type, fixed value "whatsapp" |
 
 - status object parameters:
 
-Parameter | Type | Description
--- | -- | --
-conversation | JsonObject | Conversation information
-errors | array[error JsonObject] | Error information
-recipient_id | String | Recipient's WhatsApp ID
-timestamp | String | Callback timestamp
-status | String | Message status, [sent](#sent), [delivered](#delivered), [read](#read), [failed](#failed), [deleted](#deleted)
-id | String | Message ID
+| Parameter | Type | Description |
+|---|---|---|
+| conversation | JsonObject | Conversation info |
+| errors | array[error JsonObject] | Error info |
+| recipient_id | String | Recipient WhatsApp ID |
+| timestamp | String | Callback timestamp |
+| status | String | Message status: sent, delivered, read, failed, deleted |
+| id | String | Message ID |
 
 - conversation object parameters:
 
-Parameter | Type | Description
--- | -- | --
-id | String | Conversation ID
-expiration_timestamp | String | Conversation expiration timestamp
-origin | JsonObject | Conversation type information
+| Parameter | Type | Description |
+|---|---|---|
+| id | String | Conversation ID |
+| expiration_timestamp | String | Conversation expiration timestamp |
+| origin | JsonObject | Conversation type info |
 
 - origin object parameters:
 
-Parameter | Type | Description
--- | -- | --
-type| String | Conversation type
+| Parameter | Type | Description |
+|---|---|---|
+| type | String | Conversation type |
 
 - cost object parameters:
 
-| Parameter Name | Type    | Description |
-| -------------- | ------- | ----------- |
-| currency       | String  | Currency    |
-| foreign_price  | number  | Customer price (customer currency) |
-| cdr_type       | Integer | CDR type, starting from June 1, 2023, using 4 (marketing), 5 (notification), 6 (authentication), 7 (service), 8 (free conversation), 9 (AUTHENTICATION_INTERNATIONAL), 10 (Marketing Message Lite API) |
-| message_id     | String  | WhatsApp message ID |
-| direction      | Integer | Direction, 1 (outbound), 2 (inbound) |
+| Parameter | Type | Description |
+|---|---|---|
+| currency | String | Currency |
+| foreign_price | number | Customer price (customer currency) |
+| cdr_type | Integer | cdr type: 1 message, 4 marketing session, 5 notification session, 6 verification session, 7 service session, 8 free session, 9 international verification, 10 MM Lite Api |
+| message_id | String | WA message id |
+| direction | Integer | Direction: 1 downlink, 2 uplink |
 
 - error object parameters:
 
-Parameter | Type | Description
--- | -- | --
-code| Integer | Error code
-title| String | Error message
+| Parameter | Type | Description |
+|---|---|---|
+| code | Integer | Error code |
+| title | String | Error message |
 
-### Response Example
-<a name="sent"></a>
+### Response Examples
+<a name="xxyfs"></a>
 #### Message Sent
 
 ```json
@@ -92,7 +91,8 @@ title| String | Error message
   ]
 }
 ```
-<a name="delivered"></a>
+
+<a name="xxysd"></a>
 #### Message Delivered
 
 ```json
@@ -113,7 +113,8 @@ title| String | Error message
   ]
 }
 ```
-<a name="read"></a>
+
+<a name="xxyd"></a>
 #### Message Read
 
 ```json
@@ -128,7 +129,8 @@ title| String | Error message
   ]
 }
 ```
-<a name="failed"></a>
+
+<a name="xxfssb"></a>
 #### Message Failed
 
 ```json
@@ -149,7 +151,8 @@ title| String | Error message
   ]
 }
 ```
-<a name="deleted"></a>
+
+<a name="xxysc"></a>
 #### Message Deleted
 
 ```json
@@ -168,93 +171,88 @@ title| String | Error message
   ]
 }
 ```
-<a name="template-button-click-callback"></a>
-## Template Button Click Callback
 
-Provides the callback for button clicks in template messages sent using the WhatsApp API (only supports callbacks for quick reply buttons in templates).
+<a name="mbandj"></a>
+## Template Button Click Callback
+Button click callbacks for template messages (only quick-reply buttons are supported).
 
 ### Response Parameters
 Body parameters:
 
-Parameter | Type | Description
--- | -- | --
-contacts| array[contact JsonObject] | Contact information
-messages| array[message JsonObject] | Callback information
-business_phone | String | Business phone number
-messaging_product | String | Message type, fixed value "whatsapp"
+| Parameter | Type | Description |
+|---|---|---|
+| contacts | array[contact JsonObject] | Contact info |
+| messages | array[message JsonObject] | Callback info |
+| business_phone | String | Business phone |
+| messaging_product | String | Message type, fixed value "whatsapp" |
 
 - contact object parameters:
 
-Parameter | Type | Description
--- | -- | --
-profile| object| Contact information
-wa_id| String | WhatsApp ID
+| Parameter | Type | Description |
+|---|---|---|
+| profile | object | Contact profile |
+| wa_id | String | WhatsApp ID |
 
 - profile object parameters:
 
-Parameter | Type | Description
--- | -- | --
-name| String | Name
+| Parameter | Type | Description |
+|---|---|---|
+| name | String | Name |
 
 - message object parameters:
 
-Parameter | Type | Description
--- | -- | --
-button| object| Button information
-from| String| Sender's WhatsApp number
-id | String | Message ID
-timestamp| String | Callback timestamp
-type| String | Type
-wa_ext| String| Parameters, template name, template ID, and other information when sending template messages
-context| object| Only included when someone replies to your message. Contains information about the original message, such as the sender's ID and the message's ID
-tag_name| String| Tag name
-
-- button object parameters:
-
-Parameter | Type | Description
--- | -- | --
-payload| String | Button ID
-text| String | Button name
+| Parameter | Type | Description |
+|---|---|---|
+| context | JsonObject | Context |
+| from | String | Sender WhatsApp ID |
+| id | String | Message ID |
+| timestamp | String | Timestamp |
+| type | String | Message type (button) |
+| button | JsonObject | Button info |
 
 - context object parameters:
 
-Parameter | Type | Description
--- | -- | --
-from| String | Sender's ID or message ID when someone replies to your message
-id| String | Message ID
+| Parameter | Type | Description |
+|---|---|---|
+| from | String | Sender WhatsApp ID |
+| id | String | Original message ID |
+
+- button object parameters:
+
+| Parameter | Type | Description |
+|---|---|---|
+| text | String | Button text |
+| payload | String | Button payload |
 
 ### Response Example
-<a name="template-button-click-callback-example"></a>
 
 ```json
 {
-    "business_phone":"1xxxxxxxxxx",
-    "contacts":[
-        {
-            "profile":{
-                "name":"Name"
-            },
-            "wa_id":"861xxxxxxxxxx"
-        }
-    ],
-    "messages":[
-        {
-            "button":{
-                "payload":"Button ID",
-                "text":"Template Button Name"
-            },
-           "context":{
-                        "from":"185xxxxxx99",
-                        "id":"wamid.9ce86df19d7941c3965cac2a131a0b0e"
-            },
-            "from":"861xxxxxxxx59",
-            "id":"wamid.HBgNODYxMzYwMzAxOTc1ORUCABIYFjNFQjA0NUJBNDczOTIzQUZBOUQ0OUEA",
-            "timestamp":"1692266760",
-            "type":"button",
-            "tag_name":"Tag Name",
-            "wa_ext":"{\"templateId\":233,\"templateName\":\"Template Name\",\"components\":[{\"type\":\"body\",\"parameters\":[{\"type\":\"text\",\"text\":\"xxxx\"},{\"type\":\"text\",\"text\":\"xxxx\"},{\"type\":\"text\",\"text\":\"xxxxx\"}]}]}"
-        }
-    ],
-    "messaging_product":"whatsapp"
+  "contacts": [
+    {
+      "profile": {
+        "name": "Uxxxxx"
+      },
+      "wa_id": "86186xxxxx"
+    }
+  ],
+  "messages": [
+    {
+      "context": {
+        "from": "86186xxxxx",
+        "id": "wamid.HBgNNjg2xxxxx"
+      },
+      "from": "86186xxxxx",
+      "id": "wamid.HBgNNjg2xxxxx",
+      "timestamp": "1669686240",
+      "type": "button",
+      "button": {
+        "payload": "Quick reply button payload",
+        "text": "Quick reply button text"
+      }
+    }
+  ],
+  "business_phone": "86158xxxxx",
+  "messaging_product": "whatsapp"
 }
 ```

@@ -1,43 +1,40 @@
 # Viber Webhook
 
 ## Message Callback Service
+Push Viber business events to the configured webhook URL (currently supports delivery receipts).
 
-The provided webhook URL will receive push information related to Viber services (currently supports message delivery receipts).
+## Delivery Receipt
+After sending Viber messages, delivery status callbacks are pushed.
 
-## Message Receipt
-
-After sending a Viber message, a receipt will be pushed to provide the status of the message.
-
-- **URL**: `dr_webhook`
-- **Method**: `POST`
-- **Content-Type**: `application/json`
+- URL: `dr_webhook`
+- Method: `POST`
+- Content-Type: `application/json`
 
 ### Receipt Parameters
 
-#### Body Parameters:
+#### Body Parameters
 
-| **Parameter** | **Type** | **Description**                             |
-|---------------|----------|---------------------------------------------|
-| status        | String   | Message status (`failed`, `delivered`, `seen`, `expired`) |
-| requestId     | String   | Message request identifier                  |
-| code          | Number   | Status code (see explanation below)         |
-| message       | String   | Status code description                     |
-| sendTime      | String   | Message send time                           |
-| cost          | Object   | Cost information (displayed for delivered status) |
+| Parameter | Type | Description |
+|---|---|---|
+| status | String | Delivery status (failed, delivered, seen, expired) |
+| requestId | String | Message request ID |
+| code | Number | Status code (see code list) |
+| message | String | Status message |
+| sendTime | String | Send time |
+| cost | Object | Cost info (shown for delivered) |
 
-#### `cost` JSON object:
+#### cost object
 
-| **Parameter**    | **Type** | **Description**    |
-|------------------|----------|--------------------|
-| currency         | String   | Currency type      |
-| localPrice       | Number   | Local price (CNY)  |
-| originalPrice    | Number   | Original price     |
-| rateType         | String   | Rate type          |
+| Parameter | Type | Description |
+|---|---|---|
+| currency | String | Currency |
+| localPrice | Number | Local price (CNY) |
+| originalPrice | Number | Original price |
+| rateType | String | Rate type |
 
 ### Receipt Examples
 
-#### Failed
-
+#### failed
 ```json
 {
     "status": "failed",
@@ -48,8 +45,7 @@ After sending a Viber message, a receipt will be pushed to provide the status of
 }
 ```
 
-#### Delivered
-
+#### delivered
 ```json
 {
     "status": "delivered",
@@ -66,8 +62,7 @@ After sending a Viber message, a receipt will be pushed to provide the status of
 }
 ```
 
-#### Seen
-
+#### seen
 ```json
 {
     "status": "seen",
@@ -78,8 +73,7 @@ After sending a Viber message, a receipt will be pushed to provide the status of
 }
 ```
 
-#### Expired
-
+#### expired
 ```json
 {
     "status": "expired",

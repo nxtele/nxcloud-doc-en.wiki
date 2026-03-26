@@ -26,35 +26,6 @@ Welcome to the nxcloud-doc-en wiki!
 - [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/NXCC-API-Webhook)
 - [Create AI Outbound Task](https://github.com/nxtele/nxcloud-doc-en/wiki/NXCC-API-CreateCallTask)
 
-**AI Agent (NXLink)**
-- [List AI Agents](https://github.com/nxtele/nxcloud-doc-en/wiki/AI-Agent-List-Flow)
-- [List Routes](https://github.com/nxtele/nxcloud-doc-en/wiki/AI-Agent-List-Route)
-- [Create Outbound Task](https://github.com/nxtele/nxcloud-doc-en/wiki/AI-Agent-Task-Create)
-- [AI Agent Task List](https://github.com/nxtele/nxcloud-doc-en/wiki/AI-Agent-Task-List)
-- [Query Call Records](https://github.com/nxtele/nxcloud-doc-en/wiki/AI-Agent-Task-%E2%80%90-Query-Call-Records)
-- [Append Contacts to an Existing Task](https://github.com/nxtele/nxcloud-doc-en/wiki/AI-Agent-%E2%80%90-Append-Contacts-to-an-Existing-Task)
-- [Delete Contacts](https://github.com/nxtele/nxcloud-doc-en/wiki/AI-Agent-Task-%E2%80%90-Delete-Contacts)
-- [Task Status Callback](https://github.com/nxtele/nxcloud-doc-en/wiki/AI-Agent-Task-Callback)
-- [Call Record Callback](https://github.com/nxtele/nxcloud-doc-en/wiki/AI-Agent-Task-%E2%80%90-Call-Record-Callback)
-
-**Call Center (Callbot)**
-- [Callbot API Summary](https://github.com/nxtele/nxcloud-doc-en/wiki/Callbot-API-summary)
-- [Callbot API Authorization](https://github.com/nxtele/nxcloud-doc-en/wiki/Callbot-API-authorization)
-- [Callbot API Ping](https://github.com/nxtele/nxcloud-doc-en/wiki/Callbot-API-ping)
-- [Create Auto Dial Task](https://github.com/nxtele/nxcloud-doc-en/wiki/Callbot-API-createTask)
-- [Add Contact List To Task](https://github.com/nxtele/nxcloud-doc-en/wiki/Callbot-API-addBatchOrder)
-- [Create Task And Add Contact](https://github.com/nxtele/nxcloud-doc-en/wiki/Callbot-API-createTaskAndCall)
-- [Start Or Pause Task](https://github.com/nxtele/nxcloud-doc-en/wiki/Callbot-API-mgrTaskStatus)
-- [Update Task Parameters](https://github.com/nxtele/nxcloud-doc-en/wiki/Callbot-API-updateTask)
-- [List Task](https://github.com/nxtele/nxcloud-doc-en/wiki/Callbot-API-taskList)
-- [List Call](https://github.com/nxtele/nxcloud-doc-en/wiki/List-Call)
-- [List Task Orders](https://github.com/nxtele/nxcloud-doc-en/wiki/Callbot-API-orderList)
-- [Stop Order](https://github.com/nxtele/nxcloud-doc-en/wiki/Callbot-API-stopOrder)
-- [Get Call Detail By Order](https://github.com/nxtele/nxcloud-doc-en/wiki/Callbot-API-orderDetailList)
-- [Webhook - By Call](https://github.com/nxtele/nxcloud-doc-en/wiki/Callbot-API-callCallback)
-- [Webhook - By Order](https://github.com/nxtele/nxcloud-doc-en/wiki/Callbot-API-orderCallback)
-- [Webhook - Task Status](https://github.com/nxtele/nxcloud-doc-en/wiki/Callbot-API-taskCallback)
-
 **Agent (Legacy)**
 - [NXphone PC Usage Instructions](https://github.com/nxtele/nxcloud-doc-en/wiki/NXPhone-Phone-Usage-Instructions)
 - [NXphone Android Usage Instructions](https://github.com/nxtele/nxcloud-doc-en/wiki/NXPhone-Android)
@@ -149,24 +120,50 @@ Welcome to the nxcloud-doc-en wiki!
 **General**
 - [Balance Inquiry](https://github.com/nxtele/nxcloud-doc-en/wiki/Balance-Inquiry)
 
-**NXLINK(WhatsApp)**
+**NXLINK(HKG)**
 - [Send WhatsApp Message](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-WhatsApp-API-send)
 - [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-WhatsApp-API-webhook)
-- [Create Template](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-WhatsApp-API-createTemplate)
-
-**NXLINK(Customer Data Synchronize)**
-- [Batch Create Customers](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-saas_plat-openapi-batch_create)
-- [Query Customer Fields](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-saas_plat-openapi-customer_fields)
-- [Query Customer List](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-saas_plat-openapi-customer_list)
-
-**NXLINK(Viber)**
 - [Send Viber Message](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Viber-API-send)
-- [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Viber-API-webhook)
-
-**NXLINK(Line)**
+- [Webhook (Viber)](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Viber-API-webhook)
 - [Send Line Message](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Line-API-send)
-- [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Line-API-webhook)
+- [Webhook (Line)](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Line-API-webhook)
+- [Batch Create Customers](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-saas_plat-openapi-batch_create)
+- [Batch Create Customers (SEA)](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-saas_sea_plat-openapi-batch_create)
+- [Query Customer Fields](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-saas_plat-openapi-customer_fields)
+- [Template APIs](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-saas_plat-openapi-template)
+- [Conversation Analysis](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-saas_plat-openapi-stat)
+- [Notification Analysis](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-saas_plat-openapi-analysis)
+- [Chat Records](https://github.com/nxtele/nxcloud-doc-en/wiki/openapi‐chat‐records)
+- [Query Customer List](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-saas_plat-openapi-customer_query)
 
-**NXLINK(Report)**
-- [Conversation Analysis](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Conversation-Analysis)
-- [Notification Analysis](https://github.com/nxtele/nxcloud-doc-en/wiki/SAAS-Notification-Analysis)
+**NXLINK(IDN)**
+- [Send WhatsApp Message](https://github.com/nxtele/nxcloud-doc-en/wiki/IDN-SAAS-WhatsApp-API-send)
+- [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/IDN-SAAS-WhatsApp-API-webhook)
+- [Send Viber Message](https://github.com/nxtele/nxcloud-doc-en/wiki/IDN-SAAS-Viber-API-send)
+- [Webhook (Viber)](https://github.com/nxtele/nxcloud-doc-en/wiki/IDN-SAAS-Viber-API-webhook)
+- [Send Line Message](https://github.com/nxtele/nxcloud-doc-en/wiki/IDN-SAAS-Line-API-send)
+- [Webhook (Line)](https://github.com/nxtele/nxcloud-doc-en/wiki/IDN-SAAS-Line-API-webhook)
+- [Batch Create Customers](https://github.com/nxtele/nxcloud-doc-en/wiki/IDN-SAAS-saas_plat-openapi-batch_create)
+- [Batch Create Customers (SEA)](https://github.com/nxtele/nxcloud-doc-en/wiki/IDN-SAAS-saas_sea_plat-openapi-batch_create)
+- [Query Customer Fields](https://github.com/nxtele/nxcloud-doc-en/wiki/IDN-SAAS-saas_plat-openapi-customer_fields)
+- [Template APIs](https://github.com/nxtele/nxcloud-doc-en/wiki/IDN-SAAS-saas_plat-openapi-template)
+- [Conversation Analysis](https://github.com/nxtele/nxcloud-doc-en/wiki/IDN-SAAS-saas_plat-openapi-stat)
+- [Notification Analysis](https://github.com/nxtele/nxcloud-doc-en/wiki/IDN-SAAS-saas_plat-openapi-analysis)
+- [Chat Records](https://github.com/nxtele/nxcloud-doc-en/wiki/IDN-openapi‐chat‐records)
+- [Query Customer List](https://github.com/nxtele/nxcloud-doc-en/wiki/IDN-SAAS-saas_plat-openapi-customer_query)
+
+**NXLINK(CHL)**
+- [Send WhatsApp Message](https://github.com/nxtele/nxcloud-doc-en/wiki/CHL-SAAS-WhatsApp-API-send)
+- [Webhook](https://github.com/nxtele/nxcloud-doc-en/wiki/CHL-SAAS-WhatsApp-API-webhook)
+- [Send Viber Message](https://github.com/nxtele/nxcloud-doc-en/wiki/CHL-SAAS-Viber-API-send)
+- [Webhook (Viber)](https://github.com/nxtele/nxcloud-doc-en/wiki/CHL-SAAS-Viber-API-webhook)
+- [Send Line Message](https://github.com/nxtele/nxcloud-doc-en/wiki/CHL-SAAS-Line-API-send)
+- [Webhook (Line)](https://github.com/nxtele/nxcloud-doc-en/wiki/CHL-SAAS-Line-API-webhook)
+- [Batch Create Customers](https://github.com/nxtele/nxcloud-doc-en/wiki/CHL-SAAS-saas_plat-openapi-batch_create)
+- [Batch Create Customers (SEA)](https://github.com/nxtele/nxcloud-doc-en/wiki/CHL-SAAS-saas_sea_plat-openapi-batch_create)
+- [Query Customer Fields](https://github.com/nxtele/nxcloud-doc-en/wiki/CHL-SAAS-saas_plat-openapi-customer_fields)
+- [Template APIs](https://github.com/nxtele/nxcloud-doc-en/wiki/CHL-SAAS-saas_plat-openapi-template)
+- [Conversation Analysis](https://github.com/nxtele/nxcloud-doc-en/wiki/CHL-SAAS-saas_plat-openapi-stat)
+- [Notification Analysis](https://github.com/nxtele/nxcloud-doc-en/wiki/CHL-SAAS-saas_plat-openapi-analysis)
+- [Chat Records](https://github.com/nxtele/nxcloud-doc-en/wiki/CHL-openapi‐chat‐records)
+- [Query Customer List](https://github.com/nxtele/nxcloud-doc-en/wiki/CHL-SAAS-saas_plat-openapi-customer_query)
