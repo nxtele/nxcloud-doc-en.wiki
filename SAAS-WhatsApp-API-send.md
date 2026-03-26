@@ -234,11 +234,41 @@ Template Message 3
     "code": 0,
     "message": "",
     "data": {
-        "message_id": "xxxx"
+        "message_id": "wamid.edcf691d49c04b939c8e3331f07f9cd1"
     },
     "traceId": "xxxx"
 }
 ```
+
+## Response Codes
+
+code | message | solution
+-- | -- | --
+0 | Success | -
+-1 | Failure | Contact support
+1000~100X | Authentication failed | See authentication section
+21058 | Parameter error | tenant_id required
+21059 | Parameter error | app_key required
+21060 | Parameter error | business_phone required
+21061 | Parameter error | to (recipient) required
+21062 | Parameter error | type required, allowed [template]
+21063 | Parameter error | template required
+22020 | Business error | Customer does not exist
+22041 | Business error | Cloud platform send failed
+22042 | Business error | WhatsApp send failed
+22049 | Business error | business_phone={0} not found
+22089 | Business error | Number unavailable (No Core App)
+22090 | Business error | Invalid number
+22091 | Business error | Not a WhatsApp user
+22092 | Business error | Language pack not found: {0}
+22093 | Business error | Template not found
+22123 | Business error | Recipient phone error
+22124 | Business error | App does not exist / unavailable
+22122 | Business error | No country price for the app
+22125 | Business error | Insufficient balance
+22126 | Business error | WhatsApp number not bound to app
+22141 | Business error | WhatsApp send failed, see message field
+23025 | Business error | Template not found or low quality
 
 ## Language Codes
 
@@ -264,4 +294,4 @@ Estonian | et | Marathi | mr | Turkish | tr
 Filipino | fil | Norwegian | nb | Ukrainian | uk
 Finnish | fi | Persian | fa | Urdu | ur
 French | fr | Polish | pl | Uzbek | uz
-German | de | Vietnamese | vi | - | -
+German | de | - | - | Vietnamese | vi
