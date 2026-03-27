@@ -144,7 +144,7 @@ Create template via API.
 | url | String | Yes | - | URL, required when type=URL. For dynamic URL use suffix variable like {{1}} |
 | flow_id | String | No | - | Flow ID, required when type=FLOW |
 | buttonEvents | array[buttonEvent JsonObject] | No | - | Related events |
-| example | array[string] | No | - | Required when type=URL and dynamic URL; example: https://www.baidu.com/user. Required when type=COPY_CODE |
+| example | array[string] | No | - | Required when type=URL and dynamic URL; example: https://www.baidu.com/user Required when type=COPY_CODE |
 
 - buttonEvent object parameters:
 
@@ -297,7 +297,7 @@ Create template via API.
 ```
 
 ### Reference Screenshot Example 4
-![image](https://github.com/user-attachments/assets/e458417c-a793-47fb-b041-54d87495c600)
+![image](https://github.com/nxtele/http-api-document/assets/38368633/e458417c-a793-47fb-b041-54d87495c600)
 
 #### Request Example 4
 ```json
@@ -406,7 +406,7 @@ Update template via API.
 | url | String | Yes | - | URL, required when type=URL. For dynamic URL use suffix variable like {{1}} |
 | flow_id | String | No | - | Flow ID, required when type=FLOW |
 | buttonEvents | array[buttonEvent JsonObject] | No | - | Related events |
-| example | array[string] | No | - | Required when type=URL and dynamic URL; example: https://www.baidu.com/user. Required when type=COPY_CODE |
+| example | array[string] | No | - | Required when type=URL and dynamic URL; example: https://www.baidu.com/user Required when type=COPY_CODE |
 
 - buttonEvent object parameters:
 
@@ -480,25 +480,154 @@ Retrieve template details via API.
     "code": 0,
     "message": "",
     "data": {
-        "id": 314,
-        "channel": 2,
-        "name": "buttontest22",
-        "content": "Hello, I am the new virtual assistant. I can help you discover products or provide support. Please reach out if I can help!",
-        "created_at": "2024-06-25 14:31:26",
-        "updated_at": "2024-06-25 15:27:39",
-        "status": 2,
-        "language": "en_GB",
-        "language_name": "English (UK)",
-        "unsubscribe": "",
-        "additional": null,
-        "quality": "UNKNOWN",
+        "namespace": null,
+        "name": "test_23",
         "category": "MARKETING",
         "category_type": 1,
-        "waRejectedReason": "",
-        "is_close_auto_flow": 0,
-        "buttonComponents": null
+        "components": [
+            {
+                "type": "HEADER",
+                "format": "IMAGE",
+                "text": null,
+                "buttons": null,
+                "parameters": null,
+                "sub_type": null,
+                "index": null,
+                "example": {
+                    "header_handle": "https://goss.oss-accelerate.aliyuncs.com/1167113681293447?Expires=1719311172&OSSAccessKeyId=LTAI5tBrjWM5EyDe6MA5uc7z&Signature=BqE8WVjP%2B%2B19G4I4bLuL7ISGyo8%3D",
+                    "file_name": "1705406614735.jpg"
+                },
+                "filename": "1705406614735.jpg",
+                "url": null,
+                "media_id": "1167113681293447",
+                "h": "4:YjZjODg1NGEtMDA4ZC00ZjcwLTkzYjAtZTVjZTdiNGZmNmJmMTcwNTQwNjYxNDczNS5qcGc=:aW1hZ2UvcG5n:ARbSZFssPqLjHjFifodFDQL_79OaBg9JDrz67b_wlP2wrobpzHRv6fqHfHg-YlZVOM4X4bGeYnIv7uXpsVcYvQULdQ1cFqPgVFIl0pkID7Ao6Q:e:1719656714:1407008009801826:100084713375965:ARYtgY7tK8u5Jn3qzt0",
+                "media_type": null
+            },
+            {
+                "type": "BODY",
+                "format": null,
+                "text": "send content: WhatsApp:{{WhatsApp}}, end message",
+                "buttons": null,
+                "parameters": null,
+                "sub_type": null,
+                "index": null,
+                "example": {
+                    "body_text": [
+                        [
+                            "8613800000000"
+                        ]
+                    ]
+                },
+                "filename": null,
+                "url": null,
+                "media_id": null,
+                "h": null,
+                "media_type": null
+            },
+            {
+                "type": "FOOTER",
+                "format": null,
+                "text": "foot content",
+                "buttons": null,
+                "parameters": null,
+                "sub_type": null,
+                "index": null,
+                "example": null,
+                "filename": null,
+                "url": null,
+                "media_id": null,
+                "h": null,
+                "media_type": null
+            },
+            {
+                "type": "BUTTONS",
+                "format": null,
+                "text": null,
+                "buttons": [
+                    {
+                        "type": "QUICK_REPLY",
+                        "text": "button1",
+                        "payload": null,
+                        "url": null,
+                        "phone_number": null,
+                        "flow_id": null,
+                        "navigate_screen": null,
+                        "flow_action": null,
+                        "buttonReqs": {
+                            "type": "QUICK_REPLY",
+                            "customizeType": "conventional",
+                            "text": "button1",
+                            "phoneNumber": null,
+                            "url": null,
+                            "payload": "305",
+                            "buttonEvents": [
+                                {
+                                    "event": "tag",
+                                    "tagName": "Viber tag",
+                                    "tagId": 33991,
+                                    "templateName": null,
+                                    "templateId": null,
+                                    "text": null
+                                },
+                                {
+                                    "event": "template",
+                                    "tagName": null,
+                                    "tagId": null,
+                                    "templateName": "buttontest22",
+                                    "templateId": 314,
+                                    "text": null
+                                }
+                            ],
+                            "flow_id": null,
+                            "navigate_screen": null,
+                            "flow_action": null
+                        }
+                    },
+                    {
+                        "type": "QUICK_REPLY",
+                        "text": "tag2",
+                        "payload": null,
+                        "url": null,
+                        "phone_number": null,
+                        "flow_id": null,
+                        "navigate_screen": null,
+                        "flow_action": null,
+                        "buttonReqs": {
+                            "type": "QUICK_REPLY",
+                            "customizeType": "conventional",
+                            "text": "tag2",
+                            "phoneNumber": null,
+                            "url": null,
+                            "payload": "306",
+                            "buttonEvents": [
+                                {
+                                    "event": "tag",
+                                    "tagName": "LINE tag",
+                                    "tagId": 33992,
+                                    "templateName": null,
+                                    "templateId": null,
+                                    "text": null
+                                }
+                            ],
+                            "flow_id": null,
+                            "navigate_screen": null,
+                            "flow_action": null
+                        }
+                    }
+                ],
+                "parameters": null,
+                "sub_type": null,
+                "index": null,
+                "example": null,
+                "filename": null,
+                "url": null,
+                "media_id": null,
+                "h": null,
+                "media_type": null
+            }
+        ]
     },
-    "traceId": "16f9ca88e70844a8a088f9a4a3806e5e"
+    "traceId": "bd110c9c8a4644c70b33fb37ce1c01983"
 }
 ```
 

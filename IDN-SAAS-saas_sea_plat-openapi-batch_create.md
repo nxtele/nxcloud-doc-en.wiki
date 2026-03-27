@@ -1,4 +1,4 @@
-# Batch Create Customers (SEA)
+# Batch Create Customers
 Batch create customers.
 - URL: `https://api-idn.nxlink.ai/saas/sea/cdp/openapi/customers/batch_create`
 - Method: `POST`
@@ -19,92 +19,70 @@ Batch create customers.
 
 ### Body Parameters
 
-| Parameter | Type | Required | Example | Description |
-| --- | --- | --- | --- | --- |
-| type | integer | Yes | 1 | 0: drop old data, use new; 1: update/add based on old; 2: keep old, drop new |
-| tenant_id | integer | Yes | 123 | Tenant ID |
-| app_key | string | Yes | 46oKF=os | App key |
-| strict_binding | boolean | No | false | Enable strict customer-seat binding. Default false |
-| customers | array | Yes | customers | Batch customers, max 100 per request |
+Parameter | Type | Required | Example | Description
+-- | -- | -- | -- | --
+type | integer | Yes | 1 | 0: drop old data, use new; 1: update/add based on old; 2: keep old, drop new
+tenant_id | integer | Yes | 123 | Tenant ID
+app_key | string | Yes | 46oKF=os | App key
+customers | array | Yes | customers | Batch customers, max 100 per request
 
 #### customers fields
 
-| Parameter | Type | Required | Example | Description |
-| --- | --- | --- | --- | --- |
-| full_name | String | Yes | - | Customer name, max 255 chars |
-| first_name | String | No | - | First name, max 128 chars |
-| last_name | String | No | - | Last name, max 128 chars |
-| sms_phone | String | No | - | SMS phone, numeric, max 30 chars |
-| whats_app_phone | String | No | - | WhatsApp phone, numeric, max 30 chars |
-| viber_phone | String | No | - | Viber phone, numeric, max 30 chars |
-| messenger | String | No | - | Messenger ID, numeric, max 32 chars |
-| instagram | String | No | - | Instagram ID, numeric, max 32 chars |
-| zalo | String | No | - | Zalo ID, numeric, max 32 chars |
-| line | String | No | - | Line ID, max 50 chars |
-| country | String | No | - | Country, max 50 chars |
-| email | String | No | - | Email, max 50 chars |
-| address | String | No | - | Address, max 100 chars |
-| birthday | String | No | - | Birthday, format yyyy-MM-dd |
-| tagStr | String | No | - | Tag names, comma separated |
-| remark | String | No | - | Remark, max 2000 chars |
-| time_zone | String | No | - | Time zone |
-| gender | integer | No | - | Gender, 1 male, 0 female |
-| customize_field | String | No | - | Custom fields as JSON string |
-| belong_seat_user | String | No | - | Assigned seat, max 128 chars. If empty, create directly |
-| weight | integer | No | - | Customer level, 1-5 |
-
-**Notes**
-- sms_phone, whats_app_phone, email, viber_phone, messenger, instagram, line, zalo cannot all be empty
-- Phone fields must be numeric
-- belong_seat_user is optional; if empty, created without validation
-- When strict_binding=true and belong_seat_user does not exist, that record goes to failItems; others continue
+Parameter | Type | Required | Example | Description
+-- | -- | -- | -- | --
+first_name | String | Yes | - | First name, max 128 chars
+last_name | String | Yes | - | Last name, max 128 chars
+sms_phone | String | No | - | SMS phone, max 30 chars
+whats_app_phone | String | No | - | WhatsApp phone, max 30 chars
+country | String | No | - | Country, max 50 chars
+email | String | No | - | Email, max 50 chars
+address | String | No | - | Address, max 100 chars
+birthday | String | No | - | Birthday, format yyyy-MM-dd
+tagStr | String | No | - | Tags
+remark | String | No | - | Remark, max 100 chars
+time_zone | String | No | - | Time zone
+gender | integer | No | - | Gender, 1 male, 0 female
+customize_field | String | No | - | Custom fields JSON
+belong_seat_user | String | No | - | Assigned seat, max 128 chars
 
 ## Request Example
 
+Body (application/json):
 ```json
 {
     "type": 0,
-    "tenant_id": 123,
-    "strict_binding": true,
+    "tenant_id": 144,
     "customers": [
         {
-            "full_name": "zhang san",
-            "first_name": "san",
-            "last_name": "zhang",
+            "first_name": "Zhang",
+            "last_name": "San",
             "sms_phone": "18163725558",
-            "whats_app_phone": "8618163725558",
-            "viber_phone": "8618163725558",
+            "whats_app_phone": "18667728886",
             "country": "China",
-            "email": "zhangsan@example.com",
-            "address": "Wujin District, Tai'an City, Fujian Province",
+            "email": "n.yxceiqtqc@qq.com",
+            "address": "Guizhou, Weihai, Dongpo",
             "birthday": "1976-04-12",
-            "remark": "Important customer",
+            "source": "voluptate Excepteur",
+            "remark": "nisi amet",
             "tagStr": "test,99",
             "time_zone": "GMT+8",
-            "gender": 1,
-            "belong_seat_user": "agent@nxcloud.com",
-            "weight": 5,
-            "line": "line123456",
-            "zalo": "1234567890",
-            "messenger": "9876543210",
-            "instagram": "1122334455",
+            "gender": 0,
             "customize_field": "{\"customize_1_14\": \"aa\"}"
         },
         {
-            "full_name": "li si",
-            "first_name": "si",
-            "last_name": "li",
+            "first_name": "Li",
+            "last_name": "Si",
             "sms_phone": "18135539411",
-            "whats_app_phone": "8618135539411",
+            "whats_app_phone": "18178516529",
             "country": "China",
-            "email": "lisi@example.com",
-            "address": "Wujin District, Tai'an City, Fujian Province",
+            "email": "o.kleejvdy@qq.com",
+            "address": "Fujian, Taian, Wujin",
             "birthday": "2015-08-19",
-            "remark": "Normal customer",
+            "source": "aliquip laboris dolore",
+            "remark": "ut",
             "time_zone": "GMT+8",
             "tagStr": "88,99",
-            "gender": 1,
-            "belong_seat_user": "agent@nxcloud.com"
+            "gender": 1
         }
     ]
 }
@@ -112,61 +90,21 @@ Batch create customers.
 
 ## Response Parameters
 
-### Response Structure
-
-| Parameter | Type | Description |
-| --- | --- | --- |
-| code | Integer | Result code |
-| data | JsonObject | Result data |
-| message | String | Message |
-| traceId | String | Trace ID |
-
-### data (BatchCreateResultVO)
-
-| Parameter | Type | Description |
-| --- | --- | --- |
-| totalCount | Integer | Total count |
-| successCount | Integer | Success count |
-| failCount | Integer | Fail count |
-| failItems | Array<FailItem> | Failed item details |
-| successItems | Array<SuccessItem> | Success item details |
-
-### FailItem
-
-| Parameter | Type | Description |
-| --- | --- | --- |
-| index | Integer | Index in request |
-| errorCode | Integer | Error code |
-| errorMessage | String | Error message |
-
-### SuccessItem
-
-| Parameter | Type | Description |
-| --- | --- | --- |
-| index | Integer | Index in request |
-| customerId | Long | Customer ID |
-| whatsAppPhone | String | WhatsApp phone |
+Parameter | Type | Description
+-- | -- | --
+code | Integer | Result code
+data | JsonObject | Result data
+message | String | Message
+traceId | String | Trace ID
 
 ## Response Example
 
-### Success Example (all success)
+### Success Example
 ```json
 {
     "code": 0,
-    "message": null,
-    "traceId": "56bf81643292cd6a89ecde64ae00db13",
-    "data": {
-        "totalCount": 2,
-        "successCount": 2,
-        "failCount": 0,
-        "failItems": [],
-        "successItems": [
-            {
-                "index": 0,
-                "customerId": 123,
-                "whatsAppPhone": "8618163725558"
-            }
-        ]
-    }
+    "message": "",
+    "data": "",
+    "traceId": "56bf81643292cd6a89ecde64ae00db13"
 }
 ```

@@ -190,3 +190,65 @@ After Line messages are sent, inbound messages are pushed to the webhook.
     ]
 }
 ```
+
+#### file
+```json
+{
+    "destination": "U44d64355f3d939f4db746xxxx",
+    "events": [
+        {
+            "type": "message",
+            "message": {
+                "type": "file",
+                "id": "509379284860141587",
+                "quoteToken": "yzG4cpaZqwNDuyDsjHkss8ZYx1ES0RPFZFWdpMGPi3e4g0M6V_ttAk5mSueDIkqq5VtL0j_wIaJVR9QJr230nmkzE-7HP4FR224Uz5gnvkUqdk_bieN5WQiP0DX8_pMcnac-txXZmD6XODt7jcVl-A",
+                "contentProvider": {
+                    "type": "line"
+                }
+            },
+            "webhookEventId": "01HYJ1H5444AHFT914RBA6F5N2",
+            "deliveryContext": {
+                "isRedelivery": false
+            },
+            "timestamp": 1716445024988,
+            "source": {
+                "type": "user",
+                "userId": "Ua56c6dca206ce700a3f1b0e4xxxx"
+            },
+            "replyToken": "d636a28b24fb41709301bed06a78641e",
+            "mode": "active"
+        }
+    ]
+}
+```
+
+#### location
+```json
+{
+    "destination": "U44d64355f3d939f4db74649d8xxxxx",
+    "events": [
+        {
+            "type": "message",
+            "message": {
+                "type": "location",
+                "id": "509378006452535330",
+                "title": "xxx",
+                "address": "xxxxxxxx",
+                "latitude": 22.581143,
+                "longitude": 113.954891
+            },
+            "webhookEventId": "01HYJ0SNFXS2SB98NYVT028S1Z",
+            "deliveryContext": {
+                "isRedelivery": false
+            },
+            "timestamp": 1716444255360,
+            "source": {
+                "type": "user",
+                "userId": "Ua56c6dca206ce700a3f1b0xxxxx"
+            },
+            "replyToken": "098edadbd3dc41369bab4be7486debe5",
+            "mode": "active"
+        }
+    ]
+}
+```

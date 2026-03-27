@@ -163,10 +163,53 @@ Batch create customers.
         "successItems": [
             {
                 "index": 0,
-                "customerId": 123,
+                "customerId": 1214631327620775936,
+                "whatsAppPhone": "8618163725558"
+            },
+            {
+                "index": 1,
+                "customerId": 1214631327620775937,
+                "whatsAppPhone": "8618135539411"
+            }
+        ]
+    }
+}
+```
+
+### Partial Success Example (strict_binding=true)
+```json
+{
+    "code": 0,
+    "message": null,
+    "traceId": "de31e85fdcc9489f9a7b8c99193b9a93",
+    "data": {
+        "totalCount": 2,
+        "successCount": 1,
+        "failCount": 1,
+        "failItems": [
+            {
+                "index": 1,
+                "errorCode": 12148,
+                "errorMessage": "Assigned seat agent1 does not exist. Please check Admin -> Members."
+            }
+        ],
+        "successItems": [
+            {
+                "index": 0,
+                "customerId": 1214631327620775936,
                 "whatsAppPhone": "8618163725558"
             }
         ]
     }
+}
+```
+
+### Failure Example (strict_binding=false, overall failure)
+```json
+{
+    "code": 12148,
+    "message": "Assigned seat agent1 does not exist. Please check Admin -> Members.",
+    "traceId": "4516857e03a84c4cbe1339a93f24a1b6",
+    "data": null
 }
 ```
