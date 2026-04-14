@@ -157,7 +157,8 @@ Create template via API.
 | templateName | String | No | - | Template name, required when event=template |
 
 #### Reference Screenshot Example 1
-<img width="629" alt="6558A92F-E539-4eca-8FF4-A39E865B3284" src="https://github.com/nxtele/http-api-document/assets/38368633/59a2470e-eaff-49f6-a7c8-5a2e2d820c9c">
+![template-1](https://github.com/user-attachments/assets/19319b35-3b08-4912-a9c1-f3fefcea17a5)
+
 
 #### Request Example 1
 ```json
