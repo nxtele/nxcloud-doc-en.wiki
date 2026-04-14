@@ -16,7 +16,7 @@
 |phone   |Yes|string |Phone number, can be submitted in batches, multiple numbers separated by commas (,) |
 |country_code   |Yes|string |Country code (without the + sign, only digits) |
 |show_phone   |Yes|string |Number to be displayed (enter any number of digits, the actual displayed number may be modified)  |
-|content   |Yes|string |Text content; if you need to broadcast a verification code, separate the digits with '-' (e.g., 1-2-3-4-5-6); the content needs to be URL-encoded (UTF-8) |
+|content   |Yes|string |Text content; the content needs to be URL-encoded (UTF-8) |
 |lang   |Yes|string |Language code (refer to the table below), zh (Chinese), only pass the abbreviation in English, such as zh, en |
 
 **Request Example:**
