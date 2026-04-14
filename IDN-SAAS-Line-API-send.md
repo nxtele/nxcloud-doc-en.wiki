@@ -102,7 +102,7 @@ Authentication rules: [API Invocation Convention](https://help.nxcloud.com/nxlin
 | message | String | Message |
 | traceId | String | Trace ID |
 
-### data object
+- data object parameters:
 
 | Parameter | Type | Description |
 | --- | --- | --- |

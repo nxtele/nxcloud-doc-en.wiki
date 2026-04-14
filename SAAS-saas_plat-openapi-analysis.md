@@ -32,7 +32,7 @@ Retrieve notification analysis data via API.
 | search | String | No | key | Search text. When dimension is template name or language, search by template name. When dimension is country, search by country code |
 | channel | integer | Yes | 2 | Channel: 1 SMS, 2 WhatsApp, 3 Voice, 8 Line |
 
-### Response Fields
+**Response Fields**
 
 | Field | Type | Description |
 | --- | --- | --- |

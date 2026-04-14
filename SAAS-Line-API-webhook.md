@@ -32,7 +32,7 @@ After Line messages are sent, inbound messages are pushed to the webhook.
 | source | JsonObject | Source |
 | deliveryContext | JsonObject | Redelivery info |
 
-#### message object
+- message object parameters:
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -47,20 +47,20 @@ After Line messages are sent, inbound messages are pushed to the webhook.
 | longitude | String | Longitude (when type=location) |
 | contentProvider | JsonObject | Image provider |
 
-#### contentProvider object
+- contentProvider object parameters:
 
 | Parameter | Type | Description |
 |---|---|---|
 | type | String | Value: line (image sent by LINE user) |
 
-#### source object
+- source object parameters:
 
 | Parameter | Type | Description |
 |---|---|---|
 | type | String | Source (user, multi-person chat, group chat) |
 | userId | String | User ID |
 
-#### deliveryContext object
+- deliveryContext object parameters:
 
 | Parameter | Type | Description |
 |---|---|---|

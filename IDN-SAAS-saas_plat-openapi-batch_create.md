@@ -27,7 +27,9 @@ Batch create customers.
 | strict_binding | boolean | No | false | Enable strict customer-seat binding. Default false |
 | customers | array | Yes | customers | Batch customers, max 100 per request |
 
-#### customers fields
+#### Message Types
+
+- customers parameters:
 
 | Parameter | Type | Required | Example | Description |
 | --- | --- | --- | --- | --- |
@@ -61,6 +63,8 @@ Batch create customers.
 
 ## Request Example
 
+### Batch Request Example
+body (application/json) parameters:
 ```json
 {
     "type": 0,

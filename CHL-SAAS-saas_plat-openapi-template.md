@@ -196,13 +196,16 @@ Create template via API.
         {
             "customizeType": "conventional",
             "text": "button 2",
-            "type": "URL",
-            "url": "https://www.baidu.com/",
-            "example": ["https://www.baidu.com/user"],
+            "type": "QUICK_REPLY",
+            "payload": "test text",
             "buttonEvents": [
                 {
+                    "event": "tag",
+                    "tagName": "Viber tag"
+                },
+                {
                     "event": "text",
-                    "text": "button text"
+                    "text": "test text"
                 }
             ]
         }
@@ -250,13 +253,16 @@ Create template via API.
         {
             "customizeType": "conventional",
             "text": "button 2",
-            "type": "URL",
-            "url": "https://www.baidu.com/",
-            "example": ["https://www.baidu.com/user"],
+            "type": "QUICK_REPLY",
+            "payload": "test text",
             "buttonEvents": [
                 {
+                    "event": "tag",
+                    "tagName": "Viber tag"
+                },
+                {
                     "event": "text",
-                    "text": "button text"
+                    "text": "test text"
                 }
             ]
         }

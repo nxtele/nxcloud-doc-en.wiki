@@ -43,7 +43,7 @@ Authentication rules: [API Invocation Convention](https://help.nxcloud.com/nxlin
 - 12: text + button
 - 11: text + image + button
 
-#### viber_video_button_info
+viber_video_button_info parameters:
 
 | Parameter | Type | Required | Example | Description |
 | --- | --- | --- | --- | --- |
@@ -129,7 +129,7 @@ Authentication rules: [API Invocation Convention](https://help.nxcloud.com/nxlin
 | message | String | Message |
 | traceId | String | Trace ID |
 
-### data object
+- data object parameters:
 
 | Parameter | Type | Description |
 | --- | --- | --- |

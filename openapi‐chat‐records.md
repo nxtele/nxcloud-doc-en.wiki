@@ -34,7 +34,7 @@ start_time | String | No | 2025-01-01 00:00:00 | Start time, format yyyy-MM-dd H
 end_time | String | No | 2025-01-01 23:59:59 | End time, format yyyy-MM-dd HH:mm:ss
 order_by | String | No | desc | Sort order: asc/desc (default desc)
 
-## Response Parameters
+**Response Parameters**
 
 | Parameter | Type | Description |
 |---|---|---|
@@ -128,9 +128,9 @@ order_by | String | No | desc | Sort order: asc/desc (default desc)
 | flow_action | String | navigate or data_exchange (default navigate) |
 | navigate_screen | String | First screen when flow_action=navigate |
 
-## Response Examples
+#### Response Examples
 
-### Text Message
+##### Text Message
 ```json
 {
   "code": 0,
@@ -161,7 +161,7 @@ order_by | String | No | desc | Sort order: asc/desc (default desc)
 }
 ```
 
-### Template Message
+##### Template Message
 ```json
 {
   "code": 0,
@@ -208,7 +208,7 @@ order_by | String | No | desc | Sort order: asc/desc (default desc)
 }
 ```
 
-### Media Message (Image)
+##### Media Message (Image)
 ```json
 {
   "code": 0,
@@ -246,7 +246,7 @@ order_by | String | No | desc | Sort order: asc/desc (default desc)
 }
 ```
 
-### Emoji Reaction Message
+##### Emoji Reaction Message
 ```json
 {
   "code": 0,
@@ -281,7 +281,7 @@ order_by | String | No | desc | Sort order: asc/desc (default desc)
 }
 ```
 
-### Quoted Message
+##### Quoted Message
 ```json
 {
   "code": 0,

@@ -26,7 +26,9 @@ tenant_id | integer | Yes | 123 | Tenant ID
 app_key | string | Yes | 46oKF=os | App key
 customers | array | Yes | customers | Batch customers, max 100 per request
 
-#### customers fields
+#### Message Types
+
+- customers parameters:
 
 Parameter | Type | Required | Example | Description
 -- | -- | -- | -- | --
@@ -47,7 +49,8 @@ belong_seat_user | String | No | - | Assigned seat, max 128 chars
 
 ## Request Example
 
-Body (application/json):
+### Batch Request Example
+body (application/json) parameters:
 ```json
 {
     "type": 0,
