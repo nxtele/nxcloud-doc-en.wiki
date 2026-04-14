@@ -303,7 +303,7 @@ Create template via API.
 ```
 
 ### Reference Screenshot Example 4
-![image](https://github.com/nxtele/http-api-document/assets/38368633/e458417c-a793-47fb-b041-54d87495c600)
+![image](https://github.com/user-attachments/assets/cb0257eb-a474-48e8-bbbd-0e485d315af7)
 
 #### Request Example 4
 ```json
