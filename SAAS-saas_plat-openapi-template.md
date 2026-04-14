@@ -157,8 +157,7 @@ Create template via API.
 | templateName | String | No | - | Template name, required when event=template |
 
 #### Reference Screenshot Example 1
-![template-1](https://github.com/user-attachments/assets/19319b35-3b08-4912-a9c1-f3fefcea17a5)
-
+![template-1](https://github.com/user-attachments/assets/72e13c3c-ae2f-4988-869a-9b63ab327706)
 
 #### Request Example 1
 ```json
