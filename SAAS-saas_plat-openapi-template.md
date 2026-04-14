@@ -214,7 +214,7 @@ Create template via API.
 ```
 
 #### Reference Screenshot Example 2
-<img width="699" alt="76EB1C0C-5C32-4633-A58A-A8D6E42A5460" src="https://github.com/nxtele/http-api-document/assets/38368633/efd79bcc-d0e6-4a7c-93dc-ab8ff1de7314">
+![template-1](https://github.com/user-attachments/assets/0f35efcd-9193-4d86-9b98-a52daeaf7475)
 
 #### Request Example 2
 ```json
