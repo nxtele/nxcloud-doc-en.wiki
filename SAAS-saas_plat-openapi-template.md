@@ -271,7 +271,7 @@ Create template via API.
 ```
 
 #### Reference Screenshot Example 3
-<img width="647" alt="image" src="https://github.com/user-attachments/assets/a8a0c0cc-c133-495e-9ee0-88d4cc6d4176" />
+<img width="647" alt="image" src="https://github.com/user-attachments/assets/ac2d8048-0057-4e71-907a-eca145bd999f" />
 
 #### Request Example 3
 ```json
