@@ -84,7 +84,7 @@ Initiate WhatsApp message sending via API.
 
 ### Template Message Example
 Template Message 1 (template variables)
-![template-1](https://user-images.githubusercontent.com/38368633/229672634-ffae93c0-f9e0-475e-a710-9873262d0af8.png)
+<img width="2548" height="1712" alt="image" src="https://github.com/user-attachments/assets/69958e9e-c579-45e2-abce-687565b50616" />
 ```json
 {
     "tenant_id" : 1,
