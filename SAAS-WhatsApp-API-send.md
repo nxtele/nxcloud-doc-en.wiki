@@ -125,7 +125,8 @@ Template Message 1 (template variables)
 ```
 
 Template Message 2 (button variables)
-![template-2](https://github.com/user-attachments/assets/9e807632-4029-4e7a-afd4-4344f8c2bd1e)
+![template-2](https://github.com/user-attachments/assets/1263bc58-cdf1-4188-8db6-71aecd8850bd)
+
 ```json
 {
     "tenant_id": 1,
