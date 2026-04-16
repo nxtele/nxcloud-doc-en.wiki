@@ -157,7 +157,7 @@ Create template via API.
 | templateName | String | No | - | Template name, required when event=template |
 
 #### Reference Screenshot Example 1
-<img width="629" alt="6558A92F-E539-4eca-8FF4-A39E865B3284" src="https://github.com/nxtele/http-api-document/assets/38368633/59a2470e-eaff-49f6-a7c8-5a2e2d820c9c">
+![template-1](https://github.com/user-attachments/assets/72e13c3c-ae2f-4988-869a-9b63ab327706)
 
 #### Request Example 1
 ```json
@@ -214,7 +214,7 @@ Create template via API.
 ```
 
 #### Reference Screenshot Example 2
-<img width="699" alt="76EB1C0C-5C32-4633-A58A-A8D6E42A5460" src="https://github.com/nxtele/http-api-document/assets/38368633/efd79bcc-d0e6-4a7c-93dc-ab8ff1de7314">
+![template-1](https://github.com/user-attachments/assets/0f35efcd-9193-4d86-9b98-a52daeaf7475)
 
 #### Request Example 2
 ```json
@@ -271,7 +271,7 @@ Create template via API.
 ```
 
 #### Reference Screenshot Example 3
-<img width="647" alt="image" src="https://github.com/user-attachments/assets/a8a0c0cc-c133-495e-9ee0-88d4cc6d4176" />
+<img width="647" alt="image" src="https://github.com/user-attachments/assets/ac2d8048-0057-4e71-907a-eca145bd999f" />
 
 #### Request Example 3
 ```json
@@ -303,7 +303,7 @@ Create template via API.
 ```
 
 ### Reference Screenshot Example 4
-![image](https://github.com/nxtele/http-api-document/assets/38368633/e458417c-a793-47fb-b041-54d87495c600)
+![image](https://github.com/user-attachments/assets/cb0257eb-a474-48e8-bbbd-0e485d315af7)
 
 #### Request Example 4
 ```json
