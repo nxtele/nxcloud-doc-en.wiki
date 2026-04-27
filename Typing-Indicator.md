@@ -34,9 +34,9 @@ For authentication rules, refer to: [API Call Convention](https://github.com/nxt
 
 | Parameter | Type | Required | Example | Description |
 | --- | --- | --- | --- | --- |
-| appkey | String | Yes | tEHu0Vb1 | Application appkey |
+| appkey | String | Yes | xxx | Application appkey |
 | messaging_product | String | Yes | whatsapp | Messaging channel. Fixed value: `whatsapp` |
-| business_phone | String | Yes | 85238533859 | Business phone number (must include country code) |
+| business_phone | String | Yes | xxx | Business phone number (must include country code) |
 | status | String | Yes | read | Fixed value: `read` |
 | message_id | String | Yes | wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjkzRjVGODY0OTJCQzM5QzQ1MgA= | Incoming message ID |
 | typing_indicator | Object | Yes | `{"type":"text"}` | Typing indicator object |
@@ -46,9 +46,9 @@ For authentication rules, refer to: [API Call Convention](https://github.com/nxt
 
 ```json
 {
-  "appkey": "tEHu0Vb1",
+  "appkey": "xxx",
   "messaging_product": "whatsapp",
-  "business_phone": "85238533859",
+  "business_phone": "xxx",
   "status": "read",
   "message_id": "wamid.HBgNODYxMzMyMDIzNzQ0NhUCABEYEjkzRjVGODY0OTJCQzM5QzQ1MgA=",
   "typing_indicator": {
