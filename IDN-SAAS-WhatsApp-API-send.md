@@ -26,7 +26,8 @@ Initiate WhatsApp message sending via API.
 | business_phone | String | Yes | 86158xxxx1795 | WhatsApp sender number with country code |
 | messaging_product | String | Yes | whatsapp | Must be "whatsapp" |
 | recipient_type | String | Yes | individual | Must be "individual" |
-| to | String | Yes | 86158xxxx1795 | Recipient WhatsApp number with country code |
+| to | String | No | 86158xxxx1795 | Recipient WhatsApp number with country code. You can include either to (phone number) or recipient (BSUID or parent BSUID) in the request. If both are included, to (phone number) takes precedence. |
+| recipient | String | No | HK.73374xxxx5265 | Recipient BSUID, for example HK.73374xxxx5265. You can include either to (phone number) or recipient (BSUID or parent BSUID) in the request. If both are included, to (phone number) takes precedence. |
 | type | String | Yes | template | Supported type: template |
 | template | JsonObject | Yes | - | Template content, required when type=template |
 
