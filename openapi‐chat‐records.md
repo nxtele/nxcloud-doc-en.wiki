@@ -82,7 +82,6 @@ order_by | String | No | desc | Sort order: asc/desc (default desc)
 
 | Parameter | Type | Description |
 |---|---|---|
-| id | String | Template ID |
 | name | String | Template name |
 | language | String | Template language |
 | category | String | Template category. Values: MARKETING, UTILITY |
