@@ -63,10 +63,12 @@ Initiate WhatsApp message sending via API.
 
 | Parameter | Type | Required | Example | Description |
 | --- | --- | --- | --- | --- |
-| type | String | Yes | - | For header: image; for body: text; for button URL: text; for COPY_CODE: coupon_code |
+| type | String | Yes | - | For header: text, image, video, document; for body: text; for button URL: text; for COPY_CODE: coupon_code |
 | sub_type | String | No | - | Button type when component type=button: URL, COPY_CODE |
 | text | String | No | - | Required when type=text |
 | image | JsonObject | No | - | Required when type=image |
+| video | JsonObject | No | - | Video content for a template header when type=video; see video object below |
+| document | JsonObject | No | - | Document content for a template header when type=document; see document object below |
 | coupon_code | String | No | - | Required when type=coupon_code |
 
 - image object:
@@ -74,6 +76,21 @@ Initiate WhatsApp message sending via API.
 | Parameter | Type | Required | Example | Description |
 | --- | --- | --- | --- | --- |
 | link | String | Yes | - | Image URL (HTTP/HTTPS) |
+
+- video object:
+
+| Parameter | Type | Required | Example | Description |
+| --- | --- | --- | --- | --- |
+| link | String | Yes | https://example.com/video.mp4 | HTTP/HTTPS video URL; follows the same handling as image.link |
+
+- document object:
+
+| Parameter | Type | Required | Example | Description |
+| --- | --- | --- | --- | --- |
+| link | String | Yes | https://example.com/document.pdf | HTTP/HTTPS document URL; follows the same handling as image.link |
+| filename | String | No | document.pdf | Document filename; may be omitted |
+
+The image, video, and document objects support link only; media id is not supported. Marking link as required means a valid media request should provide a URL; it does not indicate new local required-field validation. Missing/null media objects, empty objects, and null/empty links follow the existing image sending behavior without falling back to template samples. Acceptance is determined downstream, and error handling remains unchanged.
 
 - component additional:
 
@@ -210,6 +227,79 @@ Template Message 3
       }
     ]
   }
+}
+```
+
+### Video Template Message
+
+The following is a complete request body. Use the authentication headers described above. Replace the tenant, app key, sender, recipient, template name, language, and media URL with actual values. The template and any other component parameters should correspond to the template being sent.
+
+```json
+{
+    "tenant_id": 1,
+    "appkey": "YOUR_APP_KEY",
+    "business_phone": "YOUR_BUSINESS_PHONE",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "RECIPIENT_PHONE",
+    "type": "template",
+    "template": {
+        "name": "video_template",
+        "language": {
+            "code": "en_US",
+            "policy": "deterministic"
+        },
+        "components": [
+            {
+                "type": "header",
+                "parameters": [
+                    {
+                        "type": "video",
+                        "video": {
+                            "link": "https://example.com/video.mp4"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}
+```
+
+### Document Template Message
+
+The following is a complete request body using the same authentication and placeholder replacement rules. The filename is optional; remove the field to omit it.
+
+```json
+{
+    "tenant_id": 1,
+    "appkey": "YOUR_APP_KEY",
+    "business_phone": "YOUR_BUSINESS_PHONE",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "RECIPIENT_PHONE",
+    "type": "template",
+    "template": {
+        "name": "document_template",
+        "language": {
+            "code": "en_US",
+            "policy": "deterministic"
+        },
+        "components": [
+            {
+                "type": "header",
+                "parameters": [
+                    {
+                        "type": "document",
+                        "document": {
+                            "link": "https://example.com/document.pdf",
+                            "filename": "document.pdf"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
 }
 ```
 
