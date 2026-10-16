@@ -1,6 +1,8 @@
 # Get Template Message List
 Retrieve template message list via API.
-- URL: `https://api-hk.nxlink.ai/saas/wa/template/{phone}?page_number={page_number}&page_size={page_size}&name={name}&tenant_id={tenant_id}`
+- Hong Kong: `https://api-hk.nxlink.ai/saas/wa/template/{phone}?page_number={page_number}&page_size={page_size}&name={name}&tenant_id={tenant_id}`
+- Indonesia: `https://api-idn.nxlink.ai/saas/wa/template/{phone}?page_number={page_number}&page_size={page_size}&name={name}&tenant_id={tenant_id}`
+- Chile: `https://chl-api.nxlink.ai/saas/wa/template/{phone}?page_number={page_number}&page_size={page_size}&name={name}&tenant_id={tenant_id}`
 - Method: `GET`
 - Content-Type: `application/json`
 - Requires authentication: `Yes`
@@ -90,7 +92,9 @@ Retrieve template message list via API.
 
 # Create Template Message
 Create template via API.
-- URL: `https://api-hk.nxlink.ai/saas/wa/template/{phone}`
+- Hong Kong: `https://api-hk.nxlink.ai/saas/wa/template/{phone}`
+- Indonesia: `https://api-idn.nxlink.ai/saas/wa/template/{phone}`
+- Chile: `https://chl-api.nxlink.ai/saas/wa/template/{phone}`
 - Method: `POST`
 - Content-Type: `application/json`
 - Requires authentication: `Yes`
@@ -358,7 +362,9 @@ Create template via API.
 
 # Update Template
 Update template via API.
-- URL: `https://api-hk.nxlink.ai/saas/wa/template/{phone}`
+- Hong Kong: `https://api-hk.nxlink.ai/saas/wa/template/{phone}`
+- Indonesia: `https://api-idn.nxlink.ai/saas/wa/template/{phone}`
+- Chile: `https://chl-api.nxlink.ai/saas/wa/template/{phone}`
 - Method: `PUT`
 - Content-Type: `application/json`
 - Requires authentication: `Yes`
@@ -455,7 +461,9 @@ Update template via API.
 
 # Get Template Details
 Retrieve template details via API.
-- URL: `https://api-hk.nxlink.ai/saas/wa/template/{phone}/{id}?tenant_id={tenant_id}`
+- Hong Kong: `https://api-hk.nxlink.ai/saas/wa/template/{phone}/{id}?tenant_id={tenant_id}`
+- Indonesia: `https://api-idn.nxlink.ai/saas/wa/template/{phone}/{id}?tenant_id={tenant_id}`
+- Chile: `https://chl-api.nxlink.ai/saas/wa/template/{phone}/{id}?tenant_id={tenant_id}`
 - Method: `GET`
 - Content-Type: `application/json`
 - Requires authentication: `Yes`
@@ -704,7 +712,9 @@ Retrieve template details via API.
 
 # Delete Template
 Delete template via API.
-- URL: `https://api-hk.nxlink.ai/saas/wa/template/{phone}/{id}?tenant_id=123`
+- Hong Kong: `https://api-hk.nxlink.ai/saas/wa/template/{phone}/{id}?tenant_id=123`
+- Indonesia: `https://api-idn.nxlink.ai/saas/wa/template/{phone}/{id}?tenant_id=123`
+- Chile: `https://chl-api.nxlink.ai/saas/wa/template/{phone}/{id}?tenant_id=123`
 - Method: `DELETE`
 - Content-Type: `application/json`
 - Requires authentication: `Yes`
@@ -730,7 +740,9 @@ Delete template via API.
 
 # Get WhatsApp Flow
 Retrieve WhatsApp Flow data via API.
-- URL: `https://api-hk.nxlink.ai/saas/wa/flow/{phone}?tenant_id=123`
+- Hong Kong: `https://api-hk.nxlink.ai/saas/wa/flow/{phone}?tenant_id=123`
+- Indonesia: `https://api-idn.nxlink.ai/saas/wa/flow/{phone}?tenant_id=123`
+- Chile: `https://chl-api.nxlink.ai/saas/wa/flow/{phone}?tenant_id=123`
 - Method: `GET`
 - Content-Type: `application/json`
 - Requires authentication: `Yes`
@@ -792,7 +804,9 @@ Retrieve WhatsApp Flow data via API.
 
 # Upload Media (for template media samples and Meta upload)
 Upload media via API (used for template media samples and uploading files to Meta).
-- URL: `https://api-hk.nxlink.ai/saas/wa//media/{phone}`
+- Hong Kong: `https://api-hk.nxlink.ai/saas/wa//media/{phone}`
+- Indonesia: `https://api-idn.nxlink.ai/saas/wa//media/{phone}`
+- Chile: `https://chl-api.nxlink.ai/saas/wa//media/{phone}`
 - Method: `POST`
 - Content-Type: `multipart/form-data`
 - Requires authentication: `Yes`

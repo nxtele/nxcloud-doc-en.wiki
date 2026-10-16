@@ -1,6 +1,8 @@
 # Query Customer Fields
 Query customer fields via API.
-- URL: `https://api-hk.nxlink.ai/saas/cdp/openapi/customers/fields`
+- Hong Kong: `https://api-hk.nxlink.ai/saas/cdp/openapi/customers/fields`
+- Indonesia: `https://api-idn.nxlink.ai/saas/cdp/openapi/customers/fields`
+- Chile: `https://chl-api.nxlink.ai/saas/cdp/openapi/customers/fields`
 - Method: `GET`
 - Content-Type: `application/json`
 - Requires authentication: `Yes`

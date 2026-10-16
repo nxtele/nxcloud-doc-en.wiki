@@ -6,7 +6,9 @@ Push Line business events to the configured webhook URL (currently supports inbo
 ## Inbound Messages
 After Line messages are sent, inbound messages are pushed to the webhook.
 
-- URL: `dr_webhook`
+- Hong Kong: Customer-configured `dr_webhook`
+- Indonesia: Customer-configured `dr_webhook`
+- Chile: Customer-configured `dr_webhook`
 - Method: `POST`
 - Content-Type: `application/json`
 

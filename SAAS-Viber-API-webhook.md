@@ -6,7 +6,9 @@ Push Viber business events to the configured webhook URL (currently supports del
 ## Delivery Receipt
 After sending Viber messages, delivery status callbacks are pushed.
 
-- URL: `dr_webhook`
+- Hong Kong: Customer-configured `dr_webhook`
+- Indonesia: Customer-configured `dr_webhook`
+- Chile: Customer-configured `dr_webhook`
 - Method: `POST`
 - Content-Type: `application/json`
 

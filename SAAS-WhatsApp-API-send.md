@@ -1,6 +1,8 @@
 # Send Message
 Initiate WhatsApp message sending via API.
-- URL: `https://api-hk.nxlink.ai/saas/wa/send`
+- Hong Kong: `https://api-hk.nxlink.ai/saas/wa/send`
+- Indonesia: `https://api-idn.nxlink.ai/saas/wa/send`
+- Chile: `https://chl-api.nxlink.ai/saas/wa/send`
 - Method: `POST`
 - Content-Type: `application/json`
 - Requires authentication: `Yes`

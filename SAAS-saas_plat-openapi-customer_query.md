@@ -1,6 +1,8 @@
 # Query Customer List
 Query customers.
-- URL: `https://api-hk.nxlink.ai/saas/cdp/openapi/customers/query`
+- Hong Kong: `https://api-hk.nxlink.ai/saas/cdp/openapi/customers/query`
+- Indonesia: `https://api-idn.nxlink.ai/saas/cdp/openapi/customers/query`
+- Chile: `https://chl-api.nxlink.ai/saas/cdp/openapi/customers/query`
 - Method: `POST`
 - Content-Type: `application/json`
 - Requires authentication: `Yes`

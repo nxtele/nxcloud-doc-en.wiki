@@ -1,7 +1,9 @@
 # Webhook
 Push WhatsApp business events to the configured webhook URL (currently supports status callbacks and template button click callbacks).
 
-- URL: `webhook_url`
+- Hong Kong: Customer-configured `webhook_url`
+- Indonesia: Customer-configured `webhook_url`
+- Chile: Customer-configured `webhook_url`
 - Method: `POST`
 - Content-Type: `application/json`
 

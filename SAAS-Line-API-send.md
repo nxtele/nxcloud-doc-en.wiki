@@ -1,7 +1,9 @@
 # Send Line Message
 Initiate Line message sending via API.
 
-- URL: `https://api-hk.nxlink.ai/saas/line/send`
+- Hong Kong: `https://api-hk.nxlink.ai/saas/line/send`
+- Indonesia: `https://api-idn.nxlink.ai/saas/line/send`
+- Chile: `https://chl-api.nxlink.ai/saas/line/send`
 - Method: `POST`
 - Content-Type: `application/json`
 - Requires authentication: `Yes`

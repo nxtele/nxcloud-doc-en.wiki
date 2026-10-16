@@ -1,7 +1,9 @@
 # Send Message
 Initiate Viber message sending via API.
 
-- URL: `https://api-hk.nxlink.ai/saas/viber/send`
+- Hong Kong: `https://api-hk.nxlink.ai/saas/viber/send`
+- Indonesia: `https://api-idn.nxlink.ai/saas/viber/send`
+- Chile: `https://chl-api.nxlink.ai/saas/viber/send`
 - Method: `POST`
 - Content-Type: `application/json`
 - Requires authentication: `Yes`

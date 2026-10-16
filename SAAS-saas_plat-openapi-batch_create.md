@@ -1,6 +1,8 @@
 # Batch Create Customers
 Batch create customers.
-- URL: `https://api-hk.nxlink.ai/saas/cdp/openapi/customers/batch_create`
+- Hong Kong: `https://api-hk.nxlink.ai/saas/cdp/openapi/customers/batch_create`
+- Indonesia: `https://api-idn.nxlink.ai/saas/cdp/openapi/customers/batch_create`
+- Chile: `https://chl-api.nxlink.ai/saas/cdp/openapi/customers/batch_create`
 - Method: `POST`
 - Content-Type: `application/json`
 - Requires authentication: `Yes`
