@@ -1,13 +1,14 @@
-# Send Message
-Initiate WhatsApp message sending via API.
+# Send WhatsApp Messages
+
+Send existing standard templates or Direct Send (DS) messages through the same legacy endpoint. The sender and target environment must support the requested capability.
+
+## Endpoint and Shared Authentication
 - Hong Kong: `https://api-hk.nxlink.ai/saas/wa/send`
 - Indonesia: `https://api-idn.nxlink.ai/saas/wa/send`
 - Chile: `https://chl-api.nxlink.ai/saas/wa/send`
 - Method: `POST`
 - Content-Type: `application/json`
 - Requires authentication: `Yes`
-
-## Request Parameters
 
 ### Header Parameters
 
@@ -19,7 +20,21 @@ Initiate WhatsApp message sending via API.
 | action | String | Yes | mt | WhatsApp action, fixed value "mt" |
 | sign | String | Yes | 6e9506557d1f289501d333ee2c365826 | Signature, see common auth rules |
 
-### Body Parameters
+### Signature Notes
+
+Find AccessKey / AccessSecret under Third-party Integration → API Overview & Settings → API Authentication. Find appkey in the WhatsApp application card under Application Information. They are different credentials.
+
+The default algorithm remains MD5 as defined in the common authentication rules. Construct the following UTF-8 string in this order and use its lowercase hexadecimal MD5 digest as sign. Sign the exact JSON body you send. Do not URL-encode it or change its whitespace, line breaks, field order, or content afterward.
+
+```text
+accessKey=<AccessKey>&action=mt&bizType=2&ts=<timestamp-in-milliseconds>&body=<raw-JSON-body>&accessSecret=<AccessSecret>
+```
+
+## Send WhatsApp Standard Template Messages
+
+Omit category and set type=template to send an existing template by name, language, and variables. Existing recipient rules still apply: provide at least one of to or recipient; to takes precedence when both are supplied.
+
+### Request Parameters
 
 | Parameter | Type | Required | Example | Description |
 | --- | --- | --- | --- | --- |
@@ -66,7 +81,6 @@ Initiate WhatsApp message sending via API.
 | Parameter | Type | Required | Example | Description |
 | --- | --- | --- | --- | --- |
 | type | String | Yes | - | For header: text, image, video, document; for body: text; for button URL: text; for COPY_CODE: coupon_code |
-| sub_type | String | No | - | Button type when component type=button: URL, COPY_CODE |
 | text | String | No | - | Required when type=text |
 | image | JsonObject | No | - | Required when type=image |
 | video | JsonObject | No | - | Video content for a template header when type=video; see video object below |
@@ -98,11 +112,12 @@ The image, video, and document objects support link only; media id is not suppor
 
 | Parameter | Type | Required | Example | Description |
 | --- | --- | --- | --- | --- |
-| index | int | No | - | Required when type=button and sub_type=URL with variables in URL; must match template position |
+| sub_type | String | Required for a supplied button component | url, COPY_CODE | A component-level field alongside type and index, not a field inside a parameters item |
+| index | int | For a supplied button component | 0 | Zero-based button position; must match its position in the template |
 
-## Request Examples
+### Request Examples
 
-### Template Message Example
+#### Standard Template Message Example
 Template Message 1 (template variables)
 ![template-1](https://github.com/user-attachments/assets/47df0404-7c8d-4fed-b341-e2ea47b1857a)
 ```json
@@ -233,7 +248,7 @@ Template Message 3
 }
 ```
 
-### Video Template Message
+#### Video Template Message
 
 The following is a complete request body. Use the authentication headers described above. Replace the tenant, app key, sender, recipient, template name, language, and media URL with actual values. The template and any other component parameters should correspond to the template being sent.
 
@@ -269,7 +284,7 @@ The following is a complete request body. Use the authentication headers describ
 }
 ```
 
-### Document Template Message
+#### Document Template Message
 
 The following is a complete request body using the same authentication and placeholder replacement rules. The filename is optional; remove the field to omit it.
 
@@ -306,7 +321,249 @@ The following is a complete request body using the same authentication and place
 }
 ```
 
-## Response Parameters
+## Send WhatsApp Direct Send (DS) Messages
+
+DS uses the same endpoint, common authentication headers, and signature rules as existing templates, not X-API-Key. Submit complete content and NXCloud/Meta creates or reuses a remote auto-generated template to send it. You do not need to create a template in NXLINK. The auto-generated template is not saved to the NXLINK template library and cannot be sent by ordinary template ID.
+
+### Request Parameters and Sending Modes
+
+| Parameter | Type | Required when | Description |
+| --- | --- | --- | --- |
+| tenant_id | Long | Always | Must match the tenant that owns the signing credentials. Do not supply a separate tenant header |
+| appkey | String | Always | Valid application appkey for this tenant and sender, not AccessKey |
+| business_phone | String | Always | This tenant's WhatsApp sender number with country code |
+| messaging_product | String | Optional | Must be whatsapp if supplied; explicit inclusion is recommended |
+| recipient_type | String | Optional | Must be individual if supplied; explicit inclusion is recommended |
+| to | String | Exactly one of to/recipient | Recipient phone with country code; required for Authentication |
+| recipient | String | Exactly one of to/recipient | Utility only. Upstream recipient identifier, not an NXLINK customer database ID |
+| category | String | Sending DS | Lowercase utility or authentication; marketing is not supported |
+| type | String | Always | Utility supports text and interactive; Authentication supports text only |
+| text | Object | type=text | Contains only body, with the complete message of 1 to 1024 characters |
+| interactive | Object | type=interactive | Utility only; see the structures below |
+| ttl_seconds | Integer | Optional | Utility: 30 to 43200 seconds; Authentication: 30 to 900. Decimals and numeric strings are rejected |
+| direct_send_config | Object | Optional, Utility only | If provided, contains only template_name: 1 to 512 lowercase letters, digits, or underscores |
+| dr_webhook | String | Optional | HTTP/HTTPS status callback URL for this message, up to 700 characters. Blank values are treated as omitted |
+
+Do not include the ordinary template object in a DS request or supply text and interactive together. Existing templates continue to use type=template without DS parameters. Do not send internal source, cus_message_id, WABA overrides, api_type, or unlisted fields; arbitrary JSON passthrough is not supported.
+
+Unlike standard templates, DS requests must not contain both to and recipient. Authentication requires to; omit recipient and direct_send_config entirely, including null-valued fields. The caller provides the verification code in text.body; NXLINK does not generate it.
+
+### Notification Messages (Utility)
+
+Set category=utility. Text messages use type=text and text.body. Do not include text.preview_url, even when false.
+
+Set type=interactive for interactive messages. The interactive object contains type, body, action, and optional header/footer:
+
+| interactive.type | action structure | Limits |
+| --- | --- | --- |
+| button | buttons array; each item contains type=reply, reply.id, and reply.title | 1 to 3 buttons. id: 1 to 256 characters; title: 1 to 20. IDs and titles must each be unique |
+| cta_url | name=cta_url; parameters contains display_text and an HTTP/HTTPS url | display_text: 1 to 20 characters |
+| voice_call | name=voice_call; optional parameters contains display_text and ttl_minutes | display_text: 1 to 20 characters; ttl_minutes: integer from 1 to 43200. No footer or media header. Calling and the required account permissions must be enabled |
+
+interactive.body.text must contain 1 to 1024 characters. Text headers and footers each have a 60-character limit. For button/cta_url, the header may be text, image, video, or document. A media object must contain exactly one of id or an HTTP/HTTPS link. Media headers and voice-call buttons depend on account access. Mixed CTA/reply button structures are not accepted by this endpoint.
+
+### Identity Verification Messages (Authentication)
+
+Set category=authentication. Only type=text with text.body is supported. Supply a phone number in to; do not send recipient, interactive, or direct_send_config. There is no separate otp/code field. Do not reuse parameters from a different OTP endpoint.
+
+The sender must have access to Authentication. Utility access does not imply Authentication access. The upstream platform and WhatsApp client determine the final presentation.
+
+### Expiration
+
+If ttl_seconds is omitted, the upstream default applies; NXLINK does not supply a local default. Explicit values must fall within the ranges above. An accepted request can still fail asynchronously because of expiration, account access, or content rules. Check the status callback for the outcome.
+
+### Request Examples
+
+#### Notification (Utility) Text Example
+
+This is a complete request body. Replace the tenant, appkey, sender, and recipient. Sign the exact JSON string you will send.
+
+```json
+{
+  "tenant_id": 123,
+  "appkey": "<YOUR_APPKEY>",
+  "business_phone": "12025550123",
+  "messaging_product": "whatsapp",
+  "recipient_type": "individual",
+  "to": "447700900123",
+  "category": "utility",
+  "type": "text",
+  "ttl_seconds": 300,
+  "text": {"body": "Your requested order update is ready."},
+  "dr_webhook": "https://example.com/webhook"
+}
+```
+
+#### Identity Verification (Authentication) Text Example
+
+```json
+{
+  "tenant_id": 123,
+  "appkey": "<YOUR_APPKEY>",
+  "business_phone": "12025550123",
+  "messaging_product": "whatsapp",
+  "recipient_type": "individual",
+  "to": "447700900123",
+  "category": "authentication",
+  "type": "text",
+  "ttl_seconds": 600,
+  "text": {"body": "Your verification code is 123456."}
+}
+```
+
+#### Notification (Utility) Reply Button Example
+
+```json
+{
+  "tenant_id": 123,
+  "appkey": "<YOUR_APPKEY>",
+  "business_phone": "12025550123",
+  "messaging_product": "whatsapp",
+  "recipient_type": "individual",
+  "to": "447700900123",
+  "category": "utility",
+  "type": "interactive",
+  "interactive": {
+    "type": "button",
+    "body": {"text": "Your order update is ready. Confirm receipt?"},
+    "action": {
+      "buttons": [
+        {"type": "reply", "reply": {"id": "order_received", "title": "Received"}}
+      ]
+    }
+  }
+}
+```
+
+#### Notification (Utility) URL Button Example
+
+```json
+{
+  "tenant_id": 123,
+  "appkey": "<YOUR_APPKEY>",
+  "business_phone": "12025550123",
+  "messaging_product": "whatsapp",
+  "recipient_type": "individual",
+  "to": "447700900123",
+  "category": "utility",
+  "type": "interactive",
+  "interactive": {
+    "type": "cta_url",
+    "body": {
+      "text": "Your requested order update is ready."
+    },
+    "action": {
+      "name": "cta_url",
+      "parameters": {
+        "display_text": "View order",
+        "url": "https://example.com/orders/123"
+      }
+    }
+  }
+}
+```
+
+#### Notification (Utility) Call Button Example
+
+WhatsApp Calling and the required account permissions must be enabled first. Displaying the button does not guarantee a connected call; the outcome also depends on account configuration and client support.
+
+```json
+{
+  "tenant_id": 123,
+  "appkey": "<YOUR_APPKEY>",
+  "business_phone": "12025550123",
+  "messaging_product": "whatsapp",
+  "recipient_type": "individual",
+  "to": "447700900123",
+  "category": "utility",
+  "type": "interactive",
+  "ttl_seconds": 300,
+  "interactive": {
+    "type": "voice_call",
+    "body": {
+      "text": "You can call us about your requested update."
+    },
+    "action": {
+      "name": "voice_call",
+      "parameters": {
+        "display_text": "Call us",
+        "ttl_minutes": 60
+      }
+    }
+  }
+}
+```
+
+#### Notification (Utility) Media Header Example
+
+This example uses a video header with a reply button. Use image, video, or document for the corresponding header type. A media object must contain exactly one of id or link; extra fields such as filename and caption are not allowed. These DS rules do not replace the standard-template media parameters above.
+
+```json
+{
+  "tenant_id": 123,
+  "appkey": "<YOUR_APPKEY>",
+  "business_phone": "12025550123",
+  "messaging_product": "whatsapp",
+  "recipient_type": "individual",
+  "to": "447700900123",
+  "category": "utility",
+  "type": "interactive",
+  "interactive": {
+    "type": "button",
+    "header": {
+      "type": "video",
+      "video": {
+        "link": "https://example.com/video.mp4"
+      }
+    },
+    "body": {
+      "text": "Your requested video confirmation is ready."
+    },
+    "action": {
+      "buttons": [
+        {
+          "type": "reply",
+          "reply": {
+            "id": "video_received",
+            "title": "Video received"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+
+## Responses and Callbacks
+
+### Direct Send Responses, Callbacks, and Retries
+
+code=0 means the submission was accepted, not that it is sent, delivered, or read. The DS data.message_id is an NXLINK business correlation ID, not necessarily a wamid. Do not replace it with a remote template ID.
+
+Explicit rejections return a business error. Code 24060 indicates an invalid DS request. Code 24061 means the submission outcome is unknown, not confirmed failure. The response retains the correlation ID, and subsequent status callbacks continue to update the record:
+
+```json
+{
+  "code": 24061,
+  "message": "Direct Send submission outcome is unknown; await the status callback",
+  "data": {
+    "message_id": "NX_AI_SOURCE_DS-example",
+    "status": "send_unknown"
+  },
+  "traceId": "<TRACE_ID>"
+}
+```
+
+Callbacks use the existing WhatsApp Webhook structure and authentication/subscription conventions. The request's dr_webhook takes priority. If omitted, the service uses the tenant's Webhook under Third-party Integration → API Overview & Settings → Application Information → the WhatsApp application card. If neither is configured, no external HTTP status notification is sent, but internal status processing continues.
+
+NXLINK does not automatically resubmit DS requests with uncertain outcomes. Repeating a request may send another message. Remote auto-template reuse does not prevent duplicate sends. After a timeout or code 24061, check callbacks instead of automatically resending. If callbacks are not configured, ask support to investigate using message_id/traceId.
+
+Sending DS does not itself create, assign, or reopen a conversation under Interaction → Digital Channels. Customer replies follow the existing conversation flow.
+
+For DS, dr_webhook takes priority for status notifications and button replies correlated with the original message. Plain-text replies continue through the existing inbound-message flow and do not automatically inherit a DS message-specific dr_webhook. URL clicks and calls are not reply-button responses and do not produce the same button-reply notification.
+
+### Response Parameters
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -319,9 +576,10 @@ The following is a complete request body using the same authentication and place
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| message_id | String | Message ID |
+| message_id | String | Message ID; DS returns an NXLINK correlation ID, not necessarily a wamid |
+| status | String | send_unknown when the DS submission outcome is unknown; not guaranteed in a successful response |
 
-## Response Example
+### Standard Template Success Response Example
 
 ```json
 {
@@ -334,7 +592,7 @@ The following is a complete request body using the same authentication and place
 }
 ```
 
-## Response Codes
+### Response Codes
 
 code | message | solution
 -- | -- | --
@@ -344,8 +602,8 @@ code | message | solution
 21058 | Parameter error | tenant_id required
 21059 | Parameter error | app_key required
 21060 | Parameter error | business_phone required
-21061 | Parameter error | to (recipient) required
-21062 | Parameter error | type required, allowed [template]
+21061 | Parameter error | Standard templates require at least one of to or recipient
+21062 | Parameter error | Standard templates require type=template; see 24060 for DS validation errors
 21063 | Parameter error | template required
 22020 | Business error | Customer does not exist
 22041 | Business error | Cloud platform send failed
@@ -363,8 +621,10 @@ code | message | solution
 22126 | Business error | WhatsApp number not bound to app
 22141 | Business error | WhatsApp send failed, see message field
 23025 | Business error | Template not found or low quality
+24060 | Invalid DS request | Check category, message structure, recipient rules, and field limits
+24061 | DS submission outcome unknown | Check callbacks using message_id and traceId; do not resend automatically
 
-## Language Codes
+## Appendix: Supported Languages for Standard Templates
 
 | Language | Code | Language | Code | Language | Code |
 |---|---|---|---|---|---|
