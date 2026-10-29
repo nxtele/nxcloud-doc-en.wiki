@@ -1,115 +1,109 @@
-# Query Customer List
-Query customers.
+# Query Customers
 - Hong Kong: `https://api-hk.nxlink.ai/saas/cdp/openapi/customers/query`
 - Indonesia: `https://api-idn.nxlink.ai/saas/cdp/openapi/customers/query`
 - Chile: `https://chl-api.nxlink.ai/saas/cdp/openapi/customers/query`
-- Method: `POST`
-- Content-Type: `application/json`
-- Requires authentication: `Yes`
+- **Method**: `POST`
+- **Content-Type**: `application/json`
+- **Authentication Required**: Yes
 
 ## Request Parameters
 
-### Header Parameters
+### Header Parameters:
 
-| Parameter | Type | Required | Example | Description |
-| --- | --- | --- | --- | --- |
-| accessKey | String | Yes | fme2na3kdi3ki | User identity key |
-| ts | String | Yes | 1655710885431 | Timestamp in milliseconds. Max allowed time drift is 60 seconds. |
-| bizType | String | Yes | 2 | WhatsApp business type, fixed value "2" |
-| action | String | Yes | mt | WhatsApp action, fixed value "mt" |
-| sign | String | Yes | 6e9506557d1f289501d333ee2c365826 | Signature, see common auth rules |
+| **Parameter Name** | **Type** | **Required** | **Example Value**                | **Description**                                              |
+| ------------------ | -------- | ------------ | -------------------------------- | ------------------------------------------------------------ |
+| accessKey          | String   | Yes          | fme2na3kdi3ki                    | User identity token                                          |
+| ts                 | String   | Yes          | 1655710885431                    | Timestamp of the current request (in milliseconds). The maximum time difference allowed by NX service is 60 seconds. |
+| bizType            | String   | Yes          | 2                                | WhatsApp business type, fixed value: "2"                     |
+| action             | String   | Yes          | mt                               | WhatsApp business action, fixed value: "mt"                  |
+| sign               | String   | Yes          | 6e9506557d1f289501d333ee2c365826 | API input parameter signature, see common conventions        |
 
-### Body Parameters
+### Body Parameters:
 
-| Parameter | Type | Required | Example | Description |
-| --- | --- | --- | --- | --- |
-| tenant_id | integer | Yes | 123 | Tenant ID |
-| app_key | string | Yes | 46oKF=os | App key |
-| start_time | string | No | 2024-05-07 00:00:00 | Start time |
-| end_time | string | No | 2024-05-08 00:00:00 | End time |
-| tags | array[data JsonObject] | No | - | Tag IDs |
-| his_tags | array[data JsonObject] | No | - | Historical tag IDs |
-| source_type | Integer | No | 1 | Source: 0 unknown, 1 new, 2 Excel import, 3 customer initiated, 4 SMS blast, 5 voice blast, 6 third-party API, 7 callbot, 8 customer initiated - call center, 9 email channel, 10 form, 11 customer initiated, 12 customer initiated - Viber, 13 customer initiated - Messenger, 14 customer initiated - Instagram, 15 customer initiated - Line |
-| name | string | No | test | First name |
-| tags_logic_type | string | No | and | Logic for tags list: "and" / "or". Empty string if not selected |
-| source_channel_key | string | No | xx | Source channel |
-| sms_phone | string | No | 8618593272678 | SMS phone |
-| whatsApp_phone | string | No | 8618593272678 | WhatsApp phone |
-| email | string | No | xxx@nxcloud.com | Email |
-| viber_phone | string | No | 8618593272678 | Viber phone |
-| after | Long | No | 693324 | Cursor for next page |
-| before | Long | No | 693324 | Cursor for previous page |
-| limit | Long | Yes | 25 | Page size, 1-50 |
+| **Parameter Name** | **Type**   | **Required** | **Example Value**   | **Description**                                              |
+| ------------------ | ---------- | ------------ | ------------------- | ------------------------------------------------------------ |
+| tenant_id          | Integer    | Yes          | 123                 | Tenant ID                                                    |
+| app_key            | String     | Yes          | 46oKF=os            | App key                                                      |
+| start_time         | String     | No           | 2024-05-07 00:00:00 | Start time                                                   |
+| end_time           | String     | No           | 2024-05-08 00:00:00 | End time                                                     |
+| tags               | List<Long> | No           | [1, 2, 3]           | Tag IDs                                                      |
+| source_type        | Integer    | No           | 1                   | Source: 0: Unknown, 1: New, 2: Excel Import, 3: Client Initiated, 4: SMS Broadcast, 5: Voice Broadcast, 6: Third-party API, 7: Callbot, 8: Client Initiated - Call Center, 9: Email Channel, 10: Form Add, 11: Client Initiated, 12: Client Initiated - Viber, 13: Client Initiated - Messenger, 14: Client Initiated - Instagram, 15: Client Initiated - Line |
+| name               | String     | No           | test                | First name                                                   |
+| tags_logic_type    | String     | No           | and                 | Logic type for tag list: "and" (AND), "or" (OR), or an empty string |
+| source_channel_key | String     | No           | xx                  | Source channel                                               |
+| sms_phone          | String     | No           | 8618593272678       | Phone number                                                 |
+| whatsApp_phone     | String     | No           | 8618593272678       | WhatsApp phone number                                        |
+| whatsapp_bsuid     | String     | No           | CN.1212711290902357 | WhatsApp BSUID                                               |
+| email              | String     | No           | xxx@nxcloud.com     | Email address                                                |
+| viber_phone        | String     | No           | 8618593272678       | Viber phone number                                           |
+| after              | Long       | No           | 693324              | Cursor for pagination (forward)                              |
+| before             | Long       | No           | 693324              | Cursor for pagination (backward)                             |
+| limit              | Long       | Yes          | 25                  | Page size, range 1-50                                        |
 
-- data fields:
+### Paging Parameters:
 
-| Parameter | Type | Required | Example | Description |
-| --- | --- | --- | --- | --- |
-| id | Long | Yes | - | Tag ID |
-| tag_name | String | Yes | - | Tag name |
+| **Parameter Name** | **Type** | **Required** | **Example Value** | **Description**                                              |
+| ------------------ | -------- | ------------ | ----------------- | ------------------------------------------------------------ |
+| after              | Long     | Yes          | -                 | Cursor pointing to the end of the current page of returned data |
+| before             | Long     | Yes          | -                 | Cursor pointing to the start of the current page of returned data |
+| previous           | Long     | No           | -                 | Start cursor for the previous page. If `null`, the first page data is shown |
+| next               | Long     | No           | -                 | Start cursor for the next page. If `null`, the last page data is shown |
 
-#### Paging
+### Customer Parameters:
 
-| Parameter | Type | Required | Example | Description |
-| --- | --- | --- | --- | --- |
-| after | Long | Yes | - | Cursor at end of returned page |
-| before | Long | Yes | - | Cursor at start of returned page |
-| previous | Long | No | - | Cursor of previous page start. null means first page |
-| next | Long | No | - | Cursor of next page start. null means last page |
-
-- customers fields:
-
-| Parameter | Type | Required | Example | Description |
-| --- | --- | --- | --- | --- |
-| id | Long | Yes | 1021110718827683840 | Customer ID (cursor value) |
-| first_name | String | No | simon | First name |
-| last_name | String | No | kang | Last name |
-| full_name | String | No | simon kang | Full name |
-| sms_phone | String | No | 8618593271111 | SMS phone |
-| whatsApp_phone | String | No | 8618593271111 | WhatsApp phone |
-| viber_phone | String | No | 8618593271111 | Viber phone |
-| line | String | No | xxx | Line ID |
-| messenger | String | No | xxx | Messenger ID |
-| instagram | String | No | xxx | Instagram ID |
-| email | String | No | xxx | Email |
-| country | String | No | CN | Country |
-| birthday | String | No | 2024-08-01 | Birthday |
-| remark | String | No | xxx | Remark |
-| source_type | Integer | No | 1 | Source (same as above) |
-| source_channel_key | string | No | xx | Source channel |
-| gender | Integer | No | 0 | 0 female, 1 male |
-| created_at | String | Yes | 2024-07-19T17:29:27 | Created time |
-| updated_at | String | Yes | 2024-07-19T17:29:27 | Updated time |
-| status | Integer | No | 1 | Status (0 disabled, 1 enabled) |
-| whatApp_subscribe | String | No | 1 | WhatsApp subscription |
-| sms_subscribe | String | No | 1 | SMS subscription |
-| customize_field | String | No | 1 | Custom fields |
-| tenant_id | Long | Yes | 1 | Tenant ID |
-| weight | Long | No | 1 | Customer level |
-| web | String | No | https://example.com | WebChat site URL |
+| **Parameter Name** | **Type** | **Required** | **Example Value**   | **Description**                                 |
+| ------------------ | -------- | ------------ | ------------------- | ----------------------------------------------- |
+| id                 | Long     | Yes          | 1021110718827683840 | Customer ID, also used as the pagination cursor |
+| first_name         | String   | No           | simon               | First name                                      |
+| last_name          | String   | No           | kang                | Last name                                       |
+| full_name          | String   | No           | simon kang          | Full name                                       |
+| sms_phone          | String   | No           | 8618593271111       | SMS phone number                                |
+| whatsApp_phone     | String   | No           | 8618593271111       | WhatsApp phone number                           |
+| whatsapp_bsuid     | String   | No           | CN.1212711290902357 | WhatsApp BSUID                                  |
+| viber_phone        | String   | No           | 8618593271111       | Viber phone number                              |
+| line               | String   | No           | xxx                 | Line ID                                         |
+| messenger          | String   | No           | xxx                 | Messenger ID                                    |
+| instagram          | String   | No           | xxx                 | Instagram ID                                    |
+| email              | String   | No           | xxx                 | Email address                                   |
+| country            | String   | No           | CN                  | Country                                         |
+| birthday           | String   | No           | 2024-08-01          | Birthday                                        |
+| remark             | String   | No           | xxx                 | Remarks                                         |
+| source_type        | Integer  | No           | 1                   | Source type (see list of source values above)   |
+| source_channel_key | String   | No           | xx                  | Source channel key                              |
+| gender             | Integer  | No           | 0                   | Gender (0: Female, 1: Male)                     |
+| created_at         | String   | Yes          | 2024-07-19T17:29:27 | Creation time                                   |
+| updated_at         | String   | Yes          | 2024-07-19T17:29:27 | Last updated time                               |
+| status             | Integer  | No           | 1                   | Status (0: Disabled, 1: Enabled)                |
+| whatApp_subscribe  | String   | No           | 1                   | WhatsApp subscription status                    |
+| sms_subscribe      | String   | No           | 1                   | SMS subscription status                         |
+| customize_field    | String   | No           | 1                   | Custom field                                    |
+| tenant_id          | Long     | Yes          | 1                   | Tenant ID                                       |
+| weight             | Long     | No           | 1                   | Customer weight level                           |
+| web                | String   | No           | https://example.com | Website URL from which the customer initiated WebChat |
 
 ## Request Example
 
-### Request Example
-Body (application/json):
+### Batch Request Example
+Request body (`application/json`) parameters:
 ```json
 {
     "tenant_id": 123,
     "limit": 5,
     "after": 1022100838976413697,
     "whatsApp_phone": "861360301975912",
+    "whatsapp_bsuid": "CN.1212711290902357",
     "app_key": "8eos"
 }
 ```
 
 ## Response Parameters
 
-| Parameter | Type | Description |
-| --- | --- | --- |
-| code | Integer | Result code |
-| data | JsonObject | Result data |
-| message | String | Message |
-| traceId | String | Trace ID |
+| **Parameter Name** | **Type**   | **Description**                   |
+| ------------------ | ---------- | --------------------------------- |
+| code               | Integer    | Result code                       |
+| data               | JsonObject | Response result                   |
+| message            | String     | Response message                  |
+| traceId            | String     | Trace ID for tracking the request |
 
 ## Response Example
 
@@ -134,6 +128,7 @@ Body (application/json):
                 "full_name": "Simon",
                 "sms_phone": null,
                 "whatsApp_phone": "861360301975912",
+                "whatsapp_bsuid": "CN.1212711290902357",
                 "viber_phone": null,
                 "line": null,
                 "messenger": null,
@@ -154,20 +149,13 @@ Body (application/json):
                         "id": 27237,
                         "user_id": 195,
                         "tenant_id": 123,
-                        "group_id": 0,
-                        "group_name": null,
-                        "tag_name": "test",
-                        "note": "",
-                        "created_at": "2023-02-15T16:45:30",
-                        "updated_at": "2023-02-15T16:45:30",
-                        "customer_id": 1021110718827683840
+                        "group_id": 123,
+                        "type": 0,
+                        "value": "Test Tag",
+                        "created_at": "2024-06-19T10:56:08",
+                        "updated_at": "2024-06-19T10:56:08"
                     }
-                ],
-                "whatApp_subscribe": "1",
-                "sms_subscribe": "1",
-                "customize_field": "{\"customize_4_52\": [\"1\"]}",
-                "tenant_id": 123,
-                "weight": 5
+                ]
             }
         ]
     }
