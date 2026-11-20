@@ -80,12 +80,13 @@ Omit category and set type=template to send an existing template by name, langua
 
 | Parameter | Type | Required | Example | Description |
 | --- | --- | --- | --- | --- |
-| type | String | Yes | - | For header: text, image, video, document; for body: text; for button URL: text; for COPY_CODE: coupon_code |
+| type | String | Yes | - | For header: text, image, video, document; for body: text; for button URL: text; for COPY_CODE: coupon_code; for button with sub_type=flow: action |
 | text | String | No | - | Required when type=text |
 | image | JsonObject | No | - | Required when type=image |
 | video | JsonObject | No | - | Video content for a template header when type=video; see video object below |
 | document | JsonObject | No | - | Document content for a template header when type=document; see document object below |
 | coupon_code | String | No | - | Required when type=coupon_code |
+| action | JsonObject | No | - | Required when the button component has `sub_type=flow` and this parameter has `type=action`; see action object below |
 
 - image object:
 
@@ -108,12 +109,20 @@ Omit category and set type=template to send an existing template by name, langua
 
 The image, video, and document objects support link only; media id is not supported. Marking link as required means a valid media request should provide a URL; it does not indicate new local required-field validation. Missing/null media objects, empty objects, and null/empty links follow the existing image sending behavior without falling back to template samples. Acceptance is determined downstream, and error handling remains unchanged.
 
+- action object (Flow button only):
+
+| Parameter | Type | Required | Example | Description |
+| --- | --- | --- | --- | --- |
+| flow_token | String | Yes | customer-order-20261022-001 | Caller-generated correlation token. UUID is not required; length, format, uniqueness, and lifecycle are not validated. Valid values are passed through as-is without trimming. Missing, null, empty, or blank-only values return business code 23029 before external lookups. |
+
 - component additional:
 
 | Parameter | Type | Required | Example | Description |
 | --- | --- | --- | --- | --- |
-| sub_type | String | Required for a supplied button component | url, COPY_CODE | A component-level field alongside type and index, not a field inside a parameters item |
-| index | int | For a supplied button component | 0 | Zero-based button position; must match its position in the template |
+| sub_type | String | Required for a supplied button component | url, COPY_CODE, flow | A component-level field alongside type and index, not a field inside a parameters item. Use `flow` for Flow buttons (case-insensitive). |
+| index | Integer | Required for Flow; optional for other buttons as needed | 0 | Zero-based position by the template buttons order (first button = 0, second = 1, and so on). For Flow, the platform only checks that index is present and `>= 0`; it does **not** verify the index against the template. A wrong position may still pass local validation but fail downstream at Meta (observed: `131009 Components sub_type invalid`). |
+
+Local validation is added only when a component explicitly sets `sub_type=flow` (case-insensitive): `type` must be `button`; `index` is required and `>= 0`; `parameters` must be non-empty, every item non-null with `type=action`; `action` and `action.flow_token` are required, and the token must not be null, empty, or whitespace-only. Failures return business code `23029` before number-config, customer, or send lookups. Non-Flow components are unchanged. The platform does not auto-generate tokens, detect Flow bindings on the template, append Flow components, or rewrite caller-provided index / type / sub_type / flow_token (valid values are passed through as-is, without trimming). Valid Flow fields are passed through the existing `template.components` structure.
 
 ### Request Examples
 
@@ -312,6 +321,55 @@ The following is a complete request body using the same authentication and place
                         "document": {
                             "link": "https://example.com/document.pdf",
                             "filename": "document.pdf"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}
+```
+
+#### Flow Template Message
+
+Pass Flow button parameters inside ordinary template `components`. Provide the real button `index` by the template buttons order (starting at 0) and your own `flow_token`; the platform passes them through the existing components structure and does not add a top-level token field. The example below includes an image header with the **Flow button as the first button (`index=0`)**; change the index if Flow is later in the buttons list. Replace account, template, media URL, and token values as needed.
+
+```json
+{
+    "tenant_id": 1,
+    "appkey": "YOUR_APP_KEY",
+    "business_phone": "YOUR_BUSINESS_PHONE",
+    "messaging_product": "whatsapp",
+    "recipient_type": "individual",
+    "to": "RECIPIENT_PHONE",
+    "type": "template",
+    "template": {
+        "name": "image_flow_template",
+        "language": {
+            "code": "en_US",
+            "policy": "deterministic"
+        },
+        "components": [
+            {
+                "type": "header",
+                "parameters": [
+                    {
+                        "type": "image",
+                        "image": {
+                            "link": "https://example.com/image.png"
+                        }
+                    }
+                ]
+            },
+            {
+                "type": "button",
+                "sub_type": "flow",
+                "index": 0,
+                "parameters": [
+                    {
+                        "type": "action",
+                        "action": {
+                            "flow_token": "customer-order-20261022-001"
                         }
                     }
                 ]
@@ -621,6 +679,7 @@ code | message | solution
 22126 | Business error | WhatsApp number not bound to app
 22141 | Business error | WhatsApp send failed, see message field
 23025 | Business error | Template not found or low quality
+23029 | Parameter error | Invalid Flow button parameters: when sub_type=flow, require type=button, index>=0, non-empty parameters with type=action, and a non-blank action.flow_token
 24060 | Invalid DS request | Check category, message structure, recipient rules, and field limits
 24061 | DS submission outcome unknown | Check callbacks using message_id and traceId; do not resend automatically
 
