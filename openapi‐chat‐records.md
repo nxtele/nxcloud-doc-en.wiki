@@ -26,14 +26,14 @@ Parameter | Type | Required | Example | Description
 tenant_id | Long | Yes | 1 | Tenant ID
 appkey | String | Yes | pem2****kje | Application appkey
 channel | integer | Yes | 2 | Channel. 2 = WhatsApp (only 2 is supported)
+start_time | String | Yes | 2025-01-01 00:00:00 | Start time, format yyyy-MM-dd HH:mm:ss
+end_time | String | Yes | 2025-01-01 23:59:59 | End time, format yyyy-MM-dd HH:mm:ss. Query range cannot exceed 1 day
 page_number | integer | Yes | 1 | Page number
 page_size | integer | Yes | 10 | Page size, max 100
 business_channel_id | String | No | 10086 | Business channel ID
 customer_id | String | No | 1 | Customer ID
 saas_conversation_id | String | No | - | Conversation ID
 agent_account | String | No | 10086@qq.com | Agent account
-start_time | String | No | 2025-01-01 00:00:00 | Start time, format yyyy-MM-dd HH:mm:ss
-end_time | String | No | 2025-01-01 23:59:59 | End time, format yyyy-MM-dd HH:mm:ss
 order_by | String | No | desc | Sort order: asc/desc (default desc)
 
 **Response Parameters**
